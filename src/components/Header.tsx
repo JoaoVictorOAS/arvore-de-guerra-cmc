@@ -7,6 +7,7 @@ import {
   Target,
   Timer,
   Trophy,
+  type LucideIcon,
 } from 'lucide-react';
 import { getComboMultiplier, getLevelInfo, getMascot } from '../data/gamification';
 import { useGame } from '../context/GameContext';
@@ -37,7 +38,7 @@ export const Header: React.FC = () => {
   const tabs: {
     id: MainTab;
     label: string;
-    Icon: React.ComponentType<{ size?: number; strokeWidth?: number }>;
+    Icon: LucideIcon;
     badge?: number;
     badgeGreen?: boolean;
   }[] = [
