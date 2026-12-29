@@ -238,15 +238,6 @@ export const ArenaView: React.FC<Props> = ({ leaf, onOpenTheory }) => {
               style={{ width: `${qtyPct}%` }}
             />
           </div>
-          <div className="progress-sub-row">
-            <span>
-              {reviewMode
-                ? `${pool.length} questões disponíveis (${localQuestions.length} offline, ${cloudQuestions.length} na nuvem)`
-                : `${unansweredPool.length} restantes de ${pool.length} (${localQuestions.length} offline, ${cloudQuestions.length} na nuvem)`}
-              {loadingCloudLeaf === leaf.id ? ' (carregando lotes...)' : ''}
-            </span>
-            <span>Acertos: {leafProg.correct}, erros: {leafProg.attempts - leafProg.correct}</span>
-          </div>
         </div>
       </div>
 
