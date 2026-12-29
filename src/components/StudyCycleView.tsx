@@ -99,93 +99,88 @@ export const StudyCycleView: React.FC = () => {
   };
 
   return (
-    <div className="stack-md">
-      <div className="panel-card">
-        <div className="panel-head-row">
-          <div>
-            <h2 className="section-title">Ciclo semanal 40/20</h2>
-            <p className="section-subtitle">
-              1 hora por dia (7 horas/semana): 40 min de teoria e 20 min de questões.
-            </p>
+    <div className="stack-sm">
+      {/* Compact Horizontal Timer + Phase Toggle */}
+      <div className="timer-shell compact">
+        <div className="timer-left">
+          <div className="timer-top-meta">
+            <span className="timer-heading">
+              {todayPlan.label}: <strong>{todayPlan.focusTitle}</strong>
+            </span>
+            <div className="filter-row">
+              <button
+                type="button"
+                className={`chip-toggle timer-chip ${profile.activePhase === 'fase1' ? 'active' : ''}`}
+                onClick={() => updateSettings({ activePhase: 'fase1' })}
+              >
+                Fase 1
+              </button>
+              <button
+                type="button"
+                className={`chip-toggle timer-chip ${profile.activePhase === 'fase2' ? 'active' : ''}`}
+                onClick={() => updateSettings({ activePhase: 'fase2' })}
+              >
+                Fase 2
+              </button>
+            </div>
           </div>
-          <div className="filter-row">
-            <button
-              type="button"
-              className={`chip-toggle ${profile.activePhase === 'fase1' ? 'active' : ''}`}
-              onClick={() => updateSettings({ activePhase: 'fase1' })}
-            >
-              Fase 1
-            </button>
-            <button
-              type="button"
-              className={`chip-toggle ${profile.activePhase === 'fase2' ? 'active' : ''}`}
-              onClick={() => updateSettings({ activePhase: 'fase2' })}
-            >
-              Fase 2
-            </button>
+
+          <div className="timer-controls-row">
+            <div className="timer-clock compact">
+              {mm}:{ss}
+            </div>
+            <div className="stack-xs" style={{ flex: 1, minWidth: 200 }}>
+              <div className="filter-row">
+                <button
+                  type="button"
+                  className={`chip-toggle timer-chip ${blockType === 'theory' ? 'active' : ''}`}
+                  onClick={() => setBlockType('theory')}
+                >
+                  <BookOpen size={13} strokeWidth={2.2} aria-hidden="true" />
+                  Teoria {todayPlan.theoryMinutes}m
+                </button>
+                <button
+                  type="button"
+                  className={`chip-toggle timer-chip ${blockType === 'questions' ? 'active' : ''}`}
+                  onClick={() => setBlockType('questions')}
+                >
+                  <Swords size={13} strokeWidth={2.2} aria-hidden="true" />
+                  Questões {todayPlan.questionsMinutes}m
+                </button>
+              </div>
+              <div className="toolbar-actions">
+                <button
+                  type="button"
+                  className="btn-game btn-green btn-sm"
+                  onClick={() => setRunning((r) => !r)}
+                >
+                  {running ? <Pause size={15} strokeWidth={2.2} aria-hidden="true" /> : <Play size={15} strokeWidth={2.2} aria-hidden="true" />}
+                  {running ? 'Pausar' : 'Iniciar'}
+                </button>
+                <button
+                  type="button"
+                  className="btn-game btn-quiet btn-sm"
+                  onClick={() => {
+                    setRunning(false);
+                    setSecondsLeft((blockType === 'theory' ? todayPlan.theoryMinutes : todayPlan.questionsMinutes) * 60);
+                  }}
+                >
+                  <RotateCcw size={14} strokeWidth={2.2} aria-hidden="true" />
+                  Reiniciar
+                </button>
+                <button
+                  type="button"
+                  className="btn-game btn-quiet btn-sm"
+                  onClick={() => openBranch(todayPlan.branchId)}
+                >
+                  Abrir matéria
+                </button>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Timer Widget */}
-      <div className="timer-shell">
-        <div className="timer-heading">
-          {todayPlan.label}: <strong>{todayPlan.focusTitle}</strong>
-        </div>
-
-        <div className="filter-row" style={{ justifyContent: 'center' }}>
-          <button
-            type="button"
-            className={`chip-toggle timer-chip ${blockType === 'theory' ? 'active' : ''}`}
-            onClick={() => setBlockType('theory')}
-          >
-            <BookOpen size={14} strokeWidth={2.2} aria-hidden="true" />
-            Teoria ({todayPlan.theoryMinutes} min)
-          </button>
-          <button
-            type="button"
-            className={`chip-toggle timer-chip ${blockType === 'questions' ? 'active' : ''}`}
-            onClick={() => setBlockType('questions')}
-          >
-            <Swords size={14} strokeWidth={2.2} aria-hidden="true" />
-            Questões ({todayPlan.questionsMinutes} min)
-          </button>
-        </div>
-
-        <div className="timer-clock">
-          {mm}:{ss}
-        </div>
-
-        <div className="toolbar-actions" style={{ justifyContent: 'center' }}>
-          <button
-            type="button"
-            className="btn-game btn-green"
-            onClick={() => setRunning((r) => !r)}
-          >
-            {running ? <Pause size={17} strokeWidth={2.2} aria-hidden="true" /> : <Play size={17} strokeWidth={2.2} aria-hidden="true" />}
-            {running ? 'Pausar' : 'Iniciar'}
-          </button>
-          <button
-            type="button"
-            className="btn-game btn-quiet"
-            onClick={() => {
-              setRunning(false);
-              setSecondsLeft((blockType === 'theory' ? todayPlan.theoryMinutes : todayPlan.questionsMinutes) * 60);
-            }}
-          >
-            <RotateCcw size={16} strokeWidth={2.2} aria-hidden="true" />
-            Reiniciar
-          </button>
-          <button
-            type="button"
-            className="btn-game btn-quiet"
-            onClick={() => openBranch(todayPlan.branchId)}
-          >
-            Estudar matéria de hoje
-          </button>
-        </div>
-
-        <div className="timer-note-row">
+        <div className="timer-note-col">
           <input
             type="text"
             className="game-input"
@@ -193,24 +188,23 @@ export const StudyCycleView: React.FC = () => {
             aria-label="Anotação da sessão"
             value={sessionNotes}
             onChange={(e) => setSessionNotes(e.target.value)}
-            style={{ flex: 1, minWidth: 220 }}
           />
           <button type="button" className="btn-game btn-gold btn-sm" onClick={handleSaveSession}>
-            <Save size={15} strokeWidth={2.2} aria-hidden="true" />
+            <Save size={14} strokeWidth={2.2} aria-hidden="true" />
             Salvar sessão
           </button>
         </div>
       </div>
 
-      {/* Weekly Plan Cards */}
-      <div className="cycle-grid">
+      {/* 7-day grid fits in one row/compact 4-col layout */}
+      <div className="cycle-grid compact">
         {cycle.map((day) => {
           const isToday = day.dayKey === todayPlan.dayKey;
           return (
             <button
               key={day.dayKey}
               type="button"
-              className={`cycle-day-card clickable ${isToday ? 'today' : ''}`}
+              className={`cycle-day-card compact clickable ${isToday ? 'today' : ''}`}
               onClick={() => openBranch(day.branchId)}
             >
               <div className="cycle-day-top">
@@ -219,32 +213,30 @@ export const StudyCycleView: React.FC = () => {
               </div>
               <div className="cycle-day-title">{day.focusTitle}</div>
               <div className="muted-meta">
-                {day.theoryMinutes} min teoria, {day.questionsMinutes} min questões
+                {day.theoryMinutes}m teoria • {day.questionsMinutes}m questões
               </div>
-              <p className="cycle-day-tip">{day.tip}</p>
             </button>
           );
         })}
       </div>
 
-      {/* Recent Sessions */}
-      <div className="panel-card">
-        <h3 className="card-heading">Sessões registradas ({studySessions.length})</h3>
+      {/* Compact Recent Sessions */}
+      <div className="panel-card compact">
+        <div className="panel-head-row" style={{ marginBottom: 6 }}>
+          <h3 className="card-heading" style={{ margin: 0, fontSize: 'var(--text-base)' }}>
+            Sessões registradas ({studySessions.length})
+          </h3>
+        </div>
         {studySessions.length === 0 ? (
           <p className="muted-meta" style={{ margin: 0 }}>
             Nenhuma sessão registrada ainda.
           </p>
         ) : (
-          <div className="plain-list">
-            {studySessions.slice(0, 12).map((s) => (
-              <div key={s.id} className="plain-list-row">
-                <div>
-                  <strong style={{ color: '#292524' }}>{s.notes}</strong>
-                  <div className="muted-meta">
-                    {s.blockType === 'theory' ? 'Teoria' : 'Questões'}, {s.phase === 'fase1' ? 'Fase 1' : 'Fase 2'}
-                  </div>
-                </div>
-                <span className="node-status-pill neutral">{s.minutes} min</span>
+          <div className="sessions-compact-grid">
+            {studySessions.slice(0, 6).map((s) => (
+              <div key={s.id} className="session-pill-row">
+                <span className="session-note-text">{s.notes}</span>
+                <span className="node-status-pill neutral">{s.minutes}m</span>
               </div>
             ))}
           </div>

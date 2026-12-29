@@ -33,95 +33,70 @@ export const ProfileAchievementsView: React.FC = () => {
   };
 
   return (
-    <div className="stack-md">
-      {/* Account & Mascot */}
-      <div className="panel-card">
-        <div className="panel-head-row" style={{ marginBottom: 16 }}>
-          <div>
-            <h2 className="section-title">Perfil e conquistas</h2>
-            <p className="section-subtitle">
-              {current.title} (Nv. {current.level}), {profile.xp} XP ({progressPct}%{next ? ` até ${next.minXp} XP` : ''})
-            </p>
+    <div className="profile-two-col">
+      {/* Left column: Account, Mascot & Settings */}
+      <div className="stack-sm">
+        <div className="panel-card compact">
+          <div className="panel-head-row" style={{ marginBottom: 10 }}>
+            <div>
+              <h2 className="section-title" style={{ fontSize: 'var(--text-lg)' }}>Perfil</h2>
+              <p className="muted-meta" style={{ margin: '2px 0 0' }}>
+                {current.title} (Nv. {current.level}) • {profile.xp} XP ({progressPct}%{next ? ` até ${next.minXp}` : ''})
+              </p>
+            </div>
+            <button type="button" className="btn-game btn-quiet btn-sm" onClick={handleSignOut}>
+              <LogOut size={14} strokeWidth={2.2} aria-hidden="true" />
+              Sair
+            </button>
           </div>
-          <button type="button" className="btn-game btn-quiet btn-sm" onClick={handleSignOut}>
-            <LogOut size={15} strokeWidth={2.2} aria-hidden="true" />
-            Sair da conta
-          </button>
+
+          <div className="form-inline-row" style={{ marginBottom: 12 }}>
+            <input
+              type="text"
+              className="game-input"
+              value={nameInput}
+              onChange={(e) => setNameInput(e.target.value)}
+              placeholder="Nome de exibição"
+              aria-label="Nome de exibição"
+              style={{ flex: 1, minWidth: 150 }}
+            />
+            <button
+              type="button"
+              className="btn-game btn-green btn-sm"
+              onClick={() => updateSettings({ displayName: nameInput.trim() || profile.displayName })}
+            >
+              Salvar
+            </button>
+            <button type="button" className="btn-game btn-quiet btn-sm" onClick={() => setGoalModalOpen(true)}>
+              <Target size={14} strokeWidth={2.2} aria-hidden="true" />
+              {profile.goalQty}/{profile.goalPct}%
+            </button>
+          </div>
+
+          <div className="muted-meta" style={{ marginBottom: 6 }}>Guardião</div>
+          <div className="mascot-grid compact">
+            {MASCOTS.map((m) => {
+              const active = profile.mascotId === m.id;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  className={`mascot-tile compact ${active ? 'active' : ''}`}
+                  style={{ background: m.bgGradient, borderColor: active ? '#4f2c12' : m.borderColor }}
+                  onClick={() => updateSettings({ mascotId: m.id })}
+                >
+                  <span className="mascot-emoji" aria-hidden="true">{m.emoji}</span>
+                  <strong>{m.name}</strong>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="form-inline-row" style={{ marginBottom: 20 }}>
-          <input
-            type="text"
-            className="game-input"
-            value={nameInput}
-            onChange={(e) => setNameInput(e.target.value)}
-            placeholder="Nome de exibição"
-            aria-label="Nome de exibição"
-            style={{ maxWidth: 320 }}
-          />
-          <button
-            type="button"
-            className="btn-game btn-green btn-sm"
-            onClick={() => updateSettings({ displayName: nameInput.trim() || profile.displayName })}
-          >
-            Salvar nome
-          </button>
-          <button type="button" className="btn-game btn-quiet btn-sm" onClick={() => setGoalModalOpen(true)}>
-            <Target size={15} strokeWidth={2.2} aria-hidden="true" />
-            Meta: {profile.goalQty}/{profile.goalPct}%
-          </button>
-        </div>
-
-        <div className="card-heading" style={{ fontSize: 'var(--text-base)' }}>Guardião</div>
-        <div className="mascot-grid">
-          {MASCOTS.map((m) => {
-            const active = profile.mascotId === m.id;
-            return (
-              <button
-                key={m.id}
-                type="button"
-                className={`mascot-tile ${active ? 'active' : ''}`}
-                style={{ background: m.bgGradient, borderColor: active ? '#4f2c12' : m.borderColor }}
-                onClick={() => updateSettings({ mascotId: m.id })}
-              >
-                <span className="mascot-emoji" aria-hidden="true">{m.emoji}</span>
-                <strong>{m.name}</strong>
-                <small>{m.title}</small>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Achievements Grid */}
-      <div className="panel-card">
-        <h3 className="card-heading">
-          Medalhas ({profile.achievements.length}/{ACHIEVEMENTS_DEF.length})
-        </h3>
-        <div className="achievements-grid">
-          {ACHIEVEMENTS_DEF.map((ach) => {
-            const unlocked = profile.achievements.includes(ach.id);
-            return (
-              <div key={ach.id} className={`achievement-tile ${unlocked ? 'unlocked' : ''}`}>
-                <span className="achievement-icon" aria-hidden="true">{ach.icon}</span>
-                <div>
-                  <strong>{ach.title}</strong>
-                  <div className="muted-meta">{ach.desc}</div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Preferences, Optional Gemini Key & Backup */}
-      <div className="panel-card">
-        <h3 className="card-heading">Preferências e backup</h3>
-
-        <div className="settings-stack">
-          <div className="settings-section" style={{ borderTop: 'none', paddingTop: 0 }}>
+        <div className="panel-card compact">
+          <div className="settings-stack compact">
             <label className="field-label">
-              Chave Gemini (opcional, mantida apenas nesta sessão)
+              Chave Gemini (opcional, sessão atual)
               <input
                 type="password"
                 className="game-input"
@@ -130,37 +105,61 @@ export const ProfileAchievementsView: React.FC = () => {
                 placeholder="Cole sua chave Gemini"
               />
             </label>
-          </div>
 
-          <div className="settings-section">
-            <div className="form-inline-row" style={{ marginBottom: 12 }}>
-              <button type="button" className="btn-game btn-quiet btn-sm" onClick={handleDownloadBackup}>
-                <Download size={15} strokeWidth={2.2} aria-hidden="true" />
-                Exportar backup
-              </button>
+            <div className="settings-section compact">
+              <div className="form-inline-row" style={{ marginBottom: 8 }}>
+                <span className="muted-meta" style={{ flex: 1 }}>Backup JSON</span>
+                <button type="button" className="btn-game btn-quiet btn-sm" onClick={handleDownloadBackup}>
+                  <Download size={14} strokeWidth={2.2} aria-hidden="true" />
+                  Exportar
+                </button>
+              </div>
+              <div className="form-inline-row">
+                <input
+                  type="text"
+                  className="game-input"
+                  value={importText}
+                  onChange={(e) => setImportText(e.target.value)}
+                  placeholder="Cole o JSON do backup"
+                  aria-label="JSON do backup"
+                  style={{ flex: 1, minWidth: 160 }}
+                />
+                <button
+                  type="button"
+                  className="btn-game btn-quiet btn-sm"
+                  disabled={!importText.trim()}
+                  onClick={async () => {
+                    const ok = await importProgressJson(importText);
+                    if (ok) setImportText('');
+                  }}
+                >
+                  <Upload size={14} strokeWidth={2.2} aria-hidden="true" />
+                  Importar
+                </button>
+              </div>
             </div>
-            <textarea
-              className="game-textarea"
-              rows={3}
-              value={importText}
-              onChange={(e) => setImportText(e.target.value)}
-              placeholder="Cole o JSON do backup aqui"
-              aria-label="JSON do backup"
-            />
-            <button
-              type="button"
-              className="btn-game btn-quiet btn-sm"
-              style={{ marginTop: 8 }}
-              disabled={!importText.trim()}
-              onClick={async () => {
-                const ok = await importProgressJson(importText);
-                if (ok) setImportText('');
-              }}
-            >
-              <Upload size={15} strokeWidth={2.2} aria-hidden="true" />
-              Importar backup
-            </button>
           </div>
+        </div>
+      </div>
+
+      {/* Right column: Compact Achievements */}
+      <div className="panel-card compact">
+        <h3 className="card-heading" style={{ fontSize: 'var(--text-base)', marginBottom: 10 }}>
+          Medalhas ({profile.achievements.length}/{ACHIEVEMENTS_DEF.length})
+        </h3>
+        <div className="achievements-grid compact">
+          {ACHIEVEMENTS_DEF.map((ach) => {
+            const unlocked = profile.achievements.includes(ach.id);
+            return (
+              <div key={ach.id} className={`achievement-tile compact ${unlocked ? 'unlocked' : ''}`}>
+                <span className="achievement-icon" aria-hidden="true">{ach.icon}</span>
+                <div>
+                  <strong>{ach.title}</strong>
+                  <div className="muted-meta">{ach.desc}</div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>
