@@ -1123,3 +1123,197 @@ body {
   .panel-card { padding: 15px; }
   .tree-branch-list { padding-left: 12px; margin-left: 6px; }
 }
+
+/* =========================================================================
+   MANDATORY LOGIN GATE — DRAGON CITY WELCOME SCREEN
+   ========================================================================= */
+.login-gate-wrap {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.login-gate-card {
+  width: 100%;
+  max-width: 560px;
+  background: linear-gradient(180deg, #fffdf7 0%, var(--parchment-soft) 100%);
+  border: 4px solid var(--parchment-border);
+  border-radius: 30px;
+  box-shadow: 0 12px 0 rgba(79, 44, 18, 0.3), 0 24px 48px rgba(15, 23, 42, 0.25);
+  overflow: hidden;
+  animation: popIn 0.28s ease-out;
+}
+
+.login-banner {
+  position: relative;
+  height: 180px;
+  overflow: visible;
+}
+
+.login-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.login-banner-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 42, 67, 0.12) 0%, rgba(16, 42, 67, 0.5) 100%);
+}
+
+.login-mascot-ring {
+  position: absolute;
+  left: 50%;
+  bottom: -44px;
+  transform: translateX(-50%);
+  width: 102px;
+  height: 102px;
+  border-radius: 28px;
+  border: 5px solid #fff8dc;
+  box-shadow: 0 8px 0 rgba(79, 44, 18, 0.3), 0 14px 26px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  background: #d8f4ff;
+  animation: floatSlow 3.6s ease-in-out infinite;
+}
+
+.login-mascot-ring img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.login-loading-mascot {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto;
+  border-radius: 26px;
+  border: 4px solid #fff8dc;
+  box-shadow: 0 6px 0 rgba(79, 44, 18, 0.25);
+  overflow: hidden;
+  animation: floatSlow 2.4s ease-in-out infinite;
+}
+
+.login-loading-mascot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.login-body {
+  padding: 58px 26px 28px;
+  text-align: center;
+}
+
+.login-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 700;
+  color: #4f2c12;
+  line-height: 1.08;
+}
+
+.login-subtitle {
+  margin: 6px 0 14px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #8b5a2b;
+}
+
+.login-copy {
+  margin: 0 auto 18px;
+  max-width: 440px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #4b5563;
+  line-height: 1.48;
+}
+
+.login-invite-pill {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border: 3px solid #d97706;
+  border-radius: 16px;
+  padding: 10px 14px;
+  margin: 0 auto 14px;
+  color: #78350f;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+}
+
+.login-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.login-highlight-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #fff;
+  border: 2.5px solid #e7e0d2;
+  border-radius: 14px;
+  padding: 9px 11px;
+}
+
+.login-highlight-item span {
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+.login-highlight-item strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  color: #292524;
+  line-height: 1.15;
+}
+
+.login-highlight-item small {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #78716c;
+}
+
+.login-error-box {
+  background: #ffe4e6;
+  border: 2.5px solid #e11d48;
+  color: #881337;
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.login-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.login-cta-btn {
+  width: 100%;
+  max-width: 360px;
+  padding: 13px 22px;
+  font-size: 1rem;
+}
+
+@media (max-width: 480px) {
+  .login-highlights {
+    grid-template-columns: 1fr;
+  }
+  .login-body {
+    padding: 56px 18px 22px;
+  }
+}
