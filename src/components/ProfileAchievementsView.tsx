@@ -59,7 +59,7 @@ export const ProfileAchievementsView: React.FC = () => {
               onChange={(e) => setNameInput(e.target.value)}
               placeholder="Nome de exibição"
               aria-label="Nome de exibição"
-              style={{ flex: 1, minWidth: 150 }}
+              style={{ flex: 1, minWidth: 0 }}
             />
             <button
               type="button"
@@ -122,7 +122,7 @@ export const ProfileAchievementsView: React.FC = () => {
                   onChange={(e) => setImportText(e.target.value)}
                   placeholder="Cole o JSON do backup"
                   aria-label="JSON do backup"
-                  style={{ flex: 1, minWidth: 160 }}
+                  style={{ flex: 1, minWidth: 0 }}
                 />
                 <button
                   type="button"

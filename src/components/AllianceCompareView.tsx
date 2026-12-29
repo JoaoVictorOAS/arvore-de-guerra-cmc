@@ -114,7 +114,7 @@ export const AllianceCompareView: React.FC = () => {
               aria-label="Nome do grupo"
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
-              style={{ flex: 1, minWidth: 180 }}
+              style={{ flex: 1, minWidth: 0 }}
             />
             <button
               type="button"
@@ -140,7 +140,7 @@ export const AllianceCompareView: React.FC = () => {
               aria-label="Código de convite"
               value={joinCode}
               onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
-              style={{ flex: 1, minWidth: 160, textTransform: 'uppercase' }}
+              style={{ flex: 1, minWidth: 0, textTransform: 'uppercase' }}
             />
             <button
               type="button"
@@ -234,7 +234,7 @@ export const AllianceCompareView: React.FC = () => {
           {rivalOptions.length > 0 && (
             <select
               className="game-select"
-              style={{ width: 'auto', minWidth: 220 }}
+              style={{ width: 'auto', minWidth: 0, maxWidth: '100%' }}
               aria-label="Escolher jogador para comparar"
               value={selectedRivalUid}
               onChange={(e) => setSelectedRivalUid(e.target.value)}

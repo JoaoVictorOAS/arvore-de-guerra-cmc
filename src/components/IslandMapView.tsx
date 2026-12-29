@@ -268,7 +268,7 @@ export const IslandMapView: React.FC = () => {
                 }
               }}
             >
-              <div style={{ flex: 1, minWidth: 220 }}>
+              <div className="node-card-body">
                 {(hasExceptionBadge || child.editalRef) && (
                   <div className="node-meta-row">
                     {st.status === 'mastered' && (
@@ -293,7 +293,7 @@ export const IslandMapView: React.FC = () => {
                     Respondidas: {leafData?.attempts || 0}/{profile.goalQty}, acertos: {leafData?.correct || 0} ({st.accuracy}%)
                   </div>
                 ) : (
-                  <div style={{ maxWidth: 320, marginTop: 8 }}>
+                  <div style={{ width: '100%', maxWidth: 320, marginTop: 8 }}>
                     <div className="island-stats-line">
                       <span>{st.mastered}/{st.total} dominados</span>
                       <span>{st.pct}%</span>

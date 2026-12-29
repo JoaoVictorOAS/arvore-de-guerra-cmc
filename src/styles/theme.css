@@ -1176,7 +1176,8 @@ textarea {
 }
 
 .hero-progress-bar-wrap {
-  min-width: 240px;
+  width: 100%;
+  min-width: 0;
   max-width: 320px;
 }
 
@@ -1421,7 +1422,9 @@ textarea {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 12px;
+  min-width: 0;
   padding: 12px 14px;
   border-radius: var(--r-md);
   background:
@@ -1431,6 +1434,11 @@ textarea {
   box-shadow: var(--shadow-plaque-sm);
   cursor: pointer;
   transition: border-color 140ms ease, filter 140ms ease;
+}
+
+.node-card-body {
+  flex: 1 1 200px;
+  min-width: 0;
 }
 
 .node-card.mastered {
@@ -1463,6 +1471,7 @@ textarea {
   font-weight: 600;
   color: var(--ink-primary);
   line-height: 1.28;
+  overflow-wrap: break-word;
 }
 
 .node-subline {
@@ -1471,6 +1480,7 @@ textarea {
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   color: var(--ink-secondary);
+  overflow-wrap: break-word;
 }
 
 .node-actions {
@@ -1478,6 +1488,7 @@ textarea {
   align-items: center;
   gap: 6px;
   flex-shrink: 0;
+  flex-wrap: wrap;
 }
 
 .node-open-hint {
@@ -1748,7 +1759,7 @@ textarea {
 
 .timer-left {
   flex: 1;
-  min-width: 300px;
+  min-width: min(100%, 300px);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -2374,8 +2385,101 @@ textarea {
 }
 
 @media (max-width: 640px) {
+  .main-container {
+    padding: 10px 12px 20px;
+  }
+
   .islands-grid {
     grid-template-columns: 1fr;
+  }
+
+  .island-head-row > div {
+    min-width: 0;
+  }
+
+  .island-title,
+  .island-name {
+    overflow-wrap: break-word;
+  }
+
+  .breadcrumb-bar {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .breadcrumb-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .node-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .node-card-body {
+    flex: none;
+    width: 100%;
+  }
+
+  .node-actions {
+    width: 100%;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .node-actions .btn-game {
+    flex: 1;
+    min-width: 0;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .node-open-hint {
+    margin-left: auto;
+  }
+
+  .panel-head-row {
+    gap: 10px;
+  }
+
+  .inline-stats {
+    gap: 16px;
+  }
+
+  .stat-inline {
+    align-items: flex-start;
+  }
+
+  .arena-footer-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .arena-footer-row > .btn-game {
+    width: 100%;
+  }
+
+  .arena-footer-row .toolbar-actions {
+    width: 100%;
+  }
+
+  .arena-footer-row .toolbar-actions .btn-game {
+    flex: 1;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .question-box {
+    padding: 14px 12px;
+  }
+
+  .option-btn {
+    padding: 9px 10px;
+    font-size: 0.88rem;
   }
 
   .brand-title {
@@ -2390,6 +2494,12 @@ textarea {
     display: none;
   }
 
+  .hero-progress-row,
+  .hero-progress-bar-wrap {
+    width: 100%;
+    max-width: none;
+  }
+
   .mascot-grid.compact {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -2398,7 +2508,28 @@ textarea {
     grid-template-columns: 1fr;
   }
 
+  .timer-shell.compact {
+    padding: 12px 14px;
+  }
+
+  .timer-controls-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .timer-clock.compact {
+    width: 100%;
+    min-width: 0;
+  }
+
   .timer-note-col {
     flex-direction: column;
+  }
+
+  .toast-stack {
+    left: 12px;
+    right: 12px;
+    max-width: none;
   }
 }

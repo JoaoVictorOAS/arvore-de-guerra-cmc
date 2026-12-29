@@ -129,7 +129,7 @@ export const StudyCycleView: React.FC = () => {
             <div className="timer-clock compact">
               {mm}:{ss}
             </div>
-            <div className="stack-xs" style={{ flex: 1, minWidth: 200 }}>
+            <div className="stack-xs" style={{ flex: 1, minWidth: 0 }}>
               <div className="filter-row">
                 <button
                   type="button"
