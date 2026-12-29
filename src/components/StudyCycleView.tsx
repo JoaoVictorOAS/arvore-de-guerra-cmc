@@ -136,7 +136,7 @@ export const StudyCycleView: React.FC = () => {
                   className={`chip-toggle timer-chip ${blockType === 'theory' ? 'active' : ''}`}
                   onClick={() => setBlockType('theory')}
                 >
-                  <BookOpen size={13} strokeWidth={2.2} aria-hidden="true" />
+                  <BookOpen size={13} strokeWidth={1.85} aria-hidden="true" />
                   Teoria {todayPlan.theoryMinutes}m
                 </button>
                 <button
@@ -144,7 +144,7 @@ export const StudyCycleView: React.FC = () => {
                   className={`chip-toggle timer-chip ${blockType === 'questions' ? 'active' : ''}`}
                   onClick={() => setBlockType('questions')}
                 >
-                  <Swords size={13} strokeWidth={2.2} aria-hidden="true" />
+                  <Swords size={13} strokeWidth={1.85} aria-hidden="true" />
                   Questões {todayPlan.questionsMinutes}m
                 </button>
               </div>
@@ -154,7 +154,7 @@ export const StudyCycleView: React.FC = () => {
                   className="btn-game btn-green btn-sm"
                   onClick={() => setRunning((r) => !r)}
                 >
-                  {running ? <Pause size={15} strokeWidth={2.2} aria-hidden="true" /> : <Play size={15} strokeWidth={2.2} aria-hidden="true" />}
+                  {running ? <Pause size={14} strokeWidth={1.85} aria-hidden="true" /> : <Play size={14} strokeWidth={1.85} aria-hidden="true" />}
                   {running ? 'Pausar' : 'Iniciar'}
                 </button>
                 <button
@@ -165,7 +165,7 @@ export const StudyCycleView: React.FC = () => {
                     setSecondsLeft((blockType === 'theory' ? todayPlan.theoryMinutes : todayPlan.questionsMinutes) * 60);
                   }}
                 >
-                  <RotateCcw size={14} strokeWidth={2.2} aria-hidden="true" />
+                  <RotateCcw size={14} strokeWidth={1.85} aria-hidden="true" />
                   Reiniciar
                 </button>
                 <button
@@ -190,13 +190,13 @@ export const StudyCycleView: React.FC = () => {
             onChange={(e) => setSessionNotes(e.target.value)}
           />
           <button type="button" className="btn-game btn-gold btn-sm" onClick={handleSaveSession}>
-            <Save size={14} strokeWidth={2.2} aria-hidden="true" />
+            <Save size={14} strokeWidth={1.85} aria-hidden="true" />
             Salvar sessão
           </button>
         </div>
       </div>
 
-      {/* 7-day grid fits in one row/compact 4-col layout */}
+      {/* 7-day grid fits in compact 4-col layout */}
       <div className="cycle-grid compact">
         {cycle.map((day) => {
           const isToday = day.dayKey === todayPlan.dayKey;
@@ -229,7 +229,7 @@ export const StudyCycleView: React.FC = () => {
         </div>
         {studySessions.length === 0 ? (
           <p className="muted-meta" style={{ margin: 0 }}>
-            Nenhuma sessão registrada ainda.
+            Nenhuma sessão registrada ainda
           </p>
         ) : (
           <div className="sessions-compact-grid">

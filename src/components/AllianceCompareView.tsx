@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Copy, LogOut, Plus, Trash2, UserPlus } from 'lucide-react';
 import { ALL_LEAVES, SKILL_TREE } from '../data/editalTree';
-import { getLevelInfo, getMascot } from '../data/gamification';
+import { getLevelInfo } from '../data/gamification';
 import { useGame } from '../context/GameContext';
 import type { PlayerProfile } from '../types';
+import { MascotCrest } from './CrestIcon';
 
 type DiffFilter = 'all' | 'me_ahead' | 'rival_ahead' | 'both_mastered' | 'both_pending';
 
@@ -97,7 +98,7 @@ export const AllianceCompareView: React.FC = () => {
       <div className="panel-card">
         <h2 className="section-title">Alianças</h2>
         <p className="section-subtitle">
-          Convide amigos por código ou link para comparar acertos e árvores folha por folha.
+          Convide amigos por código ou link para comparar acertos e árvores folha por folha
         </p>
       </div>
 
@@ -123,7 +124,7 @@ export const AllianceCompareView: React.FC = () => {
                 if (created) setNewName('');
               }}
             >
-              <Plus size={16} strokeWidth={2.2} aria-hidden="true" />
+              <Plus size={15} strokeWidth={1.85} aria-hidden="true" />
               Criar convite
             </button>
           </div>
@@ -152,7 +153,7 @@ export const AllianceCompareView: React.FC = () => {
                 }
               }}
             >
-              <UserPlus size={16} strokeWidth={2.2} aria-hidden="true" />
+              <UserPlus size={15} strokeWidth={1.85} aria-hidden="true" />
               Entrar na aliança
             </button>
           </div>
@@ -173,10 +174,11 @@ export const AllianceCompareView: React.FC = () => {
               return (
                 <div key={a.id} className="plain-list-row">
                   <div>
-                    <div className="node-title" style={{ fontSize: 'var(--text-base)' }}>
-                      {getMascot(a.creatorMascot).emoji} {a.name}
+                    <div className="alliance-row-title">
+                      <MascotCrest mascotId={a.creatorMascot} size="xs" />
+                      <span>{a.name}</span>
                     </div>
-                    <div className="muted-meta">
+                    <div className="muted-meta" style={{ marginTop: 2 }}>
                       Código: <strong>{a.inviteCode}</strong>, jogadores: {a.memberIds.length}/20
                     </div>
                   </div>
@@ -186,7 +188,7 @@ export const AllianceCompareView: React.FC = () => {
                       className="btn-game btn-gold btn-sm"
                       onClick={() => copyText(inviteLink, 'Link de convite')}
                     >
-                      <Copy size={14} strokeWidth={2.2} aria-hidden="true" />
+                      <Copy size={14} strokeWidth={1.85} aria-hidden="true" />
                       Copiar link
                     </button>
                     <button
@@ -203,7 +205,7 @@ export const AllianceCompareView: React.FC = () => {
                         aria-label="Excluir aliança"
                         onClick={() => handleDeleteAlliance(a.id)}
                       >
-                        <Trash2 size={14} strokeWidth={2.2} color="#e11d48" aria-hidden="true" />
+                        <Trash2 size={14} strokeWidth={1.85} color="#b8422b" aria-hidden="true" />
                       </button>
                     ) : (
                       <button
@@ -211,7 +213,7 @@ export const AllianceCompareView: React.FC = () => {
                         className="btn-game btn-quiet btn-sm"
                         onClick={() => handleLeaveAlliance(a.id)}
                       >
-                        <LogOut size={14} strokeWidth={2.2} aria-hidden="true" />
+                        <LogOut size={14} strokeWidth={1.85} aria-hidden="true" />
                         Sair
                       </button>
                     )}
@@ -225,7 +227,7 @@ export const AllianceCompareView: React.FC = () => {
 
       {/* Side-by-Side Comparison */}
       <div className="panel-card">
-        <div className="panel-head-row" style={{ marginBottom: 16 }}>
+        <div className="panel-head-row" style={{ marginBottom: 12 }}>
           <h3 className="card-heading" style={{ margin: 0 }}>
             Comparar árvores
           </h3>
@@ -248,14 +250,14 @@ export const AllianceCompareView: React.FC = () => {
 
         {!rival || !rivalRoot ? (
           <div className="empty-state">
-            <p>Compartilhe um link de convite para comparar sua árvore com outro jogador.</p>
+            <p>Compartilhe um link de convite para comparar sua árvore com outro jogador</p>
           </div>
         ) : (
           <div className="stack-md">
             <div className="compare-duel-grid">
               <div className="player-duel-card">
                 <div className="duel-player-head">
-                  <span style={{ fontSize: 32 }} aria-hidden="true">{getMascot(profile.mascotId).emoji}</span>
+                  <MascotCrest mascotId={profile.mascotId} size="md" />
                   <div>
                     <div className="duel-name me">{profile.displayName} (você)</div>
                     <div className="muted-meta">
@@ -272,7 +274,7 @@ export const AllianceCompareView: React.FC = () => {
 
               <div className="player-duel-card rival">
                 <div className="duel-player-head">
-                  <span style={{ fontSize: 32 }} aria-hidden="true">{getMascot(rival.mascotId).emoji}</span>
+                  <MascotCrest mascotId={rival.mascotId} size="md" />
                   <div>
                     <div className="duel-name rival">{rival.displayName}</div>
                     <div className="muted-meta">

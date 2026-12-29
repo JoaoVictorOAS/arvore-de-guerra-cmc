@@ -39,7 +39,7 @@ export const GoalModal: React.FC = () => {
             onClick={() => setGoalModalOpen(false)}
             aria-label="Fechar janela"
           >
-            <X size={16} strokeWidth={2.2} aria-hidden="true" />
+            <X size={16} strokeWidth={1.85} aria-hidden="true" />
           </button>
         </div>
 

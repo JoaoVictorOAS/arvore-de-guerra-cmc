@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Download, LogOut, Target, Upload } from 'lucide-react';
 import { ACHIEVEMENTS_DEF, getLevelInfo, MASCOTS } from '../data/gamification';
 import { useGame } from '../context/GameContext';
+import { AchievementCrest, MascotCrest } from './CrestIcon';
 
 export const ProfileAchievementsView: React.FC = () => {
   const {
@@ -45,7 +46,7 @@ export const ProfileAchievementsView: React.FC = () => {
               </p>
             </div>
             <button type="button" className="btn-game btn-quiet btn-sm" onClick={handleSignOut}>
-              <LogOut size={14} strokeWidth={2.2} aria-hidden="true" />
+              <LogOut size={14} strokeWidth={1.85} aria-hidden="true" />
               Sair
             </button>
           </div>
@@ -68,7 +69,7 @@ export const ProfileAchievementsView: React.FC = () => {
               Salvar
             </button>
             <button type="button" className="btn-game btn-quiet btn-sm" onClick={() => setGoalModalOpen(true)}>
-              <Target size={14} strokeWidth={2.2} aria-hidden="true" />
+              <Target size={14} strokeWidth={1.85} aria-hidden="true" />
               {profile.goalQty}/{profile.goalPct}%
             </button>
           </div>
@@ -82,10 +83,9 @@ export const ProfileAchievementsView: React.FC = () => {
                   key={m.id}
                   type="button"
                   className={`mascot-tile compact ${active ? 'active' : ''}`}
-                  style={{ background: m.bgGradient, borderColor: active ? '#4f2c12' : m.borderColor }}
                   onClick={() => updateSettings({ mascotId: m.id })}
                 >
-                  <span className="mascot-emoji" aria-hidden="true">{m.emoji}</span>
+                  <MascotCrest mascotId={m.id} size="md" />
                   <strong>{m.name}</strong>
                 </button>
               );
@@ -110,7 +110,7 @@ export const ProfileAchievementsView: React.FC = () => {
               <div className="form-inline-row" style={{ marginBottom: 8 }}>
                 <span className="muted-meta" style={{ flex: 1 }}>Backup JSON</span>
                 <button type="button" className="btn-game btn-quiet btn-sm" onClick={handleDownloadBackup}>
-                  <Download size={14} strokeWidth={2.2} aria-hidden="true" />
+                  <Download size={14} strokeWidth={1.85} aria-hidden="true" />
                   Exportar
                 </button>
               </div>
@@ -133,7 +133,7 @@ export const ProfileAchievementsView: React.FC = () => {
                     if (ok) setImportText('');
                   }}
                 >
-                  <Upload size={14} strokeWidth={2.2} aria-hidden="true" />
+                  <Upload size={14} strokeWidth={1.85} aria-hidden="true" />
                   Importar
                 </button>
               </div>
@@ -152,7 +152,7 @@ export const ProfileAchievementsView: React.FC = () => {
             const unlocked = profile.achievements.includes(ach.id);
             return (
               <div key={ach.id} className={`achievement-tile compact ${unlocked ? 'unlocked' : ''}`}>
-                <span className="achievement-icon" aria-hidden="true">{ach.icon}</span>
+                <AchievementCrest achievementId={ach.id} unlocked={unlocked} />
                 <div>
                   <strong>{ach.title}</strong>
                   <div className="muted-meta">{ach.desc}</div>

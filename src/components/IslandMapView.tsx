@@ -17,18 +17,25 @@ import type { EditalNode } from '../types';
 import { TheoryScrollModal } from './TheoryScrollModal';
 import { ArenaView } from './ArenaView';
 
-function BranchIcon({ branchId, size = 24 }: { branchId: string; size?: number }) {
+const ISLAND_ART: Record<string, string> = {
+  'b-especificos': '/assets/island_justica.jpg',
+  'b-legislacao': '/assets/island_legislacao.jpg',
+  'b-basicos': '/assets/island_sabio.jpg',
+  'b-gerais': '/assets/island_pantanal.jpg',
+};
+
+function BranchIcon({ branchId, size = 20 }: { branchId: string; size?: number }) {
   switch (branchId) {
     case 'b-especificos':
-      return <Scale size={size} strokeWidth={2.2} aria-hidden="true" />;
+      return <Scale size={size} strokeWidth={1.85} aria-hidden="true" />;
     case 'b-legislacao':
-      return <ScrollText size={size} strokeWidth={2.2} aria-hidden="true" />;
+      return <ScrollText size={size} strokeWidth={1.85} aria-hidden="true" />;
     case 'b-basicos':
-      return <BookOpen size={size} strokeWidth={2.2} aria-hidden="true" />;
+      return <BookOpen size={size} strokeWidth={1.85} aria-hidden="true" />;
     case 'b-gerais':
-      return <Globe size={size} strokeWidth={2.2} aria-hidden="true" />;
+      return <Globe size={size} strokeWidth={1.85} aria-hidden="true" />;
     default:
-      return <Home size={size} strokeWidth={2.2} aria-hidden="true" />;
+      return <Home size={size} strokeWidth={1.85} aria-hidden="true" />;
   }
 }
 
@@ -56,7 +63,7 @@ export const IslandMapView: React.FC = () => {
       <nav className="breadcrumb-list" aria-label="Caminho na árvore">
         {path.map((p, idx) => (
           <React.Fragment key={p.id}>
-            {idx > 0 && <ChevronRight size={15} strokeWidth={2.2} color="#a66734" aria-hidden="true" />}
+            {idx > 0 && <ChevronRight size={14} strokeWidth={1.85} color="#8f6c43" aria-hidden="true" />}
             <button
               type="button"
               className={`crumb-btn ${idx === path.length - 1 ? 'current' : ''}`}
@@ -75,7 +82,7 @@ export const IslandMapView: React.FC = () => {
             className="btn-game btn-quiet btn-sm"
             onClick={() => setCurrentNodeId(parentId)}
           >
-            <ArrowUp size={15} strokeWidth={2.2} aria-hidden="true" />
+            <ArrowUp size={14} strokeWidth={1.85} aria-hidden="true" />
             Voltar um degrau
           </button>
         )}
@@ -84,7 +91,7 @@ export const IslandMapView: React.FC = () => {
           className="btn-game btn-quiet btn-sm"
           onClick={() => setCurrentNodeId('root')}
         >
-          <Home size={15} strokeWidth={2.2} aria-hidden="true" />
+          <Home size={14} strokeWidth={1.85} aria-hidden="true" />
           Menu inicial
         </button>
       </div>
@@ -121,20 +128,20 @@ export const IslandMapView: React.FC = () => {
             <div>
               <h2 className="hero-heading">Ilhas do Edital</h2>
               <p className="hero-desc">
-                Câmara Municipal de Cuiabá, Técnico Legislativo. {totalBankQuestions.toLocaleString('pt-BR')} questões disponíveis no banco.
+                Câmara Municipal de Cuiabá, Técnico Legislativo • {totalBankQuestions.toLocaleString('pt-BR')} questões no banco
               </p>
               <div className="hero-progress-row">
-                <div style={{ minWidth: 220 }}>
+                <div className="hero-progress-bar-wrap">
                   <div className="hero-progress-label">
                     {rootStats.mastered} de {rootStats.total} dominados ({rootStats.pct}%)
                   </div>
-                  <div className="progress-track" style={{ borderColor: 'rgba(255,255,255,0.65)' }}>
+                  <div className="progress-track">
                     <div className="progress-fill gold" style={{ width: `${rootStats.pct}%` }} />
                   </div>
                 </div>
               </div>
             </div>
-            <div className="hero-mascot-float">
+            <div className="hero-mascot-frame">
               <img src="/assets/dragon_mascot.jpg" alt="Mascote Dragão Esmeralda" />
             </div>
           </div>
@@ -143,42 +150,50 @@ export const IslandMapView: React.FC = () => {
         <div className="islands-grid">
           {(SKILL_TREE.children || []).map((branch) => {
             const st = getNodeStats(branch.id);
+            const artSrc = ISLAND_ART[branch.id] || '/assets/floating_islands_banner.jpg';
             return (
               <button
                 key={branch.id}
                 type="button"
                 className="island-card"
-                style={
-                  {
-                    '--island-color': branch.islandColor || '#22c55e',
-                    '--island-edge': branch.islandEdge || '#15803d',
-                  } as React.CSSProperties
-                }
                 onClick={() => setCurrentNodeId(branch.id)}
               >
-                <div className="island-card-top">
-                  <div className="island-icon-bubble">
-                    <BranchIcon branchId={branch.id} size={26} />
-                  </div>
+                <div className="island-art-frame">
+                  <img
+                    src={artSrc}
+                    alt={branch.islandName || branch.title}
+                    className="island-art-img"
+                  />
+                  <div className="island-art-scrim" />
                   {branch.phase === 'fase2' && (
-                    <span className="phase-badge f2">Fase 2</span>
+                    <span className="phase-badge island-phase-pos">Fase 2</span>
                   )}
                 </div>
-                <div>
-                  <div className="island-name">{branch.islandName}</div>
-                  <h3 className="island-title">{branch.title}</h3>
-                </div>
-                <p className="island-desc">{branch.subtitle}</p>
-                <div style={{ marginTop: 'auto', width: '100%' }}>
-                  <div className="island-stats-line">
-                    <span>{st.mastered}/{st.total} dominados</span>
-                    <span>Acerto {st.accuracy}%</span>
+
+                <div className="island-card-body">
+                  <div className="island-head-row">
+                    <div className="island-crest-medallion">
+                      <BranchIcon branchId={branch.id} size={20} />
+                    </div>
+                    <div>
+                      <div className="island-name">{branch.islandName}</div>
+                      <h3 className="island-title">{branch.title}</h3>
+                    </div>
                   </div>
-                  <div className="progress-track">
-                    <div
-                      className={`progress-fill ${branch.phase === 'fase2' ? 'gold' : branch.id === 'b-especificos' ? 'blue' : ''}`}
-                      style={{ width: `${st.pct}%` }}
-                    />
+
+                  <p className="island-desc">{branch.subtitle}</p>
+
+                  <div className="island-footer-stats">
+                    <div className="island-stats-line">
+                      <span>{st.mastered}/{st.total} dominados</span>
+                      <span>Acerto {st.accuracy}%</span>
+                    </div>
+                    <div className="progress-track">
+                      <div
+                        className={`progress-fill ${branch.phase === 'fase2' ? 'gold' : branch.id === 'b-especificos' ? 'blue' : ''}`}
+                        style={{ width: `${st.pct}%` }}
+                      />
+                    </div>
                   </div>
                 </div>
               </button>
@@ -195,11 +210,11 @@ export const IslandMapView: React.FC = () => {
     <div>
       {navBar}
 
-      <div className="panel-card" style={{ marginBottom: 16 }}>
+      <div className="panel-card" style={{ marginBottom: 12 }}>
         <div className="panel-head-row">
           <div>
             <h2 className="section-title">
-              <BranchIcon branchId={currentNode.id} size={22} />
+              <BranchIcon branchId={currentNode.id} size={20} />
               <span>
                 {currentNode.islandName ? `${currentNode.islandName}: ` : ''}
                 {currentNode.title}
@@ -258,7 +273,7 @@ export const IslandMapView: React.FC = () => {
                   <div className="node-meta-row">
                     {st.status === 'mastered' && (
                       <span className="node-status-pill mastered">
-                        <CheckCircle2 size={13} strokeWidth={2.4} aria-hidden="true" />
+                        <CheckCircle2 size={13} strokeWidth={1.85} aria-hidden="true" />
                         Dominado
                       </span>
                     )}
@@ -283,7 +298,7 @@ export const IslandMapView: React.FC = () => {
                       <span>{st.mastered}/{st.total} dominados</span>
                       <span>{st.pct}%</span>
                     </div>
-                    <div className="progress-track" style={{ height: 10 }}>
+                    <div className="progress-track" style={{ height: 9 }}>
                       <div className="progress-fill" style={{ width: `${st.pct}%` }} />
                     </div>
                   </div>
@@ -302,7 +317,7 @@ export const IslandMapView: React.FC = () => {
                           setScrollNode(child);
                         }}
                       >
-                        <BookOpen size={15} strokeWidth={2.2} aria-hidden="true" />
+                        <BookOpen size={14} strokeWidth={1.85} aria-hidden="true" />
                         Teoria
                       </button>
                     )}
@@ -314,14 +329,14 @@ export const IslandMapView: React.FC = () => {
                         startLeaf(child.id, false);
                       }}
                     >
-                      <Swords size={15} strokeWidth={2.2} aria-hidden="true" />
+                      <Swords size={14} strokeWidth={1.85} aria-hidden="true" />
                       Arena
                     </button>
                   </>
                 ) : (
                   <span className="node-open-hint" aria-hidden="true">
                     Explorar
-                    <ChevronRight size={16} strokeWidth={2.2} />
+                    <ChevronRight size={15} strokeWidth={1.85} />
                   </span>
                 )}
               </div>

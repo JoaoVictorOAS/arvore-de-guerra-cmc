@@ -25,7 +25,7 @@ export const TheoryScrollModal: React.FC<Props> = ({ node, onClose, onStartArena
             )}
           </div>
           <button type="button" className="btn-game btn-quiet btn-sm" onClick={onClose} aria-label="Fechar pergaminho">
-            <X size={16} strokeWidth={2.2} aria-hidden="true" />
+            <X size={16} strokeWidth={1.85} aria-hidden="true" />
           </button>
         </div>
 
@@ -42,7 +42,7 @@ export const TheoryScrollModal: React.FC<Props> = ({ node, onClose, onStartArena
 
         {scroll.mnemonic && (
           <div className="scroll-callout good">
-            <Lightbulb size={18} strokeWidth={2.2} aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }} />
+            <Lightbulb size={17} strokeWidth={1.85} aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }} />
             <div>
               <strong>Mnemônico: </strong>
               <span>{scroll.mnemonic}</span>
@@ -52,7 +52,7 @@ export const TheoryScrollModal: React.FC<Props> = ({ node, onClose, onStartArena
 
         {scroll.examTrap && (
           <div className="scroll-callout warn">
-            <AlertTriangle size={18} strokeWidth={2.2} aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }} />
+            <AlertTriangle size={17} strokeWidth={1.85} aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }} />
             <div>
               <strong>Pegadinha de prova: </strong>
               <span>{scroll.examTrap}</span>

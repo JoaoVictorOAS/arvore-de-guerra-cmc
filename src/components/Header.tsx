@@ -9,9 +9,10 @@ import {
   Trophy,
   type LucideIcon,
 } from 'lucide-react';
-import { getComboMultiplier, getLevelInfo, getMascot } from '../data/gamification';
+import { getComboMultiplier, getLevelInfo } from '../data/gamification';
 import { useGame } from '../context/GameContext';
 import type { MainTab } from '../types';
+import { MascotCrest } from './CrestIcon';
 
 export const Header: React.FC = () => {
   const {
@@ -26,7 +27,6 @@ export const Header: React.FC = () => {
   } = useGame();
 
   const { current, next, progressPct } = getLevelInfo(profile.xp);
-  const mascot = getMascot(profile.mascotId);
   const mult = getComboMultiplier(profile.streak);
   const unresolvedErrors = errorNotes.filter((e) => !e.resolved).length;
 
@@ -66,11 +66,7 @@ export const Header: React.FC = () => {
         {/* Left: Compact Brand + Level */}
         <button type="button" className="brand-btn" onClick={goHome} aria-label="Voltar ao menu inicial">
           <div className="brand-avatar">
-            {mascot.usesImage ? (
-              <img src="/assets/dragon_mascot.jpg" alt={mascot.name} />
-            ) : (
-              <span aria-hidden="true">{mascot.emoji}</span>
-            )}
+            <MascotCrest mascotId={profile.mascotId} size="sm" />
           </div>
           <div className="brand-copy">
             <span className="brand-title">Árvore de Guerra</span>
@@ -78,7 +74,7 @@ export const Header: React.FC = () => {
           </div>
         </button>
 
-        {/* Center: Single-row segmented navigation tabs */}
+        {/* Center: Single-row inlaid navigation tabs */}
         <nav className="game-tabs" aria-label="Navegação principal">
           {tabs.map(({ id, label, Icon, badge, badgeGreen }) => (
             <button
@@ -90,7 +86,7 @@ export const Header: React.FC = () => {
                 else setMainTab(id);
               }}
             >
-              <Icon size={15} strokeWidth={2.2} aria-hidden="true" />
+              <Icon size={15} strokeWidth={1.85} aria-hidden="true" />
               <span>{label}</span>
               {badge !== undefined && badge > 0 && (
                 <span className={`tab-badge ${badgeGreen ? 'green' : ''}`}>{badge}</span>
@@ -101,7 +97,7 @@ export const Header: React.FC = () => {
 
         {/* Right: Compact HUD */}
         <div className="hud-stats">
-          <div className="hud-xp" title={next ? `${profile.xp} / ${next.minXp} XP` : `${profile.xp} XP (Nível máx.)`}>
+          <div className="hud-xp" title={next ? `${profile.xp} / ${next.minXp} XP` : `${profile.xp} XP (Nível máximo)`}>
             <span className="hud-xp-val">{profile.xp} XP</span>
             <div className="hud-bar-track">
               <div className="hud-bar-fill" style={{ width: `${progressPct}%` }} />
@@ -112,7 +108,7 @@ export const Header: React.FC = () => {
             className={`hud-chip ${profile.streak >= 3 ? 'combo-hot' : ''}`}
             title={`Sequência atual: ${profile.streak} acertos${mult > 1 ? ` (${mult}x XP)` : ''}`}
           >
-            <Flame size={14} strokeWidth={2.2} aria-hidden="true" />
+            <Flame size={14} strokeWidth={1.85} aria-hidden="true" />
             <span>{profile.streak}</span>
           </div>
 
@@ -123,7 +119,7 @@ export const Header: React.FC = () => {
             aria-label={`Ajustar meta: ${profile.goalQty} questões, ${profile.goalPct}%`}
             title="Ajustar meta de domínio"
           >
-            <Target size={14} strokeWidth={2.2} aria-hidden="true" />
+            <Target size={14} strokeWidth={1.85} aria-hidden="true" />
             <span>{profile.goalQty}/{profile.goalPct}%</span>
           </button>
         </div>

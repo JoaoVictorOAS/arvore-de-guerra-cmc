@@ -13,13 +13,7 @@ import { LoginGateView } from './components/LoginGateView';
 const AppContent: React.FC = () => {
   const { user, authLoading, mainTab, toasts } = useGame();
 
-  const clouds = (
-    <div className="sky-clouds" aria-hidden="true">
-      <div className="cloud cloud-1" />
-      <div className="cloud cloud-2" />
-      <div className="cloud cloud-3" />
-    </div>
-  );
+  const atmosphere = <div className="world-atmosphere" aria-hidden="true" />;
 
   const toastLayer = (
     <div className="toast-stack" aria-live="polite">
@@ -34,16 +28,16 @@ const AppContent: React.FC = () => {
   if (authLoading) {
     return (
       <div className="app-shell">
-        {clouds}
+        {atmosphere}
         <main className="login-gate-wrap">
-          <div className="login-gate-card" style={{ padding: 36, textAlign: 'center' }}>
+          <div className="login-gate-card" style={{ padding: 32, textAlign: 'center' }}>
             <div className="login-loading-mascot">
               <img src="/assets/dragon_mascot.jpg" alt="Carregando Árvore de Guerra" />
             </div>
             <h2 className="section-title" style={{ justifyContent: 'center', marginTop: 14 }}>
-              Preparando as Ilhas...
+              Preparando as ilhas
             </h2>
-            <p className="section-subtitle">Verificando sua conta Google.</p>
+            <p className="section-subtitle">Verificando sua conta Google</p>
           </div>
         </main>
         {toastLayer}
@@ -54,7 +48,7 @@ const AppContent: React.FC = () => {
   if (!user) {
     return (
       <div className="app-shell">
-        {clouds}
+        {atmosphere}
         <LoginGateView />
         {toastLayer}
       </div>
@@ -63,7 +57,7 @@ const AppContent: React.FC = () => {
 
   return (
     <div className="app-shell">
-      {clouds}
+      {atmosphere}
       <ConfettiCanvas />
       <Header />
 

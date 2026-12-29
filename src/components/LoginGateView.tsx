@@ -68,7 +68,7 @@ export const LoginGateView: React.FC = () => {
               disabled={signingIn}
               onClick={onEnterClick}
             >
-              <LogIn size={18} strokeWidth={2.2} aria-hidden="true" />
+              <LogIn size={17} strokeWidth={1.85} aria-hidden="true" />
               {signingIn ? 'Conectando...' : 'Entrar com Google'}
             </button>
 
@@ -79,7 +79,7 @@ export const LoginGateView: React.FC = () => {
                 rel="noopener noreferrer"
                 className="btn-game btn-quiet btn-sm"
               >
-                <ExternalLink size={15} strokeWidth={2.2} aria-hidden="true" />
+                <ExternalLink size={14} strokeWidth={1.85} aria-hidden="true" />
                 Abrir no navegador
               </a>
             )}

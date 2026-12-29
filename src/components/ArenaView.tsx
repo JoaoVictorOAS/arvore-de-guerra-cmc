@@ -129,13 +129,13 @@ export const ArenaView: React.FC<Props> = ({ leaf, onOpenTheory }) => {
             <div className="node-meta-row">
               {reviewMode && (
                 <span className="node-status-pill in_progress">
-                  <Shield size={13} strokeWidth={2.2} aria-hidden="true" />
+                  <Shield size={13} strokeWidth={1.85} aria-hidden="true" />
                   Revisão SRS
                 </span>
               )}
               {leafProg.status === 'mastered' && (
                 <span className="node-status-pill mastered">
-                  <CheckCircle2 size={13} strokeWidth={2.4} aria-hidden="true" />
+                  <CheckCircle2 size={13} strokeWidth={1.85} aria-hidden="true" />
                   Dominado
                 </span>
               )}
@@ -147,16 +147,16 @@ export const ArenaView: React.FC<Props> = ({ leaf, onOpenTheory }) => {
           <div className="toolbar-actions">
             {leaf.theoryScroll && (
               <button type="button" className="btn-game btn-quiet btn-sm" onClick={onOpenTheory}>
-                <BookOpen size={15} strokeWidth={2.2} aria-hidden="true" />
+                <BookOpen size={14} strokeWidth={1.85} aria-hidden="true" />
                 Pergaminho
               </button>
             )}
             <button type="button" className="btn-game btn-quiet btn-sm" onClick={() => setGoalModalOpen(true)}>
-              <Target size={15} strokeWidth={2.2} aria-hidden="true" />
+              <Target size={14} strokeWidth={1.85} aria-hidden="true" />
               Ajustar meta
             </button>
             <button type="button" className="btn-game btn-quiet btn-sm" onClick={() => resetLeafProgress(leaf.id)}>
-              <RefreshCw size={15} strokeWidth={2.2} aria-hidden="true" />
+              <RefreshCw size={14} strokeWidth={1.85} aria-hidden="true" />
               Reiniciar
             </button>
           </div>
@@ -178,7 +178,7 @@ export const ArenaView: React.FC<Props> = ({ leaf, onOpenTheory }) => {
           <div className="progress-sub-row">
             <span>
               {pool.length} questões disponíveis ({localQuestions.length} offline, {cloudQuestions.length} na nuvem)
-              {loadingCloudLeaf === leaf.id ? ' — carregando lotes...' : ''}
+              {loadingCloudLeaf === leaf.id ? ' (carregando lotes...)' : ''}
             </span>
             <span>Acertos: {leafProg.correct}, erros: {leafProg.attempts - leafProg.correct}</span>
           </div>
@@ -188,7 +188,7 @@ export const ArenaView: React.FC<Props> = ({ leaf, onOpenTheory }) => {
       {/* Victory Banner */}
       {leafProg.status === 'mastered' && !reviewMode && (
         <div className="panel-card victory-panel">
-          <Trophy size={36} strokeWidth={2.2} color="#15803d" aria-hidden="true" />
+          <Trophy size={32} strokeWidth={1.85} color="#186b39" aria-hidden="true" />
           <h3 className="victory-title">Subtópico dominado</h3>
           <p className="victory-desc">
             Este tema entrou na Fila de Revisão. Você pode continuar treinando, voltar um degrau ou ir ao menu inicial.
@@ -200,7 +200,7 @@ export const ArenaView: React.FC<Props> = ({ leaf, onOpenTheory }) => {
                 className="btn-game btn-quiet"
                 onClick={() => setCurrentNodeId(parentId)}
               >
-                <ArrowUp size={16} strokeWidth={2.2} aria-hidden="true" />
+                <ArrowUp size={15} strokeWidth={1.85} aria-hidden="true" />
                 Voltar um degrau
               </button>
             )}
@@ -209,7 +209,7 @@ export const ArenaView: React.FC<Props> = ({ leaf, onOpenTheory }) => {
               className="btn-game btn-green"
               onClick={() => setCurrentNodeId('root')}
             >
-              <Home size={16} strokeWidth={2.2} aria-hidden="true" />
+              <Home size={15} strokeWidth={1.85} aria-hidden="true" />
               Menu inicial
             </button>
           </div>
@@ -269,8 +269,8 @@ export const ArenaView: React.FC<Props> = ({ leaf, onOpenTheory }) => {
             <div className={`explanation-box ${selected === currentQuestion.correctIndex ? 'ok' : 'err'}`}>
               <div className="explanation-title">
                 {selected === currentQuestion.correctIndex
-                  ? 'Resposta correta.'
-                  : 'Resposta incorreta. Salva no Caderno de Erros.'}
+                  ? 'Resposta correta'
+                  : 'Resposta incorreta, salva no Caderno de Erros'}
               </div>
               <div>{currentQuestion.explanation}</div>
             </div>
@@ -308,7 +308,7 @@ export const ArenaView: React.FC<Props> = ({ leaf, onOpenTheory }) => {
         </div>
       ) : (
         <div className="panel-card" style={{ textAlign: 'center' }}>
-          <p className="muted-meta" style={{ marginBottom: 12 }}>Nenhuma questão carregada para este subtópico.</p>
+          <p className="muted-meta" style={{ marginBottom: 12 }}>Nenhuma questão carregada para este subtópico</p>
           <button type="button" className="btn-game btn-green" onClick={handleGenerateMore}>
             Gerar 5 novas questões
           </button>

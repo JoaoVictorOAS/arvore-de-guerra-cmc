@@ -35,7 +35,7 @@ export const ReviewAndErrorsView: React.FC = () => {
           <div>
             <h2 className="section-title">Revisão e caderno de erros</h2>
             <p className="section-subtitle">
-              Revisão espaçada (1, 3, 7, 15 e 30 dias) e erros salvos automaticamente.
+              Revisão espaçada (1, 3, 7, 15 e 30 dias) e erros salvos automaticamente
             </p>
           </div>
           <div className="filter-row">
@@ -59,7 +59,7 @@ export const ReviewAndErrorsView: React.FC = () => {
 
       {subTab === 'srs' ? (
         <div className="panel-card">
-          <div className="panel-head-row" style={{ marginBottom: 16 }}>
+          <div className="panel-head-row" style={{ marginBottom: 12 }}>
             <h3 className="card-heading" style={{ margin: 0 }}>
               Subtópicos dominados ({masteredLeaves.length})
             </h3>
@@ -67,8 +67,8 @@ export const ReviewAndErrorsView: React.FC = () => {
 
           {masteredLeaves.length === 0 ? (
             <div className="empty-state">
-              <Shield size={34} strokeWidth={2} color="#a8a29e" aria-hidden="true" />
-              <p>Nenhum subtópico dominado ainda.</p>
+              <Shield size={30} strokeWidth={1.85} color="#765c44" aria-hidden="true" />
+              <p>Nenhum subtópico dominado ainda</p>
             </div>
           ) : (
             <div className="plain-list">
@@ -124,7 +124,7 @@ export const ReviewAndErrorsView: React.FC = () => {
         </div>
       ) : (
         <div className="panel-card">
-          <div className="panel-head-row" style={{ marginBottom: 16 }}>
+          <div className="panel-head-row" style={{ marginBottom: 12 }}>
             <h3 className="card-heading" style={{ margin: 0 }}>
               Erros salvos ({filteredErrors.length})
             </h3>
@@ -143,7 +143,7 @@ export const ReviewAndErrorsView: React.FC = () => {
 
           {filteredErrors.length === 0 ? (
             <div className="empty-state">
-              <p>Nenhum erro nesta lista.</p>
+              <p>Nenhum erro nesta lista</p>
             </div>
           ) : (
             <div className="plain-list">
@@ -164,7 +164,7 @@ export const ReviewAndErrorsView: React.FC = () => {
                           className="btn-game btn-quiet btn-sm"
                           onClick={() => saveErrorNoteEdit(err.id, { resolved: !err.resolved })}
                         >
-                          <CheckCircle2 size={14} strokeWidth={2.2} aria-hidden="true" />
+                          <CheckCircle2 size={14} strokeWidth={1.85} aria-hidden="true" />
                           {err.resolved ? 'Reabrir' : 'Marcar superado'}
                         </button>
                         <button
@@ -173,7 +173,7 @@ export const ReviewAndErrorsView: React.FC = () => {
                           onClick={() => removeErrorNote(err.id)}
                           aria-label="Excluir erro"
                         >
-                          <Trash2 size={14} strokeWidth={2.2} color="#e11d48" aria-hidden="true" />
+                          <Trash2 size={14} strokeWidth={1.85} color="#b8422b" aria-hidden="true" />
                         </button>
                       </div>
                     </div>
