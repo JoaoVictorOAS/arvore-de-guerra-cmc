@@ -2,7 +2,6 @@ import React from 'react';
 import { GameProvider, useGame } from './context/GameContext';
 import { Header } from './components/Header';
 import { IslandMapView } from './components/IslandMapView';
-import { StudyCycleView } from './components/StudyCycleView';
 import { ReviewAndErrorsView } from './components/ReviewAndErrorsView';
 import { AllianceCompareView } from './components/AllianceCompareView';
 import { ProfileAchievementsView } from './components/ProfileAchievementsView';
@@ -63,7 +62,6 @@ const AppContent: React.FC = () => {
 
       <main className="main-container">
         {mainTab === 'tree' && <IslandMapView />}
-        {mainTab === 'cycle' && <StudyCycleView />}
         {mainTab === 'review' && <ReviewAndErrorsView />}
         {mainTab === 'alliances' && <AllianceCompareView />}
         {mainTab === 'profile' && <ProfileAchievementsView />}

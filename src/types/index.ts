@@ -2,7 +2,7 @@ export type StudyPhase = 'fase1' | 'fase2';
 
 export type NodeStatus = 'not_started' | 'in_progress' | 'mastered';
 
-export type MainTab = 'tree' | 'cycle' | 'review' | 'alliances' | 'profile';
+export type MainTab = 'tree' | 'review' | 'alliances' | 'profile';
 
 export type MascotId = 'emerald' | 'gold' | 'sapphire' | 'ruby' | 'crystal';
 

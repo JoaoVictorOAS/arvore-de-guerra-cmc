@@ -24,7 +24,6 @@ import {
   subscribeAlliances,
   subscribeErrorNotes,
   subscribePlayer,
-  subscribeStudySessions,
   updateErrorNoteUserFields,
   upsertErrorNote,
 } from '../services/firestoreService';
@@ -217,17 +216,14 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
   useEffect(() => {
     let unsubPlayer: (() => void) | null = null;
     let unsubErrors: (() => void) | null = null;
-    let unsubSessions: (() => void) | null = null;
     let unsubAlliances: (() => void) | null = null;
 
     const cleanupSubs = () => {
       unsubPlayer?.();
       unsubErrors?.();
-      unsubSessions?.();
       unsubAlliances?.();
       unsubPlayer = null;
       unsubErrors = null;
-      unsubSessions = null;
       unsubAlliances = null;
     };
 
@@ -273,7 +269,6 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
           });
         });
         unsubErrors = subscribeErrorNotes(nextUser.uid, setErrorNotes);
-        unsubSessions = subscribeStudySessions(nextUser.uid, setStudySessions);
         unsubAlliances = subscribeAlliances(nextUser.uid, (list) => {
           setAlliances(list);
         });

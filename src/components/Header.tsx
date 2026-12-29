@@ -5,7 +5,6 @@ import {
   Shield,
   Swords,
   Target,
-  Timer,
   Trophy,
   type LucideIcon,
 } from 'lucide-react';
@@ -43,7 +42,6 @@ export const Header: React.FC = () => {
     badgeGreen?: boolean;
   }[] = [
     { id: 'tree', label: 'Ilhas', Icon: Home },
-    { id: 'cycle', label: 'Ciclo 40/20', Icon: Timer },
     {
       id: 'review',
       label: 'Revisão',
