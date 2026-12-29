@@ -1,0 +1,280 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// - Collection players (ID: Firebase Auth UID) -> PII-free public study profile:
+//     uid (string, immutable, == docId), displayName (string 1..80), photoURL (optional https string <= 1024),
+//     mascotId (enum: emerald|gold|sapphire|ruby|crystal), xp (int 0..10000000), streak (int 0..100000),
+//     maxStreak (int >= streak && <= 100000), totalAttempts (int 0..1000000), totalCorrect (int 0..totalAttempts),
+//     masteredCount (int 0..200), goalQty (int 1..200), goalPct (int 10..100), hideDispensedIT (bool),
+//     activePhase (enum: fase1|fase2), achievements (list <= 40), nodes (map <= 100),
+//     branchStats (map <= 10), createdAt (timestamp == request.time on create, immutable), updatedAt (timestamp == request.time).
+// - Collection error_notes (ID: {ownerId}_{questionHash}) -> private error notebook entry:
+//     ownerId (string, immutable), leafId (string 1..64, immutable), questionHash (string 1..120, immutable),
+//     question (string 1..2000, immutable), correctAnswer (string <= 800, immutable), chosenWrong (string <= 800),
+//     explanation (string <= 2500, immutable), userNote (string <= 1500), missCount (int 1..999, == 1 on create),
+//     resolved (bool), createdAt (timestamp == request.time on create, immutable), updatedAt (timestamp == request.time).
+// - Collection study_sessions (ID: auto) -> private 40/20 study session log:
+//     ownerId (string, immutable), dayKey (mon..sun), phase (enum: fase1|fase2),
+//     branchId (string 1..64), blockType (enum: theory|questions), minutes (int 1..240),
+//     notes (string <= 400), createdAt (timestamp == request.time on create, immutable).
+// - Collection alliances (ID: inviteCode, 4..24 uppercase alnum) -> social challenge group:
+//     inviteCode (string == docId, immutable), name (string 1..80), creatorId (string, immutable),
+//     creatorName (string 1..80, immutable), creatorMascot (enum, immutable),
+//     memberIds (unique list of UIDs, size 1..20), status (enum: active|closed),
+//     createdAt (timestamp == request.time on create, immutable), updatedAt (timestamp == request.time).
+//
+// Access Matrix:
+// - players/{userId}:
+//     get: any signed-in user (no PII stored; enables side-by-side tree comparison inside alliances)
+//     list: owner only (prevents scraping/enumerating all players globally)
+//     create: owner only (userId == request.auth.uid && data.uid == request.auth.uid && createdAt/updatedAt == request.time)
+//     update: owner only (uid and createdAt immutable; updatedAt == request.time)
+//     delete: owner only
+// - error_notes/{noteId}:
+//     get: owner only (handles resource == null safely via exact ${uid}_ prefix check for upsert lookup)
+//     list: owner only (resource.data.ownerId == request.auth.uid)
+//     create: owner only (exact ${uid}_ prefix prevents ID-squatting, missCount == 1, timestamps == request.time)
+//     update: owner only (immutable attribution & question text locked, updatedAt == request.time)
+//     delete: owner only
+// - study_sessions/{sessionId}:
+//     get, list, delete: owner only (ownerId == request.auth.uid)
+//     create: owner only (ownerId == request.auth.uid, createdAt == request.time)
+//     update: owner only (ownerId and createdAt immutable)
+// - alliances/{allianceId}:
+//     get: any signed-in user (join-by-invite-code lookup)
+//     list: signed-in creator or member (request.auth.uid in resource.data.memberIds)
+//     create: signed-in creator (creatorId == request.auth.uid && memberIds == [request.auth.uid], timestamps == request.time)
+//     update:
+//       - creator: may update name, status, updatedAt (immutable creator/invite/member fields locked)
+//       - joining signed-in user: may add ONLY own UID to memberIds (+1 delta, unique, active, <= 20)
+//       - leaving member (non-creator): may remove ONLY own UID from memberIds (-1 delta, unique)
+//     delete: creator only
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidMascot(id) {
+      return id is string && id in ['emerald', 'gold', 'sapphire', 'ruby', 'crystal'];
+    }
+
+    function isValidPhase(phase) {
+      return phase is string && phase in ['fase1', 'fase2'];
+    }
+
+    function isValidOptionalPhotoUrl(url) {
+      return url == '' || (url.size() <= 1024 && url.matches('^https://.*'));
+    }
+
+    function isOwnPrefixedId(docId) {
+      return docId.size() > request.auth.uid.size() + 1
+        && docId[0:request.auth.uid.size() + 1] == request.auth.uid + '_';
+    }
+
+    function isValidPlayer(data) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'mascotId', 'xp', 'streak', 'maxStreak',
+          'totalAttempts', 'totalCorrect', 'masteredCount', 'goalQty', 'goalPct',
+          'hideDispensedIT', 'activePhase', 'achievements', 'nodes', 'branchStats',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'photoURL', 'mascotId', 'xp', 'streak', 'maxStreak',
+          'totalAttempts', 'totalCorrect', 'masteredCount', 'goalQty', 'goalPct',
+          'hideDispensedIT', 'activePhase', 'achievements', 'nodes', 'branchStats',
+          'createdAt', 'updatedAt'
+        ])
+        && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && (!('photoURL' in data) || (data.photoURL is string && isValidOptionalPhotoUrl(data.photoURL)))
+        && isValidMascot(data.mascotId)
+        && data.xp is int && data.xp >= 0 && data.xp <= 10000000
+        && data.streak is int && data.streak >= 0 && data.streak <= 100000
+        && data.maxStreak is int && data.maxStreak >= data.streak && data.maxStreak <= 100000
+        && data.totalAttempts is int && data.totalAttempts >= 0 && data.totalAttempts <= 1000000
+        && data.totalCorrect is int && data.totalCorrect >= 0 && data.totalCorrect <= data.totalAttempts
+        && data.masteredCount is int && data.masteredCount >= 0 && data.masteredCount <= 200
+        && data.goalQty is int && data.goalQty >= 1 && data.goalQty <= 200
+        && data.goalPct is int && data.goalPct >= 10 && data.goalPct <= 100
+        && data.hideDispensedIT is bool
+        && isValidPhase(data.activePhase)
+        && data.achievements is list && data.achievements.size() <= 40
+        && data.nodes is map && data.nodes.size() <= 100
+        && data.branchStats is map && data.branchStats.size() <= 10
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidErrorNote(data) {
+      return data.keys().hasAll([
+          'ownerId', 'leafId', 'questionHash', 'question', 'correctAnswer',
+          'chosenWrong', 'explanation', 'userNote', 'missCount', 'resolved',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'leafId', 'questionHash', 'question', 'correctAnswer',
+          'chosenWrong', 'explanation', 'userNote', 'missCount', 'resolved',
+          'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.leafId is string && data.leafId.size() >= 1 && data.leafId.size() <= 64
+        && data.questionHash is string && data.questionHash.size() >= 1 && data.questionHash.size() <= 120
+        && data.question is string && data.question.size() >= 1 && data.question.size() <= 2000
+        && data.correctAnswer is string && data.correctAnswer.size() <= 800
+        && data.chosenWrong is string && data.chosenWrong.size() <= 800
+        && data.explanation is string && data.explanation.size() <= 2500
+        && data.userNote is string && data.userNote.size() <= 1500
+        && data.missCount is int && data.missCount >= 1 && data.missCount <= 999
+        && data.resolved is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidStudySession(data) {
+      return data.keys().hasAll([
+          'ownerId', 'dayKey', 'phase', 'branchId', 'blockType',
+          'minutes', 'notes', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'dayKey', 'phase', 'branchId', 'blockType',
+          'minutes', 'notes', 'createdAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.dayKey is string && data.dayKey in ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']
+        && isValidPhase(data.phase)
+        && data.branchId is string && data.branchId.size() >= 1 && data.branchId.size() <= 64
+        && data.blockType is string && data.blockType in ['theory', 'questions']
+        && data.minutes is int && data.minutes >= 1 && data.minutes <= 240
+        && data.notes is string && data.notes.size() <= 400
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAlliance(data) {
+      return data.keys().hasAll([
+          'inviteCode', 'name', 'creatorId', 'creatorName', 'creatorMascot',
+          'memberIds', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'inviteCode', 'name', 'creatorId', 'creatorName', 'creatorMascot',
+          'memberIds', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.inviteCode is string && data.inviteCode.size() >= 4 && data.inviteCode.size() <= 24
+        && data.inviteCode.matches('^[A-Z0-9]+$')
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 80
+        && data.creatorId is string && data.creatorId.size() >= 1 && data.creatorId.size() <= 128
+        && data.creatorName is string && data.creatorName.size() >= 1 && data.creatorName.size() <= 80
+        && isValidMascot(data.creatorMascot)
+        && data.memberIds is list && data.memberIds.size() >= 1 && data.memberIds.size() <= 20
+        && data.memberIds.size() == data.memberIds.toSet().size()
+        && data.status is string && data.status in ['active', 'closed']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Note: Game stats (xp, streak, masteredCount, achievements, nodes) are client-maintained in this
+    // prototype to support offline-first sync & JSON backup import without Cloud Functions; review before
+    // competitive/public ranking launches.
+    match /players/{userId} {
+      allow get: if isAuthenticated();
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId)
+        && request.resource.data.uid == userId
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && isValidPlayer(request.resource.data);
+      allow update: if isOwner(userId)
+        && request.resource.data.updatedAt == request.time
+        && isValidPlayer(request.resource.data)
+        && areImmutableFieldsUnchanged(['uid', 'createdAt']);
+      allow delete: if isOwner(userId);
+    }
+
+    match /error_notes/{noteId} {
+      allow get: if isAuthenticated()
+        && ((resource == null && isOwnPrefixedId(noteId))
+          || (resource != null && resource.data.ownerId == request.auth.uid));
+      allow list: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+      allow create: if isAuthenticated()
+        && isOwnPrefixedId(noteId)
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.missCount == 1
+        && request.resource.data.resolved == false
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && isValidErrorNote(request.resource.data);
+      allow update: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid
+        && request.resource.data.updatedAt == request.time
+        && isValidErrorNote(request.resource.data)
+        && areImmutableFieldsUnchanged([
+          'ownerId', 'leafId', 'questionHash', 'question',
+          'correctAnswer', 'explanation', 'createdAt'
+        ]);
+      allow delete: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+    }
+
+    match /study_sessions/{sessionId} {
+      allow get, list: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && isValidStudySession(request.resource.data);
+      allow update: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid
+        && isValidStudySession(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId', 'createdAt']);
+      allow delete: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+    }
+
+    match /alliances/{allianceId} {
+      allow get: if isAuthenticated();
+      allow list: if isAuthenticated()
+        && (resource.data.creatorId == request.auth.uid || request.auth.uid in resource.data.memberIds);
+      allow create: if isAuthenticated()
+        && request.resource.data.inviteCode == allianceId
+        && request.resource.data.creatorId == request.auth.uid
+        && request.resource.data.memberIds == [request.auth.uid]
+        && request.resource.data.status == 'active'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && (!exists(/databases/$(database)/documents/players/$(request.auth.uid))
+          || (request.resource.data.creatorName == get(/databases/$(database)/documents/players/$(request.auth.uid)).data.displayName
+            && request.resource.data.creatorMascot == get(/databases/$(database)/documents/players/$(request.auth.uid)).data.mascotId))
+        && isValidAlliance(request.resource.data);
+      allow update: if isAuthenticated()
+        && request.resource.data.updatedAt == request.time
+        && isValidAlliance(request.resource.data)
+        && areImmutableFieldsUnchanged(['inviteCode', 'creatorId', 'creatorName', 'creatorMascot', 'createdAt'])
+        && (
+          (resource.data.creatorId == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'status', 'updatedAt']))
+          || (resource.data.status == 'active'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberIds', 'updatedAt'])
+            && !(request.auth.uid in resource.data.memberIds)
+            && resource.data.memberIds.size() < 20
+            && request.resource.data.memberIds.size() == resource.data.memberIds.size() + 1
+            && request.resource.data.memberIds.toSet() == resource.data.memberIds.toSet().union([request.auth.uid].toSet()))
+          || (request.auth.uid != resource.data.creatorId
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberIds', 'updatedAt'])
+            && (request.auth.uid in resource.data.memberIds)
+            && request.resource.data.memberIds.size() == resource.data.memberIds.size() - 1
+            && request.resource.data.memberIds.toSet() == resource.data.memberIds.toSet().difference([request.auth.uid].toSet()))
+        );
+      allow delete: if isAuthenticated() && resource.data.creatorId == request.auth.uid;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
