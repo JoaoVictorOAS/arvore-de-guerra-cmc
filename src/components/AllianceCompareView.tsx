@@ -520,6 +520,15 @@ export const AllianceCompareView: React.FC = () => {
                             <strong>{p.rootStats.accuracy}%</strong>
                             <span>acertos</span>
                           </div>
+                          <div className="stat-inline">
+                            <strong>
+                              {Object.values(p.player.nodes || {}).reduce(
+                                (sum, n) => sum + (n?.attempts || 0),
+                                0
+                              )}
+                            </strong>
+                            <span>questões respondidas</span>
+                          </div>
                         </div>
                       </div>
                     );
