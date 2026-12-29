@@ -110,7 +110,7 @@ interface GameContextValue {
 
 const GameContext = createContext<GameContextValue | null>(null);
 
-function hashQuestionText(text: string): string {
+export function hashQuestionText(text: string): string {
   let h = 5381;
   const s = text.trim().toLowerCase().slice(0, 300);
   for (let i = 0; i < s.length; i++) {
@@ -471,6 +471,13 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const nextCorrect = existingLeaf.correct + (isCorrect ? 1 : 0);
       const accuracy = Math.round((nextCorrect / nextAttempts) * 100);
       const nowMs = Date.now();
+      const qHash = hashQuestionText(question.question);
+      const prevHashes = Array.isArray(existingLeaf.answeredHashes)
+        ? existingLeaf.answeredHashes
+        : [];
+      const nextAnsweredHashes = prevHashes.includes(qHash)
+        ? prevHashes
+        : [...prevHashes, qHash].slice(-500);
 
       let nextStatus = existingLeaf.status;
       let nextSrsStage = existingLeaf.srsStage || 0;
@@ -511,6 +518,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
           srsStage: nextSrsStage,
           lastReviewedMs: nowMs,
           nextReviewAtMs,
+          answeredHashes: nextAnsweredHashes,
         },
       };
 
@@ -563,7 +571,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (!isCorrect) {
         await upsertErrorNote(signed.uid, {
           leafId,
-          questionHash: hashQuestionText(question.question),
+          questionHash: qHash,
           question: question.question,
           correctAnswer: question.options[question.correctIndex] || '',
           chosenWrong: question.options[chosenIndex] || '',
@@ -588,6 +596,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
           srsStage: 0,
           lastReviewedMs: null,
           nextReviewAtMs: null,
+          answeredHashes: [],
         },
       };
       const nextProfile: PlayerProfile = { ...current, uid: signed.uid, nodes: nextNodes };

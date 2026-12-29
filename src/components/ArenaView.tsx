@@ -12,7 +12,7 @@ import {
 import { getLocalQuestionsForLeaf } from '../data/questions';
 import { generateQuestionsWithGemini } from '../lib/geminiGenerator';
 import { PARENT_MAP } from '../data/editalTree';
-import { useGame } from '../context/GameContext';
+import { hashQuestionText, useGame } from '../context/GameContext';
 import type { EditalNode, QuestionItem } from '../types';
 
 interface Props {
@@ -26,6 +26,7 @@ export const ArenaView: React.FC<Props> = ({ leaf, onOpenTheory }) => {
   const {
     profile,
     reviewMode,
+    startLeaf,
     recordAnswer,
     resetLeafProgress,
     markLeafMastered,
@@ -43,6 +44,8 @@ export const ArenaView: React.FC<Props> = ({ leaf, onOpenTheory }) => {
 
   const [cursor, setCursor] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
+  const [lockedQuestion, setLockedQuestion] = useState<QuestionItem | null>(null);
+  const [skippedHashes, setSkippedHashes] = useState<string[]>([]);
   const [isGenerating, setIsGenerating] = useState(false);
 
   useEffect(() => {
@@ -67,7 +70,9 @@ export const ArenaView: React.FC<Props> = ({ leaf, onOpenTheory }) => {
   useEffect(() => {
     setCursor(0);
     setSelected(null);
-  }, [leaf.id]);
+    setLockedQuestion(null);
+    setSkippedHashes([]);
+  }, [leaf.id, reviewMode]);
 
   const leafProg = profile.nodes[leaf.id] || {
     status: 'not_started',
@@ -78,21 +83,66 @@ export const ArenaView: React.FC<Props> = ({ leaf, onOpenTheory }) => {
     nextReviewAtMs: null,
   };
 
+  const answeredSet = useMemo(
+    () => new Set(leafProg.answeredHashes || []),
+    [leafProg.answeredHashes]
+  );
+
+  const unansweredPool = useMemo(
+    () => pool.filter((q) => !answeredSet.has(hashQuestionText(q.question))),
+    [pool, answeredSet]
+  );
+
+  const answeredInPoolCount = pool.length - unansweredPool.length;
+
   const accuracy =
     leafProg.attempts > 0 ? Math.round((leafProg.correct / leafProg.attempts) * 100) : 0;
   const qtyPct = Math.min(100, Math.round((leafProg.attempts / Math.max(1, profile.goalQty)) * 100));
-  const currentQuestion = pool.length > 0 ? pool[cursor % pool.length] : null;
+
+  const currentQuestion = useMemo<QuestionItem | null>(() => {
+    if (lockedQuestion) return lockedQuestion;
+    if (reviewMode) {
+      return pool.length > 0 ? pool[cursor % pool.length] : null;
+    }
+    if (unansweredPool.length === 0) return null;
+    const skippedSet = new Set(skippedHashes);
+    const unskipped = unansweredPool.filter(
+      (q) => !skippedSet.has(hashQuestionText(q.question))
+    );
+    if (unskipped.length > 0) return unskipped[0];
+    return unansweredPool[cursor % unansweredPool.length];
+  }, [lockedQuestion, reviewMode, pool, cursor, unansweredPool, skippedHashes]);
+
   const parentId = PARENT_MAP[leaf.id];
 
   const handleChoose = async (idx: number) => {
     if (!currentQuestion || selected !== null) return;
+    setLockedQuestion(currentQuestion);
     setSelected(idx);
     await recordAnswer(leaf.id, currentQuestion, idx, reviewMode);
   };
 
   const handleNext = () => {
-    setSelected(null);
-    setCursor((c) => c + 1);
+    if (reviewMode) {
+      setSelected(null);
+      setLockedQuestion(null);
+      setCursor((c) => c + 1);
+      return;
+    }
+    if (selected !== null) {
+      setSelected(null);
+      setLockedQuestion(null);
+    } else if (currentQuestion) {
+      const qHash = hashQuestionText(currentQuestion.question);
+      setSkippedHashes((prev) => {
+        const next = prev.includes(qHash) ? prev : [...prev, qHash];
+        if (next.length >= unansweredPool.length) {
+          setCursor((c) => c + 1);
+          return [];
+        }
+        return next;
+      });
+    }
   };
 
   const handleGenerateMore = async () => {
@@ -110,7 +160,10 @@ export const ArenaView: React.FC<Props> = ({ leaf, onOpenTheory }) => {
         pool.map((q) => q.question)
       );
       appendQuestionsToCache(leaf.id, fresh);
-      setCursor(pool.length);
+      if (reviewMode) {
+        setCursor(pool.length);
+      }
+      setLockedQuestion(null);
       setSelected(null);
       pushToast(`${fresh.length} novas questões geradas.`, 'success');
     } catch (err) {
@@ -155,7 +208,17 @@ export const ArenaView: React.FC<Props> = ({ leaf, onOpenTheory }) => {
               <Target size={14} strokeWidth={1.85} aria-hidden="true" />
               Ajustar meta
             </button>
-            <button type="button" className="btn-game btn-quiet btn-sm" onClick={() => resetLeafProgress(leaf.id)}>
+            <button
+              type="button"
+              className="btn-game btn-quiet btn-sm"
+              onClick={() => {
+                setSelected(null);
+                setLockedQuestion(null);
+                setSkippedHashes([]);
+                setCursor(0);
+                resetLeafProgress(leaf.id);
+              }}
+            >
               <RefreshCw size={14} strokeWidth={1.85} aria-hidden="true" />
               Reiniciar
             </button>
@@ -177,7 +240,9 @@ export const ArenaView: React.FC<Props> = ({ leaf, onOpenTheory }) => {
           </div>
           <div className="progress-sub-row">
             <span>
-              {pool.length} questões disponíveis ({localQuestions.length} offline, {cloudQuestions.length} na nuvem)
+              {reviewMode
+                ? `${pool.length} questões disponíveis (${localQuestions.length} offline, ${cloudQuestions.length} na nuvem)`
+                : `${unansweredPool.length} restantes de ${pool.length} (${localQuestions.length} offline, ${cloudQuestions.length} na nuvem)`}
               {loadingCloudLeaf === leaf.id ? ' (carregando lotes...)' : ''}
             </span>
             <span>Acertos: {leafProg.correct}, erros: {leafProg.attempts - leafProg.correct}</span>
@@ -221,7 +286,10 @@ export const ArenaView: React.FC<Props> = ({ leaf, onOpenTheory }) => {
         <div className="question-box">
           <div className="question-meta-row">
             <span className="muted-meta">
-              Questão {cursor + 1} (
+              {reviewMode
+                ? `Questão ${cursor + 1}`
+                : `Questão ${Math.min(pool.length, lockedQuestion ? answeredInPoolCount : answeredInPoolCount + 1)}/${pool.length}`}{' '}
+              (
               {currentQuestion.source === 'gemini'
                 ? 'gerada'
                 : currentQuestion.source === 'cloud'
@@ -303,6 +371,33 @@ export const ArenaView: React.FC<Props> = ({ leaf, onOpenTheory }) => {
               onClick={handleNext}
             >
               {selected !== null ? 'Próxima questão' : 'Pular questão'}
+            </button>
+          </div>
+        </div>
+      ) : loadingCloudLeaf === leaf.id ? (
+        <div className="panel-card" style={{ textAlign: 'center' }}>
+          <p className="muted-meta">Carregando questões da nuvem...</p>
+        </div>
+      ) : !reviewMode && pool.length > 0 && unansweredPool.length === 0 ? (
+        <div className="panel-card" style={{ textAlign: 'center' }}>
+          <p className="muted-meta" style={{ marginBottom: 12 }}>
+            Você já respondeu todas as {pool.length} questões disponíveis deste subtópico
+          </p>
+          <div className="toolbar-actions" style={{ justifyContent: 'center' }}>
+            <button
+              type="button"
+              className="btn-game btn-green"
+              disabled={isGenerating}
+              onClick={handleGenerateMore}
+            >
+              {isGenerating ? 'Gerando...' : 'Gerar 5 novas questões'}
+            </button>
+            <button
+              type="button"
+              className="btn-game btn-quiet"
+              onClick={() => startLeaf(leaf.id, true)}
+            >
+              Revisar questões
             </button>
           </div>
         </div>

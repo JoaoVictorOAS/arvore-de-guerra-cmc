@@ -65,6 +65,7 @@ export interface LeafProgress {
   srsStage: number; // 0..5 -> 1d, 3d, 7d, 15d, 30d
   lastReviewedMs: number | null;
   nextReviewAtMs: number | null;
+  answeredHashes?: string[];
 }
 
 export interface BranchStat {
