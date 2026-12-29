@@ -61,6 +61,7 @@ export const AllianceCompareView: React.FC = () => {
   const [selectedAllianceId, setSelectedAllianceId] = useState<string>('all');
   const [selectedRivalUids, setSelectedRivalUids] = useState<string[]>([]);
   const [diffFilter, setDiffFilter] = useState<DiffFilter>('all');
+  const [onlyNonZero, setOnlyNonZero] = useState<boolean>(true);
 
   useEffect(() => {
     if (pendingInviteCode) {
@@ -222,6 +223,8 @@ export const AllianceCompareView: React.FC = () => {
       const noneMastered = !meMaster && rivalsData.every((r) => !r.mastered);
       const meAheadAll = rivalsData.every((r) => compareLeafProgress(myNode, r.node) > 0);
       const anyRivalAhead = rivalsData.some((r) => compareLeafProgress(r.node, myNode) > 0);
+      const hasActivity =
+        myAttempts > 0 || meMaster || rivalsData.some((r) => r.attempts > 0 || r.mastered);
 
       return {
         leaf,
@@ -233,8 +236,10 @@ export const AllianceCompareView: React.FC = () => {
         noneMastered,
         meAheadAll,
         anyRivalAhead,
+        hasActivity,
       };
     }).filter((row) => {
+      if (onlyNonZero && !row.hasActivity) return false;
       if (diffFilter === 'all') return true;
       if (diffFilter === 'both_mastered') return row.allMastered;
       if (diffFilter === 'both_pending') return row.noneMastered;
@@ -242,7 +247,7 @@ export const AllianceCompareView: React.FC = () => {
       if (diffFilter === 'rival_ahead') return row.anyRivalAhead;
       return true;
     });
-  }, [selectedRivals, profile, diffFilter]);
+  }, [selectedRivals, profile, diffFilter, onlyNonZero]);
 
   return (
     <div className="stack-md">
@@ -577,7 +582,7 @@ export const AllianceCompareView: React.FC = () => {
 
                 {/* Leaf-by-Leaf Multi-Column Table */}
                 <div>
-                  <div className="filter-row" style={{ marginBottom: 12 }}>
+                  <div className="filter-row compare-filter-bar" style={{ marginBottom: 12 }}>
                     <button
                       type="button"
                       className={`chip-toggle ${diffFilter === 'all' ? 'active' : ''}`}
@@ -613,6 +618,18 @@ export const AllianceCompareView: React.FC = () => {
                     >
                       {isMultiRival ? 'Falta a todos' : 'Falta aos dois'}
                     </button>
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={onlyNonZero}
+                      className={`filter-switch ${onlyNonZero ? 'is-on' : ''}`}
+                      onClick={() => setOnlyNonZero((prev) => !prev)}
+                    >
+                      <span className="filter-switch-track" aria-hidden="true">
+                        <span className="filter-switch-thumb" />
+                      </span>
+                      <span className="filter-switch-label">Não zerados</span>
+                    </button>
                   </div>
 
                   <div className="diff-table-wrap">
@@ -636,43 +653,55 @@ export const AllianceCompareView: React.FC = () => {
                         </tr>
                       </thead>
                       <tbody>
-                        {leafRows.map((row) => (
-                          <tr key={row.leaf.id}>
-                            <td className="subtopic-col">
-                              <strong>{row.leaf.title}</strong>
-                              <div className="muted-meta">{row.leaf.editalRef}</div>
-                            </td>
-                            <td className="player-col-cell">
-                              <span
-                                className={`node-status-pill ${
-                                  row.meMaster ? 'mastered' : row.myAttempts > 0 ? 'in_progress' : 'neutral'
-                                }`}
-                              >
-                                {row.meMaster ? 'Dominado' : `${row.myAcc}% (${row.myAttempts})`}
-                              </span>
-                            </td>
-                            {row.rivalsData.map((rd) => (
-                              <td key={`td-${row.leaf.id}-${rd.uid}`} className="player-col-cell">
-                                <span
-                                  className={`node-status-pill ${
-                                    rd.mastered ? 'mastered' : rd.attempts > 0 ? 'in_progress' : 'neutral'
-                                  }`}
-                                >
-                                  {rd.mastered ? 'Dominado' : `${rd.acc}% (${rd.attempts})`}
-                                </span>
-                              </td>
-                            ))}
-                            <td>
-                              <button
-                                type="button"
-                                className="btn-game btn-quiet btn-sm"
-                                onClick={() => startLeaf(row.leaf.id, false)}
-                              >
-                                Treinar
-                              </button>
+                        {leafRows.length === 0 ? (
+                          <tr>
+                            <td
+                              colSpan={participants.length + 2}
+                              className="muted-meta"
+                              style={{ textAlign: 'center', padding: '16px 12px' }}
+                            >
+                              Nenhum subtópico encontrado para este filtro
                             </td>
                           </tr>
-                        ))}
+                        ) : (
+                          leafRows.map((row) => (
+                            <tr key={row.leaf.id}>
+                              <td className="subtopic-col">
+                                <strong>{row.leaf.title}</strong>
+                                <div className="muted-meta">{row.leaf.editalRef}</div>
+                              </td>
+                              <td className="player-col-cell">
+                                <span
+                                  className={`node-status-pill ${
+                                    row.meMaster ? 'mastered' : row.myAttempts > 0 ? 'in_progress' : 'neutral'
+                                  }`}
+                                >
+                                  {row.meMaster ? 'Dominado' : `${row.myAcc}% (${row.myAttempts})`}
+                                </span>
+                              </td>
+                              {row.rivalsData.map((rd) => (
+                                <td key={`td-${row.leaf.id}-${rd.uid}`} className="player-col-cell">
+                                  <span
+                                    className={`node-status-pill ${
+                                      rd.mastered ? 'mastered' : rd.attempts > 0 ? 'in_progress' : 'neutral'
+                                    }`}
+                                  >
+                                    {rd.mastered ? 'Dominado' : `${rd.acc}% (${rd.attempts})`}
+                                  </span>
+                                </td>
+                              ))}
+                              <td>
+                                <button
+                                  type="button"
+                                  className="btn-game btn-quiet btn-sm"
+                                  onClick={() => startLeaf(row.leaf.id, false)}
+                                >
+                                  Treinar
+                                </button>
+                              </td>
+                            </tr>
+                          ))
+                        )}
                       </tbody>
                     </table>
                   </div>
