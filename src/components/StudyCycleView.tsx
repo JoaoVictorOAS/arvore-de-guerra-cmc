@@ -105,7 +105,7 @@ export const StudyCycleView: React.FC = () => {
           <div>
             <h2 className="section-title">Ciclo semanal 40/20</h2>
             <p className="section-subtitle">
-              1 hora por dia (7 horas/semana), com Informática dispensada e LGPD ativa aos domingos.
+              1 hora por dia (7 horas/semana): 40 min de teoria e 20 min de questões.
             </p>
           </div>
           <div className="filter-row">

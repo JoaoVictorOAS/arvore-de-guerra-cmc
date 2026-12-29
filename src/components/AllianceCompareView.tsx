@@ -58,7 +58,7 @@ export const AllianceCompareView: React.FC = () => {
 
   const leafRows = useMemo(() => {
     if (!rival) return [];
-    return ALL_LEAVES.filter((l) => !(profile.hideDispensedIT && l.dispensed))
+    return ALL_LEAVES
       .map((leaf) => {
         const myNode = profile.nodes[leaf.id];
         const rivalNode = rival.nodes?.[leaf.id];

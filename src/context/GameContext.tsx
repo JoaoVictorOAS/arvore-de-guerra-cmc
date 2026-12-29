@@ -119,9 +119,24 @@ function hashQuestionText(text: string): string {
   return `q_${(h >>> 0).toString(36)}`;
 }
 
+function normalizeLegacyITNodes(rawNodes: Record<string, LeafProgress>): Record<string, LeafProgress> {
+  const merged = { ...buildDefaultNodes(), ...(rawNodes || {}) };
+  for (const id of ['l-3-3-1', 'l-3-3-2']) {
+    const n = merged[id];
+    if (n && n.status === 'mastered' && Number(n.attempts || 0) === 0 && n.lastReviewedMs === null) {
+      merged[id] = {
+        ...n,
+        status: 'not_started',
+        srsStage: 0,
+      };
+    }
+  }
+  return merged;
+}
+
 function createPreviewProfile(): PlayerProfile {
   const nodes = buildDefaultNodes();
-  const summary = computeSummaryFromNodes(nodes, true);
+  const summary = computeSummaryFromNodes(nodes, false);
   return {
     uid: '',
     displayName: 'Visitante',
@@ -135,7 +150,7 @@ function createPreviewProfile(): PlayerProfile {
     masteredCount: summary.masteredCount,
     goalQty: 20,
     goalPct: 100,
-    hideDispensedIT: true,
+    hideDispensedIT: false,
     activePhase: 'fase1',
     achievements: [],
     nodes,
@@ -239,8 +254,8 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
           nextUser.displayName || 'Guardião Legislativo',
           nextUser.photoURL
         );
-        const mergedNodes = { ...buildDefaultNodes(), ...(ensured.nodes || {}) };
-        setProfile({ ...ensured, nodes: mergedNodes });
+        const mergedNodes = normalizeLegacyITNodes(ensured.nodes || {});
+        setProfile({ ...ensured, hideDispensedIT: false, nodes: mergedNodes });
 
         fetchCloudBankSummary()
           .then((summary) => {
@@ -252,7 +267,8 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
           if (!data) return;
           setProfile({
             ...data,
-            nodes: { ...buildDefaultNodes(), ...(data.nodes || {}) },
+            hideDispensedIT: false,
+            nodes: normalizeLegacyITNodes(data.nodes || {}),
           });
         });
         unsubErrors = subscribeErrorNotes(nextUser.uid, setErrorNotes);
@@ -340,8 +356,8 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
       signed.displayName || 'Guardião Legislativo',
       signed.photoURL
     );
-    const mergedNodes = { ...buildDefaultNodes(), ...(ensured.nodes || {}) };
-    const nextProfile = { ...ensured, nodes: mergedNodes };
+    const mergedNodes = normalizeLegacyITNodes(ensured.nodes || {});
+    const nextProfile = { ...ensured, hideDispensedIT: false, nodes: mergedNodes };
     setProfile(nextProfile);
     profileRef.current = nextProfile;
     return signed;
@@ -356,7 +372,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
     (nodeId: string, targetProfile?: PlayerProfile): NodeStats => {
       const p = targetProfile || profile;
       const nodesMap = p.nodes && typeof p.nodes === 'object' ? p.nodes : {};
-      const leaves = getLeavesUnder(nodeId, Boolean(p.hideDispensedIT));
+      const leaves = getLeavesUnder(nodeId, false);
       let mastered = 0;
       let inProgress = 0;
       let attempts = 0;
@@ -386,13 +402,12 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const dueReviewLeaves = useMemo(() => {
     const now = Date.now();
     return ALL_LEAVES.filter((leaf) => {
-      if (profile.hideDispensedIT && leaf.dispensed) return false;
       const lp = profile.nodes[leaf.id];
       if (!lp || lp.status !== 'mastered') return false;
       if (!lp.nextReviewAtMs) return true;
       return lp.nextReviewAtMs <= now;
     }).map((l) => l.id);
-  }, [profile.nodes, profile.hideDispensedIT]);
+  }, [profile.nodes]);
 
   const startLeaf = useCallback((leafId: string, isReview = false) => {
     setReviewMode(isReview);
@@ -499,7 +514,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
         },
       };
 
-      const summary = computeSummaryFromNodes(nextNodes, current.hideDispensedIT);
+      const summary = computeSummaryFromNodes(nextNodes, false);
       const nextProfile: PlayerProfile = {
         ...current,
         uid: signed.uid,
@@ -527,7 +542,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (isReview) toUnlock.push('review_guardian');
 
       for (const branch of SKILL_TREE.children || []) {
-        const bLeaves = getLeavesUnder(branch.id, nextProfile.hideDispensedIT);
+        const bLeaves = getLeavesUnder(branch.id, false);
         if (bLeaves.length > 0 && bLeaves.every((l) => nextNodes[l.id]?.status === 'mastered')) {
           toUnlock.push('branch_master');
         }

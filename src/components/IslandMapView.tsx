@@ -39,7 +39,6 @@ export const IslandMapView: React.FC = () => {
     setCurrentNodeId,
     startLeaf,
     getNodeStats,
-    updateSettings,
     cloudBankTotal,
   } = useGame();
 
@@ -106,10 +105,7 @@ export const IslandMapView: React.FC = () => {
     );
   }
 
-  const visibleChildren = (currentNode.children || []).filter((child) => {
-    if (profile.hideDispensedIT && child.dispensed) return false;
-    return true;
-  });
+  const visibleChildren = currentNode.children || [];
 
   if (currentNode.id === 'root') {
     return (
@@ -136,13 +132,6 @@ export const IslandMapView: React.FC = () => {
                     <div className="progress-fill gold" style={{ width: `${rootStats.pct}%` }} />
                   </div>
                 </div>
-                <button
-                  type="button"
-                  className={`chip-toggle ${profile.hideDispensedIT ? 'active' : ''}`}
-                  onClick={() => updateSettings({ hideDispensedIT: !profile.hideDispensedIT })}
-                >
-                  {profile.hideDispensedIT ? 'Informática oculta (LGPD ativa)' : 'Mostrar apenas LGPD em Informática'}
-                </button>
               </div>
             </div>
             <div className="hero-mascot-float">
@@ -248,9 +237,7 @@ export const IslandMapView: React.FC = () => {
 
           const hasExceptionBadge =
             st.status === 'mastered' ||
-            st.status === 'in_progress' ||
-            Boolean(child.optionalReview) ||
-            Boolean(child.dispensed);
+            st.status === 'in_progress';
 
           return (
             <div
@@ -277,12 +264,6 @@ export const IslandMapView: React.FC = () => {
                     )}
                     {st.status === 'in_progress' && (
                       <span className="node-status-pill in_progress">Em andamento</span>
-                    )}
-                    {child.optionalReview && (
-                      <span className="node-status-pill lgpd">LGPD</span>
-                    )}
-                    {child.dispensed && (
-                      <span className="node-status-pill neutral">Dispensado</span>
                     )}
                     {child.editalRef && (
                       <span className="muted-meta">{child.editalRef}</span>

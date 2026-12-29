@@ -657,13 +657,13 @@ export const SKILL_TREE: EditalNode = {
     },
 
     // =========================================================================
-    // RAMO 3 — CONHECIMENTOS BÁSICOS (FASE 1 — QUA PT / SEX RLM / INFORMÁTICA DISPENSADA + LGPD)
+    // RAMO 3 — CONHECIMENTOS BÁSICOS (FASE 1 — QUA PT / SEX RLM / INFORMÁTICA)
     // =========================================================================
     {
       id: 'b-basicos',
       title: 'Conhecimentos Básicos',
       islandName: 'Ilha do Sábio',
-      subtitle: 'Português (itens 1–7), Raciocínio Lógico (itens 1–7) e Informática dispensada mantendo LGPD opcional.',
+      subtitle: 'Português (itens 1–7), Raciocínio Lógico (itens 1–7) e Noções de Informática (itens 1–7, incluindo LGPD).',
       icon: '📚',
       phase: 'fase1',
       islandColor: '#22c55e',
@@ -840,7 +840,7 @@ export const SKILL_TREE: EditalNode = {
         },
         {
           id: 't-3-3',
-          title: '3.3 Noções de Informática (Dispensada • LGPD Ativa)',
+          title: '3.3 Noções de Informática',
           editalRef: 'Básicos • Itens 1 a 7',
           phase: 'fase1',
           children: [
@@ -849,13 +849,11 @@ export const SKILL_TREE: EditalNode = {
               title: 'Hardware, SO, Pacotes de Escritório e Redes',
               editalRef: 'Informática 1 a 5',
               phase: 'fase1',
-              dispensed: true,
-              defaultMastered: true,
               theoryScroll: {
-                summary: 'Módulo marcado como dispensado por já ser dominado. Mantido aqui para consulta rápida ou treino livre.',
+                summary: 'Conceitos fundamentais de microinformática, sistemas operacionais Windows e Linux, suítes de escritório, redes e computação em nuvem.',
                 keyPoints: [
-                  'Windows 10/11 e Linux: gerenciamento de arquivos e permissões.',
-                  'Word/Writer, Excel/Calc, PowerPoint/Impress: referências absolutas ($) e atalhos.',
+                  'Windows 10/11 e Linux: gerenciamento de arquivos, diretórios e permissões.',
+                  'Word/Writer, Excel/Calc, PowerPoint/Impress: referências absolutas ($), fórmulas e atalhos.',
                   'Arquitetura TCP/IP, HTTP/HTTPS (porta 443), DNS, SMTP/IMAP/POP3 e nuvem (IaaS, PaaS, SaaS).',
                 ],
               },
@@ -865,10 +863,8 @@ export const SKILL_TREE: EditalNode = {
               title: 'Segurança da Informação (Ameaças e Defesas)',
               editalRef: 'Informática 6',
               phase: 'fase1',
-              dispensed: true,
-              defaultMastered: true,
               theoryScroll: {
-                summary: 'Módulo marcado como dispensado por já ser dominado. Revisão rápida opcional.',
+                summary: 'Principais ameaças digitais e boas práticas de proteção, backup e autenticação para o serviço público.',
                 keyPoints: [
                   'Ransomware (sequestro por criptografia), Phishing (isca/fraude), Engenharia Social (manipulação humana).',
                   'Backup (completo, incremental, diferencial), Firewall (filtro de tráfego), Antivírus e 2FA.',
@@ -880,9 +876,8 @@ export const SKILL_TREE: EditalNode = {
               title: 'LGPD — Lei nº 13.709/2018',
               editalRef: 'Informática 7',
               phase: 'fase1',
-              optionalReview: true,
               theoryScroll: {
-                summary: 'Único ponto de Informática mantido ativo para revisão periódica — alta incidência em provas legislativas!',
+                summary: 'Fundamentos da Lei Geral de Proteção de Dados Pessoais: conceitos, bases legais, princípios e agentes de tratamento.',
                 keyPoints: [
                   'Dado pessoal: informação relacionada a pessoa natural identificada ou identificável.',
                   'Dado sensível: origem racial/étnica, convicção religiosa, opinião política, filiação sindical, saúde, vida sexual, genético ou biométrico.',

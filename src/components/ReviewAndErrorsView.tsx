@@ -19,7 +19,6 @@ export const ReviewAndErrorsView: React.FC = () => {
   const [draftNote, setDraftNote] = useState('');
 
   const masteredLeaves = ALL_LEAVES.filter((leaf) => {
-    if (profile.hideDispensedIT && leaf.dispensed) return false;
     return profile.nodes[leaf.id]?.status === 'mastered';
   });
 
@@ -64,13 +63,6 @@ export const ReviewAndErrorsView: React.FC = () => {
             <h3 className="card-heading" style={{ margin: 0 }}>
               Subtópicos dominados ({masteredLeaves.length})
             </h3>
-            <button
-              type="button"
-              className="btn-game btn-quiet btn-sm"
-              onClick={() => startLeaf('l-3-3-3', true)}
-            >
-              Revisar LGPD
-            </button>
           </div>
 
           {masteredLeaves.length === 0 ? (

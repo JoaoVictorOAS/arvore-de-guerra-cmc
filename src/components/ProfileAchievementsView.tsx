@@ -119,16 +119,7 @@ export const ProfileAchievementsView: React.FC = () => {
         <h3 className="card-heading">Preferências e backup</h3>
 
         <div className="settings-stack">
-          <label className="checkbox-row">
-            <input
-              type="checkbox"
-              checked={profile.hideDispensedIT}
-              onChange={(e) => updateSettings({ hideDispensedIT: e.target.checked })}
-            />
-            <span>Ocultar Informática dispensada (manter apenas LGPD)</span>
-          </label>
-
-          <div className="settings-section">
+          <div className="settings-section" style={{ borderTop: 'none', paddingTop: 0 }}>
             <label className="field-label">
               Chave Gemini (opcional, mantida apenas nesta sessão)
               <input

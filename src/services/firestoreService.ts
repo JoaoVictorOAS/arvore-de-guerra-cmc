@@ -33,10 +33,10 @@ export function buildDefaultNodes(): Record<string, LeafProgress> {
   const nodes: Record<string, LeafProgress> = {};
   for (const leaf of ALL_LEAVES) {
     nodes[leaf.id] = {
-      status: leaf.defaultMastered ? 'mastered' : 'not_started',
+      status: 'not_started',
       attempts: 0,
       correct: 0,
-      srsStage: leaf.defaultMastered ? 3 : 0,
+      srsStage: 0,
       lastReviewedMs: null,
       nextReviewAtMs: null,
     };
@@ -46,11 +46,11 @@ export function buildDefaultNodes(): Record<string, LeafProgress> {
 
 export function computeBranchStats(
   nodes: Record<string, LeafProgress>,
-  hideDispensedIT: boolean
+  _hideDispensedIT = false
 ): Record<string, BranchStat> {
   const stats: Record<string, BranchStat> = {};
   for (const branch of SKILL_TREE.children || []) {
-    const leaves = getLeavesUnder(branch.id, hideDispensedIT);
+    const leaves = getLeavesUnder(branch.id, false);
     let mastered = 0;
     let attempts = 0;
     let correct = 0;
@@ -74,12 +74,12 @@ export function computeBranchStats(
 
 export function computeSummaryFromNodes(
   nodes: Record<string, LeafProgress>,
-  hideDispensedIT: boolean
+  _hideDispensedIT = false
 ) {
   let totalAttempts = 0;
   let totalCorrect = 0;
   let masteredCount = 0;
-  const activeLeaves = getLeavesUnder('root', hideDispensedIT);
+  const activeLeaves = getLeavesUnder('root', false);
   for (const leaf of activeLeaves) {
     const p = nodes[leaf.id];
     if (!p) continue;
@@ -87,7 +87,7 @@ export function computeSummaryFromNodes(
     totalCorrect += Number(p.correct || 0);
     if (p.status === 'mastered') masteredCount += 1;
   }
-  const branchStats = computeBranchStats(nodes, hideDispensedIT);
+  const branchStats = computeBranchStats(nodes, false);
   return { totalAttempts, totalCorrect, masteredCount, branchStats };
 }
 
@@ -107,7 +107,7 @@ export async function ensurePlayerProfile(
   }
 
   const defaultNodes = buildDefaultNodes();
-  const summary = computeSummaryFromNodes(defaultNodes, true);
+  const summary = computeSummaryFromNodes(defaultNodes, false);
   const safeName = (displayName || '').trim().slice(0, 80) || 'Guardião Legislativo';
   const safePhoto = photoURL && /^https:\/\//.test(photoURL) ? photoURL.slice(0, 1024) : '';
 
@@ -124,7 +124,7 @@ export async function ensurePlayerProfile(
     masteredCount: summary.masteredCount,
     goalQty: 20,
     goalPct: 100,
-    hideDispensedIT: true,
+    hideDispensedIT: false,
     activePhase: 'fase1' as StudyPhase,
     achievements: [],
     nodes: defaultNodes,
@@ -143,7 +143,7 @@ export async function ensurePlayerProfile(
 
 export async function savePlayerProfile(profile: PlayerProfile): Promise<void> {
   const ref = doc(db, 'players', profile.uid);
-  const summary = computeSummaryFromNodes(profile.nodes, profile.hideDispensedIT);
+  const summary = computeSummaryFromNodes(profile.nodes, false);
   const safePhoto =
     profile.photoURL && /^https:\/\//.test(profile.photoURL)
       ? profile.photoURL.slice(0, 1024)
@@ -161,7 +161,7 @@ export async function savePlayerProfile(profile: PlayerProfile): Promise<void> {
     masteredCount: summary.masteredCount,
     goalQty: Math.max(1, Math.min(200, Math.round(profile.goalQty))),
     goalPct: Math.max(10, Math.min(100, Math.round(profile.goalPct))),
-    hideDispensedIT: Boolean(profile.hideDispensedIT),
+    hideDispensedIT: false,
     activePhase: profile.activePhase === 'fase2' ? 'fase2' : 'fase1',
     achievements: Array.from(new Set(profile.achievements)).slice(0, 40),
     nodes: profile.nodes,
