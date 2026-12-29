@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Shield, Trash2, BookMarked } from 'lucide-react';
+import { CheckCircle2, Shield, Trash2 } from 'lucide-react';
 import { ALL_LEAVES, NODE_MAP } from '../data/editalTree';
 import { useGame } from '../context/GameContext';
 
@@ -30,13 +30,13 @@ export const ReviewAndErrorsView: React.FC = () => {
   });
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+    <div className="stack-md">
       <div className="panel-card">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+        <div className="panel-head-row">
           <div>
-            <h2 className="section-title">🛡️ Fila de Revisão (SRS) & Caderno de Erros</h2>
+            <h2 className="section-title">Revisão e caderno de erros</h2>
             <p className="section-subtitle">
-              Revisão espaçada automática (1 → 3 → 7 → 15 → 30 dias) e captura automática de cada erro da Arena.
+              Revisão espaçada (1, 3, 7, 15 e 30 dias) e erros salvos automaticamente.
             </p>
           </div>
           <div className="filter-row">
@@ -45,14 +45,14 @@ export const ReviewAndErrorsView: React.FC = () => {
               className={`chip-toggle ${subTab === 'srs' ? 'active' : ''}`}
               onClick={() => setSubTab('srs')}
             >
-              🛡️ Revisão ({dueReviewLeaves.length} pendentes)
+              Revisão ({dueReviewLeaves.length})
             </button>
             <button
               type="button"
               className={`chip-toggle ${subTab === 'errors' ? 'active' : ''}`}
               onClick={() => setSubTab('errors')}
             >
-              📕 Caderno de Erros ({errorNotes.filter((e) => !e.resolved).length})
+              Erros ({errorNotes.filter((e) => !e.resolved).length})
             </button>
           </div>
         </div>
@@ -60,26 +60,26 @@ export const ReviewAndErrorsView: React.FC = () => {
 
       {subTab === 'srs' ? (
         <div className="panel-card">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 14 }}>
-            <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', color: '#4f2c12' }}>
-              Subtópicos Dominados ({masteredLeaves.length})
+          <div className="panel-head-row" style={{ marginBottom: 16 }}>
+            <h3 className="card-heading" style={{ margin: 0 }}>
+              Subtópicos dominados ({masteredLeaves.length})
             </h3>
             <button
               type="button"
-              className="btn-game btn-blue btn-sm"
+              className="btn-game btn-quiet btn-sm"
               onClick={() => startLeaf('l-3-3-3', true)}
             >
-              🔒 Treinar LGPD (Opcional)
+              Revisar LGPD
             </button>
           </div>
 
           {masteredLeaves.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: 24, color: '#78716c', fontWeight: 700 }}>
-              <Shield size={40} color="#a8a29e" />
-              <p>Nenhum subtópico dominado ainda. Volte às Ilhas, bata sua meta na Arena e ele aparecerá aqui com agendamento automático de revisão!</p>
+            <div className="empty-state">
+              <Shield size={34} strokeWidth={2} color="#a8a29e" aria-hidden="true" />
+              <p>Nenhum subtópico dominado ainda.</p>
             </div>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div className="plain-list">
               {masteredLeaves.map((leaf) => {
                 const lp = profile.nodes[leaf.id];
                 const isDue = dueReviewLeaves.includes(leaf.id);
@@ -87,29 +87,42 @@ export const ReviewAndErrorsView: React.FC = () => {
                   ? new Date(lp.nextReviewAtMs).toLocaleDateString('pt-BR')
                   : 'Hoje';
                 return (
-                  <div key={leaf.id} className={`node-card ${isDue ? 'in_progress' : 'mastered'}`}>
+                  <div
+                    key={leaf.id}
+                    className={`plain-list-row clickable ${isDue ? 'due' : ''}`}
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => startLeaf(leaf.id, true)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        startLeaf(leaf.id, true);
+                      }
+                    }}
+                  >
                     <div>
-                      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 4 }}>
-                        <span className={`node-status-pill ${isDue ? 'in_progress' : 'mastered'}`}>
-                          {isDue ? '⏰ Revisar agora' : `Próxima: ${nextDate}`}
-                        </span>
-                        <span className="node-status-pill not_started">
-                          Estágio SRS {lp?.srsStage || 0}/5
-                        </span>
+                      <div className="node-meta-row">
+                        {isDue ? (
+                          <span className="node-status-pill in_progress">Revisar agora</span>
+                        ) : (
+                          <span className="muted-meta">Próxima: {nextDate}</span>
+                        )}
+                        <span className="muted-meta">Estágio {lp?.srsStage || 0}/5</span>
                       </div>
-                      <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', color: '#292524' }}>
-                        {leaf.title}
-                      </div>
-                      <div style={{ fontSize: '0.82rem', color: '#57534e', fontWeight: 700 }}>
-                        {leaf.editalRef} • Acertos totais: {lp?.correct || 0}/{lp?.attempts || 0}
+                      <div className="node-title" style={{ fontSize: 'var(--text-base)' }}>{leaf.title}</div>
+                      <div className="muted-meta">
+                        Acertos: {lp?.correct || 0}/{lp?.attempts || 0}
                       </div>
                     </div>
                     <button
                       type="button"
                       className="btn-game btn-green btn-sm"
-                      onClick={() => startLeaf(leaf.id, true)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        startLeaf(leaf.id, true);
+                      }}
                     >
-                      Treino Rápido →
+                      Iniciar revisão
                     </button>
                   </div>
                 );
@@ -119,10 +132,9 @@ export const ReviewAndErrorsView: React.FC = () => {
         </div>
       ) : (
         <div className="panel-card">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 14 }}>
-            <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', color: '#4f2c12' }}>
-              <BookMarked size={20} style={{ verticalAlign: 'middle', marginRight: 6 }} />
-              Erros Salvos ({filteredErrors.length})
+          <div className="panel-head-row" style={{ marginBottom: 16 }}>
+            <h3 className="card-heading" style={{ margin: 0 }}>
+              Erros salvos ({filteredErrors.length})
             </h3>
             <div className="filter-row">
               <button type="button" className={`chip-toggle ${errorFilter === 'open' ? 'active' : ''}`} onClick={() => setErrorFilter('open')}>
@@ -138,83 +150,71 @@ export const ReviewAndErrorsView: React.FC = () => {
           </div>
 
           {filteredErrors.length === 0 ? (
-            <p style={{ color: '#78716c', fontWeight: 700, textAlign: 'center', padding: 20 }}>
-              Nenhum erro nesta lista. Continue treinando na Arena — qualquer erro será guardado aqui automaticamente para você revisar no domingo!
-            </p>
+            <div className="empty-state">
+              <p>Nenhum erro nesta lista.</p>
+            </div>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <div className="plain-list">
               {filteredErrors.map((err) => {
                 const leafTitle = NODE_MAP[err.leafId]?.title || err.leafId;
                 const isEditing = editingNoteId === err.id;
                 return (
-                  <div
-                    key={err.id}
-                    style={{
-                      background: '#fff',
-                      border: `3px solid ${err.resolved ? '#86efac' : '#fda4af'}`,
-                      borderRadius: 18,
-                      padding: 16,
-                    }}
-                  >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', marginBottom: 6 }}>
-                      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                        <span className="node-status-pill lgpd">Erros: {err.missCount}x</span>
-                        <span className="node-status-pill dispensed">{leafTitle}</span>
+                  <article key={err.id} className="error-entry">
+                    <div className="panel-head-row" style={{ marginBottom: 8 }}>
+                      <div className="node-meta-row" style={{ marginBottom: 0 }}>
+                        <span className="node-status-pill lgpd">{err.missCount}x</span>
+                        <span className="muted-meta">{leafTitle}</span>
                         {err.resolved && <span className="node-status-pill mastered">Superado</span>}
                       </div>
-                      <div style={{ display: 'flex', gap: 6 }}>
+                      <div className="toolbar-actions">
                         <button
                           type="button"
-                          className="btn-game btn-green btn-sm"
+                          className="btn-game btn-quiet btn-sm"
                           onClick={() => saveErrorNoteEdit(err.id, { resolved: !err.resolved })}
                         >
-                          <CheckCircle2 size={14} /> {err.resolved ? 'Reabrir' : 'Marcar Superado'}
+                          <CheckCircle2 size={14} strokeWidth={2.2} aria-hidden="true" />
+                          {err.resolved ? 'Reabrir' : 'Marcar superado'}
                         </button>
                         <button
                           type="button"
-                          className="btn-game btn-rose btn-sm"
+                          className="btn-game btn-quiet btn-sm"
                           onClick={() => removeErrorNote(err.id)}
                           aria-label="Excluir erro"
                         >
-                          <Trash2 size={14} />
+                          <Trash2 size={14} strokeWidth={2.2} color="#e11d48" aria-hidden="true" />
                         </button>
                       </div>
                     </div>
 
-                    <div style={{ fontWeight: 800, color: '#1f2937', marginBottom: 8 }}>{err.question}</div>
-                    <div style={{ fontSize: '0.88rem', color: '#be123c', fontWeight: 700, marginBottom: 3 }}>
-                      ✗ Sua última resposta: {err.chosenWrong}
-                    </div>
-                    <div style={{ fontSize: '0.88rem', color: '#15803d', fontWeight: 700, marginBottom: 6 }}>
-                      ✓ Gabarito correto: {err.correctAnswer}
-                    </div>
-                    <div style={{ fontSize: '0.86rem', color: '#57534e', background: '#fffbeb', padding: '8px 12px', borderRadius: 12, marginBottom: 10 }}>
-                      {err.explanation}
-                    </div>
+                    <div className="error-question">{err.question}</div>
+                    <div className="error-wrong">Sua resposta: {err.chosenWrong}</div>
+                    <div className="error-right">Gabarito: {err.correctAnswer}</div>
+                    <div className="error-explanation">{err.explanation}</div>
 
                     {isEditing ? (
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                      <div className="stack-sm">
                         <textarea
                           className="game-textarea"
                           rows={2}
                           value={draftNote}
                           onChange={(e) => setDraftNote(e.target.value)}
-                          placeholder="Escreva seu macete ou por que você caiu na pegadinha..."
+                          placeholder="Escreva uma anotação para revisar depois"
+                          aria-label="Anotação pessoal"
                         />
-                        <div style={{ display: 'flex', gap: 8 }}>
+                        <div className="toolbar-actions">
                           <button
                             type="button"
-                            className="btn-game btn-blue btn-sm"
+                            className="btn-game btn-green btn-sm"
                             onClick={async () => {
                               await saveErrorNoteEdit(err.id, { userNote: draftNote });
                               setEditingNoteId(null);
                             }}
                           >
-                            Salvar Nota
+                            Salvar nota
                           </button>
                           <button
                             type="button"
-                            className="btn-game btn-wood btn-sm"
+                            className="btn-game btn-quiet btn-sm"
                             onClick={() => setEditingNoteId(null)}
                           >
                             Cancelar
@@ -222,23 +222,23 @@ export const ReviewAndErrorsView: React.FC = () => {
                         </div>
                       </div>
                     ) : (
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                        <span style={{ fontSize: '0.84rem', color: '#78350f', fontWeight: 700 }}>
-                          {err.userNote ? `📝 Minha nota: ${err.userNote}` : '📝 Sem anotação pessoal ainda.'}
+                      <div className="panel-head-row" style={{ marginTop: 8 }}>
+                        <span className="muted-meta">
+                          {err.userNote ? `Nota: ${err.userNote}` : 'Sem anotação pessoal'}
                         </span>
                         <button
                           type="button"
-                          className="btn-game btn-gold btn-sm"
+                          className="btn-game btn-quiet btn-sm"
                           onClick={() => {
                             setEditingNoteId(err.id);
                             setDraftNote(err.userNote || '');
                           }}
                         >
-                          {err.userNote ? 'Editar Nota' : 'Adicionar Nota'}
+                          {err.userNote ? 'Editar nota' : 'Adicionar nota'}
                         </button>
                       </div>
                     )}
-                  </div>
+                  </article>
                 );
               })}
             </div>

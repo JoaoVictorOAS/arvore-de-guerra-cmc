@@ -1,11 +1,19 @@
 import React from 'react';
+import {
+  Flame,
+  Home,
+  Shield,
+  Swords,
+  Target,
+  Timer,
+  Trophy,
+} from 'lucide-react';
 import { getComboMultiplier, getLevelInfo, getMascot } from '../data/gamification';
 import { useGame } from '../context/GameContext';
 import type { MainTab } from '../types';
 
 export const Header: React.FC = () => {
   const {
-    user,
     profile,
     mainTab,
     setMainTab,
@@ -14,7 +22,6 @@ export const Header: React.FC = () => {
     dueReviewLeaves,
     errorNotes,
     alliances,
-    handleSignIn,
   } = useGame();
 
   const { current, next, progressPct } = getLevelInfo(profile.xp);
@@ -22,38 +29,53 @@ export const Header: React.FC = () => {
   const mult = getComboMultiplier(profile.streak);
   const unresolvedErrors = errorNotes.filter((e) => !e.resolved).length;
 
-  const tabs: { id: MainTab; label: string; icon: string; badge?: number; badgeGreen?: boolean }[] = [
-    { id: 'tree', label: 'Ilhas & Árvore', icon: '🏝️' },
-    { id: 'cycle', label: 'Ciclo 40/20', icon: '⏱️' },
-    { id: 'review', label: 'Revisão & Erros', icon: '🛡️', badge: dueReviewLeaves.length + unresolvedErrors },
-    { id: 'alliances', label: 'Alianças', icon: '⚔️', badge: alliances.length || undefined, badgeGreen: true },
-    { id: 'profile', label: 'Conquistas & Perfil', icon: '🏆' },
+  const goHome = () => {
+    setMainTab('tree');
+    setCurrentNodeId('root');
+  };
+
+  const tabs: {
+    id: MainTab;
+    label: string;
+    Icon: React.ComponentType<{ size?: number; strokeWidth?: number }>;
+    badge?: number;
+    badgeGreen?: boolean;
+  }[] = [
+    { id: 'tree', label: 'Ilhas e árvore', Icon: Home },
+    { id: 'cycle', label: 'Ciclo 40/20', Icon: Timer },
+    {
+      id: 'review',
+      label: 'Revisão e erros',
+      Icon: Shield,
+      badge: dueReviewLeaves.length + unresolvedErrors,
+    },
+    {
+      id: 'alliances',
+      label: 'Alianças',
+      Icon: Swords,
+      badge: alliances.length || undefined,
+      badgeGreen: true,
+    },
+    { id: 'profile', label: 'Perfil', Icon: Trophy },
   ];
 
   return (
     <header className="game-header">
       <div className="header-inner">
         <div className="header-top">
-          <button
-            type="button"
-            className="brand-btn"
-            onClick={() => {
-              setMainTab('tree');
-              setCurrentNodeId('root');
-            }}
-          >
+          <button type="button" className="brand-btn" onClick={goHome} aria-label="Voltar ao menu inicial">
             <div className="brand-avatar">
               {mascot.usesImage ? (
                 <img src="/assets/dragon_mascot.jpg" alt={mascot.name} />
               ) : (
-                <span>{mascot.emoji}</span>
+                <span aria-hidden="true">{mascot.emoji}</span>
               )}
             </div>
             <div>
               <h1 className="brand-title">Árvore de Guerra</h1>
               <div className="brand-sub">
                 <span className="level-pill">Nv. {current.level}</span>
-                <span>{current.title} • Câmara de Cuiabá</span>
+                <span>{current.title}</span>
               </div>
             </div>
           </button>
@@ -61,60 +83,58 @@ export const Header: React.FC = () => {
           <div className="hud-stats">
             <div className="hud-xp">
               <div className="hud-xp-row">
-                <span>⭐ {profile.xp} XP</span>
-                <span>{next ? `Próx: ${next.minXp}` : 'MAX!'}</span>
+                <span>{profile.xp} XP</span>
+                <span>{next ? `Próx. ${next.minXp}` : 'Máx.'}</span>
               </div>
               <div className="hud-bar-track">
                 <div className="hud-bar-fill" style={{ width: `${progressPct}%` }} />
               </div>
             </div>
 
-            <div className={`hud-chip ${profile.streak >= 3 ? 'combo-hot' : ''}`}>
-              <span>🔥</span>
+            <div className={`hud-chip ${profile.streak >= 3 ? 'combo-hot' : ''}`} title="Sequência atual de acertos">
+              <Flame size={16} strokeWidth={2.2} aria-hidden="true" />
               <span>{profile.streak}x</span>
-              {mult > 1 && <span style={{ fontSize: '0.72rem', opacity: 0.95 }}>({mult}x)</span>}
+              {mult > 1 && <span style={{ fontSize: 'var(--text-xs)' }}>({mult}x)</span>}
             </div>
 
             <button
               type="button"
               className="btn-game btn-gold btn-sm"
               onClick={() => setGoalModalOpen(true)}
+              aria-label={`Ajustar meta: ${profile.goalQty} questões, ${profile.goalPct}%`}
             >
-              🎯 {profile.goalQty}/{profile.goalPct}%
+              <Target size={15} strokeWidth={2.2} aria-hidden="true" />
+              {profile.goalQty}/{profile.goalPct}%
             </button>
 
-            {!user ? (
-              <button
-                type="button"
-                className="btn-game btn-green btn-sm"
-                onClick={handleSignIn}
-              >
-                Entrar com Google
-              </button>
-            ) : (
-              <button
-                type="button"
-                className="btn-game btn-wood btn-sm"
-                onClick={() => setMainTab('profile')}
-              >
-                {mascot.emoji} {profile.displayName.split(' ')[0]}
-              </button>
-            )}
+            <button
+              type="button"
+              className="btn-game btn-wood btn-sm"
+              onClick={() => setMainTab('profile')}
+            >
+              {profile.displayName.split(' ')[0]}
+            </button>
           </div>
         </div>
 
         <nav className="game-tabs" aria-label="Navegação principal">
-          {tabs.map((tab) => (
+          {tabs.map(({ id, label, Icon, badge, badgeGreen }) => (
             <button
-              key={tab.id}
+              key={id}
               type="button"
-              className={`tab-btn ${mainTab === tab.id ? 'active' : ''}`}
-              onClick={() => setMainTab(tab.id)}
+              className={`tab-btn ${mainTab === id ? 'active' : ''}`}
+              onClick={() => {
+                if (id === 'tree') {
+                  goHome();
+                } else {
+                  setMainTab(id);
+                }
+              }}
             >
-              <span>{tab.icon}</span>
-              <span>{tab.label}</span>
-              {tab.badge !== undefined && tab.badge > 0 && (
-                <span className={`tab-badge ${tab.badgeGreen ? 'green' : ''}`}>{tab.badge}</span>
+              <Icon size={16} strokeWidth={2.2} aria-hidden="true" />
+              <span>{label}</span>
+              {badge !== undefined && badge > 0 && (
+                <span className={`tab-badge ${badgeGreen ? 'green' : ''}`}>{badge}</span>
               )}
             </button>
           ))}

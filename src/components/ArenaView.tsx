@@ -1,5 +1,14 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { BookOpen, CheckCircle2, RefreshCw, Sparkles, Trophy, ArrowUp } from 'lucide-react';
+import {
+  ArrowUp,
+  BookOpen,
+  CheckCircle2,
+  Home,
+  RefreshCw,
+  Shield,
+  Target,
+  Trophy,
+} from 'lucide-react';
 import { getLocalQuestionsForLeaf } from '../data/questions';
 import { generateQuestionsWithGemini } from '../lib/geminiGenerator';
 import { PARENT_MAP } from '../data/editalTree';
@@ -72,7 +81,7 @@ export const ArenaView: React.FC<Props> = ({ leaf, onOpenTheory }) => {
 
   const handleGenerateMore = async () => {
     if (!geminiKey.trim()) {
-      pushToast('Adicione sua chave Gemini na aba Conquistas & Perfil para gerar questões inéditas infinitas.', 'warning');
+      pushToast('Adicione sua chave Gemini na aba Perfil para gerar novas questões.', 'warning');
       setMainTab('profile');
       return;
     }
@@ -87,7 +96,7 @@ export const ArenaView: React.FC<Props> = ({ leaf, onOpenTheory }) => {
       appendQuestionsToCache(leaf.id, fresh);
       setCursor(pool.length);
       setSelected(null);
-      pushToast(`${fresh.length} novas questões inéditas geradas!`, 'success');
+      pushToast(`${fresh.length} novas questões geradas.`, 'success');
     } catch (err) {
       pushToast(err instanceof Error ? err.message : 'Erro ao gerar questões.', 'error');
     } finally {
@@ -96,50 +105,53 @@ export const ArenaView: React.FC<Props> = ({ leaf, onOpenTheory }) => {
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+    <div className="stack-md">
       {/* Arena Header */}
       <div className="panel-card">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12, flexWrap: 'wrap' }}>
+        <div className="panel-head-row">
           <div>
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 6 }}>
-              <span className={`node-status-pill ${reviewMode ? 'in_progress' : 'dispensed'}`}>
-                {reviewMode ? '🛡️ Treino Rápido (Revisão SRS)' : '⚔️ Arena Infinita'}
-              </span>
-              {leafProg.status === 'mastered' && (
-                <span className="node-status-pill mastered">
-                  <CheckCircle2 size={13} /> Dominado
+            <div className="node-meta-row">
+              {reviewMode && (
+                <span className="node-status-pill in_progress">
+                  <Shield size={13} strokeWidth={2.2} aria-hidden="true" />
+                  Revisão SRS
                 </span>
               )}
-              {leaf.editalRef && (
-                <span className="node-status-pill not_started">{leaf.editalRef}</span>
+              {leafProg.status === 'mastered' && (
+                <span className="node-status-pill mastered">
+                  <CheckCircle2 size={13} strokeWidth={2.4} aria-hidden="true" />
+                  Dominado
+                </span>
               )}
+              {leaf.editalRef && <span className="muted-meta">{leaf.editalRef}</span>}
             </div>
             <h2 className="section-title">{leaf.title}</h2>
           </div>
 
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <div className="toolbar-actions">
             {leaf.theoryScroll && (
-              <button type="button" className="btn-game btn-blue btn-sm" onClick={onOpenTheory}>
-                <BookOpen size={15} /> Pergaminho
+              <button type="button" className="btn-game btn-quiet btn-sm" onClick={onOpenTheory}>
+                <BookOpen size={15} strokeWidth={2.2} aria-hidden="true" />
+                Pergaminho
               </button>
             )}
-            <button type="button" className="btn-game btn-gold btn-sm" onClick={() => setGoalModalOpen(true)}>
-              🎯 Ajustar Meta
+            <button type="button" className="btn-game btn-quiet btn-sm" onClick={() => setGoalModalOpen(true)}>
+              <Target size={15} strokeWidth={2.2} aria-hidden="true" />
+              Ajustar meta
             </button>
-            <button type="button" className="btn-game btn-wood btn-sm" onClick={() => resetLeafProgress(leaf.id)}>
-              <RefreshCw size={15} /> Resetar
+            <button type="button" className="btn-game btn-quiet btn-sm" onClick={() => resetLeafProgress(leaf.id)}>
+              <RefreshCw size={15} strokeWidth={2.2} aria-hidden="true" />
+              Reiniciar
             </button>
           </div>
         </div>
 
-        <div style={{ marginTop: 14, background: '#fff', border: '2.5px solid #e7e0d2', borderRadius: 16, padding: 12 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, fontSize: '0.86rem', fontWeight: 800, color: '#44403c', marginBottom: 6 }}>
+        <div className="progress-surface">
+          <div className="island-stats-line">
             <span>
-              Tentativas: {leafProg.attempts}/{profile.goalQty} • Taxa atual: {accuracy}%
+              Tentativas: {leafProg.attempts}/{profile.goalQty}, acerto: {accuracy}%
             </span>
-            <span style={{ color: '#0369a1' }}>
-              Meta: {profile.goalQty} questões ({profile.goalPct}%)
-            </span>
+            <span>Meta: {profile.goalQty} ({profile.goalPct}%)</span>
           </div>
           <div className="progress-track">
             <div
@@ -147,68 +159,66 @@ export const ArenaView: React.FC<Props> = ({ leaf, onOpenTheory }) => {
               style={{ width: `${qtyPct}%` }}
             />
           </div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 6, fontSize: '0.78rem', fontWeight: 700, color: '#78716c', flexWrap: 'wrap', gap: 6 }}>
-            <span>📚 {pool.length} questões carregadas ({getLocalQuestionsForLeaf(leaf.id).length} offline)</span>
-            <span>Acertos: {leafProg.correct} • Erros: {leafProg.attempts - leafProg.correct}</span>
+          <div className="progress-sub-row">
+            <span>{pool.length} questões disponíveis ({getLocalQuestionsForLeaf(leaf.id).length} offline)</span>
+            <span>Acertos: {leafProg.correct}, erros: {leafProg.attempts - leafProg.correct}</span>
           </div>
         </div>
       </div>
 
       {/* Victory Banner */}
       {leafProg.status === 'mastered' && !reviewMode && (
-        <div
-          className="panel-card"
-          style={{
-            background: 'linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%)',
-            borderColor: '#15803d',
-            textAlign: 'center',
-          }}
-        >
-          <div style={{ fontSize: 42, lineHeight: 1 }}>
-            <Trophy size={42} color="#15803d" />
-          </div>
-          <h3 style={{ margin: '6px 0 4px', fontFamily: 'var(--font-display)', fontSize: '1.5rem', color: '#14532d' }}>
-            Subtópico Dominado!
-          </h3>
-          <p style={{ margin: '0 0 12px', color: '#166534', fontWeight: 700 }}>
-            Este tema já entrou na sua Fila de Revisão Espaçada. Continue treinando ou volte um degrau para conquistar o próximo nó!
+        <div className="panel-card victory-panel">
+          <Trophy size={36} strokeWidth={2.2} color="#15803d" aria-hidden="true" />
+          <h3 className="victory-title">Subtópico dominado</h3>
+          <p className="victory-desc">
+            Este tema entrou na Fila de Revisão. Você pode continuar treinando, voltar um degrau ou ir ao menu inicial.
           </p>
-          {parentId && (
+          <div className="modal-footer-row" style={{ justifyContent: 'center' }}>
+            {parentId && parentId !== 'root' && (
+              <button
+                type="button"
+                className="btn-game btn-quiet"
+                onClick={() => setCurrentNodeId(parentId)}
+              >
+                <ArrowUp size={16} strokeWidth={2.2} aria-hidden="true" />
+                Voltar um degrau
+              </button>
+            )}
             <button
               type="button"
               className="btn-game btn-green"
-              onClick={() => setCurrentNodeId(parentId)}
+              onClick={() => setCurrentNodeId('root')}
             >
-              <ArrowUp size={16} /> Voltar um degrau na Árvore
+              <Home size={16} strokeWidth={2.2} aria-hidden="true" />
+              Menu inicial
             </button>
-          )}
+          </div>
         </div>
       )}
 
       {/* Question Card */}
       {currentQuestion ? (
         <div className="question-box">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 12 }}>
-            <span className="node-status-pill dispensed">
-              Questão #{cursor + 1} • {currentQuestion.source === 'gemini' ? 'Inédita (IA)' : 'Banco Offline'}
+          <div className="question-meta-row">
+            <span className="muted-meta">
+              Questão {cursor + 1} ({currentQuestion.source === 'gemini' ? 'gerada' : 'offline'})
             </span>
-            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+            <div className="node-meta-row" style={{ marginBottom: 0 }}>
               {currentQuestion.difficulty && (
-                <span className="node-status-pill not_started" style={{ textTransform: 'capitalize' }}>
+                <span className="node-status-pill neutral" style={{ textTransform: 'capitalize' }}>
                   {currentQuestion.difficulty}
                 </span>
               )}
               {currentQuestion.legalRef && (
-                <span className="node-status-pill in_progress">{currentQuestion.legalRef}</span>
+                <span className="node-status-pill neutral">{currentQuestion.legalRef}</span>
               )}
             </div>
           </div>
 
-          <h3 style={{ margin: '0 0 16px', fontSize: '1.12rem', lineHeight: 1.5, color: '#1f2937' }}>
-            {currentQuestion.question}
-          </h3>
+          <h3 className="question-text">{currentQuestion.question}</h3>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <div className="options-list">
             {currentQuestion.options.map((opt, idx) => {
               let cls = 'option-btn';
               if (selected !== null) {
@@ -231,51 +241,51 @@ export const ArenaView: React.FC<Props> = ({ leaf, onOpenTheory }) => {
           </div>
 
           {selected !== null && (
-            <div className="explanation-box">
-              <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.02rem', fontWeight: 700, marginBottom: 4 }}>
+            <div className={`explanation-box ${selected === currentQuestion.correctIndex ? 'ok' : 'err'}`}>
+              <div className="explanation-title">
                 {selected === currentQuestion.correctIndex
-                  ? '✅ Resposta correta! +XP e combo!'
-                  : '❌ Não foi dessa vez — questão salva no seu Caderno de Erros!'}
+                  ? 'Resposta correta.'
+                  : 'Resposta incorreta. Salva no Caderno de Erros.'}
               </div>
               <div>{currentQuestion.explanation}</div>
             </div>
           )}
 
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginTop: 18 }}>
-            <button
-              type="button"
-              className="btn-game btn-gold btn-sm"
-              disabled={isGenerating}
-              onClick={handleGenerateMore}
-            >
-              <Sparkles size={15} /> {isGenerating ? 'Gerando...' : 'Gerar +5 inéditas'}
-            </button>
-
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <div className="arena-footer-row">
+            <div className="toolbar-actions">
+              <button
+                type="button"
+                className="btn-game btn-quiet btn-sm"
+                disabled={isGenerating}
+                onClick={handleGenerateMore}
+              >
+                {isGenerating ? 'Gerando...' : 'Gerar 5 novas questões'}
+              </button>
               {leafProg.status !== 'mastered' && (
                 <button
                   type="button"
-                  className="btn-game btn-wood btn-sm"
+                  className="btn-game btn-quiet btn-sm"
                   onClick={() => markLeafMastered(leaf.id)}
                 >
-                  Marcar Dominado
+                  Marcar dominado
                 </button>
               )}
-              <button
-                type="button"
-                className="btn-game btn-green"
-                onClick={handleNext}
-              >
-                {selected !== null ? 'Próxima Questão →' : 'Pular Questão →'}
-              </button>
             </div>
+
+            <button
+              type="button"
+              className="btn-game btn-green"
+              onClick={handleNext}
+            >
+              {selected !== null ? 'Próxima questão' : 'Pular questão'}
+            </button>
           </div>
         </div>
       ) : (
         <div className="panel-card" style={{ textAlign: 'center' }}>
-          <p style={{ fontWeight: 700 }}>Nenhuma questão carregada ainda para este subtópico.</p>
-          <button type="button" className="btn-game btn-gold" onClick={handleGenerateMore}>
-            <Sparkles size={16} /> Gerar questões com Gemini
+          <p className="muted-meta" style={{ marginBottom: 12 }}>Nenhuma questão carregada para este subtópico.</p>
+          <button type="button" className="btn-game btn-green" onClick={handleGenerateMore}>
+            Gerar 5 novas questões
           </button>
         </div>
       )}

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ShieldCheck, ExternalLink, Lock } from 'lucide-react';
+import { ExternalLink, LogIn } from 'lucide-react';
 import { useGame } from '../context/GameContext';
 
 export const LoginGateView: React.FC = () => {
@@ -40,58 +40,20 @@ export const LoginGateView: React.FC = () => {
         </div>
 
         <div className="login-body">
-          <div className="hero-kicker" style={{ marginBottom: 10 }}>
-            <Lock size={13} /> Acesso Exclusivo com Conta Google
-          </div>
-
           <h1 className="login-title">Árvore de Guerra</h1>
           <p className="login-subtitle">
-            Técnico Legislativo • Câmara Municipal de Cuiabá (MT)
+            Técnico Legislativo, Câmara Municipal de Cuiabá
           </p>
 
           {pendingInviteCode && (
             <div className="login-invite-pill">
-              ⚔️ Convite de Aliança detectado: <strong>{pendingInviteCode}</strong>
-              <div style={{ fontSize: '0.8rem', fontWeight: 700, marginTop: 2 }}>
-                Entre com sua conta Google para aceitar o desafio e comparar suas árvores!
-              </div>
+              Convite de aliança: <strong>{pendingInviteCode}</strong>
             </div>
           )}
 
           <p className="login-copy">
-            Para começar sua jornada, salvar seu progresso na nuvem, desbloquear conquistas e comparar sua árvore com amigos, entre com sua conta Google.
+            Entre com sua conta Google para salvar seu progresso, revisar seus erros e comparar sua árvore com amigos.
           </p>
-
-          <div className="login-highlights">
-            <div className="login-highlight-item">
-              <span>🏝️</span>
-              <div>
-                <strong>4 Ilhas do Edital</strong>
-                <small>49 subtópicos livres</small>
-              </div>
-            </div>
-            <div className="login-highlight-item">
-              <span>⏱️</span>
-              <div>
-                <strong>Ciclo 40/20</strong>
-                <small>Fase 1 & Fase 2</small>
-              </div>
-            </div>
-            <div className="login-highlight-item">
-              <span>📚</span>
-              <div>
-                <strong>180+ Questões</strong>
-                <small>Offline + Caderno</small>
-              </div>
-            </div>
-            <div className="login-highlight-item">
-              <span>⚔️</span>
-              <div>
-                <strong>Alianças</strong>
-                <small>Duelo lado a lado</small>
-              </div>
-            </div>
-          </div>
 
           {authBannerError && (
             <div className="login-error-box" role="alert">
@@ -106,8 +68,8 @@ export const LoginGateView: React.FC = () => {
               disabled={signingIn}
               onClick={onEnterClick}
             >
-              <ShieldCheck size={20} />
-              {signingIn ? 'Conectando...' : 'Entrar com Google para Começar'}
+              <LogIn size={18} strokeWidth={2.2} aria-hidden="true" />
+              {signingIn ? 'Conectando...' : 'Entrar com Google'}
             </button>
 
             {(embeddedPreview || authBannerError) && (
@@ -115,9 +77,10 @@ export const LoginGateView: React.FC = () => {
                 href={standaloneHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-game btn-blue btn-sm"
+                className="btn-game btn-quiet btn-sm"
               >
-                <ExternalLink size={15} /> Abrir no navegador para entrar
+                <ExternalLink size={15} strokeWidth={2.2} aria-hidden="true" />
+                Abrir no navegador
               </a>
             )}
           </div>

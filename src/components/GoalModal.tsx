@@ -3,10 +3,10 @@ import { X } from 'lucide-react';
 import { useGame } from '../context/GameContext';
 
 const PRESETS = [
-  { label: '20/20 (100%)', qty: 20, pct: 100 },
-  { label: '10/10 (90%)', qty: 10, pct: 90 },
-  { label: '15 questões (85%)', qty: 15, pct: 85 },
-  { label: '5 rápidas (80%)', qty: 5, pct: 80 },
+  { label: '20 / 100%', qty: 20, pct: 100 },
+  { label: '10 / 90%', qty: 10, pct: 90 },
+  { label: '15 / 85%', qty: 15, pct: 85 },
+  { label: '5 / 80%', qty: 5, pct: 80 },
 ];
 
 export const GoalModal: React.FC = () => {
@@ -28,19 +28,20 @@ export const GoalModal: React.FC = () => {
 
   return (
     <div className="modal-backdrop" onClick={() => setGoalModalOpen(false)}>
-      <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-          <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.35rem', color: '#4f2c12' }}>
-            🎯 Meta de Domínio
+      <div className="modal-card" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="goal-modal-title">
+        <div className="modal-header-row">
+          <h3 id="goal-modal-title" className="section-title">
+            Meta de domínio
           </h3>
-          <button type="button" className="btn-game btn-wood btn-sm" onClick={() => setGoalModalOpen(false)}>
-            <X size={16} />
+          <button
+            type="button"
+            className="btn-game btn-quiet btn-sm"
+            onClick={() => setGoalModalOpen(false)}
+            aria-label="Fechar janela"
+          >
+            <X size={16} strokeWidth={2.2} aria-hidden="true" />
           </button>
         </div>
-
-        <p style={{ marginTop: 0, color: '#57534e', fontWeight: 600 }}>
-          Defina quantas questões e qual aproveitamento mínimo você precisa para conquistar cada subtópico.
-        </p>
 
         <div className="filter-row" style={{ marginBottom: 16 }}>
           {PRESETS.map((p) => (
@@ -58,9 +59,9 @@ export const GoalModal: React.FC = () => {
           ))}
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 18 }}>
-          <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontWeight: 700, color: '#4f2c12' }}>
-            Qtd. mínima de questões
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 20 }}>
+          <label className="field-label">
+            Questões mínimas
             <input
               type="number"
               min={1}
@@ -70,7 +71,7 @@ export const GoalModal: React.FC = () => {
               onChange={(e) => setQty(Number(e.target.value))}
             />
           </label>
-          <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontWeight: 700, color: '#4f2c12' }}>
+          <label className="field-label">
             Acerto mínimo (%)
             <input
               type="number"
@@ -83,12 +84,12 @@ export const GoalModal: React.FC = () => {
           </label>
         </div>
 
-        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
-          <button type="button" className="btn-game btn-wood" onClick={() => setGoalModalOpen(false)}>
+        <div className="modal-footer-row">
+          <button type="button" className="btn-game btn-quiet" onClick={() => setGoalModalOpen(false)}>
             Cancelar
           </button>
           <button type="button" className="btn-game btn-green" onClick={handleSave}>
-            Salvar Meta
+            Salvar meta
           </button>
         </div>
       </div>

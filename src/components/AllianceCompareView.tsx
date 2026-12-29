@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Copy, LogOut, PlusCircle, Swords, Trash2, UserPlus } from 'lucide-react';
+import { Copy, LogOut, Plus, Trash2, UserPlus } from 'lucide-react';
 import { ALL_LEAVES, SKILL_TREE } from '../data/editalTree';
 import { getLevelInfo, getMascot } from '../data/gamification';
 import { useGame } from '../context/GameContext';
@@ -19,7 +19,6 @@ export const AllianceCompareView: React.FC = () => {
     handleDeleteAlliance,
     pendingInviteCode,
     clearPendingInviteCode,
-    handleSignIn,
     pushToast,
     getNodeStats,
     startLeaf,
@@ -51,9 +50,9 @@ export const AllianceCompareView: React.FC = () => {
   const copyText = async (text: string, label: string) => {
     try {
       await navigator.clipboard.writeText(text);
-      pushToast(`${label} copiado!`, 'success');
+      pushToast(`${label} copiado.`, 'success');
     } catch {
-      pushToast(`Copie manualmente: ${text}`, 'info');
+      pushToast(`Copie: ${text}`, 'info');
     }
   };
 
@@ -94,42 +93,24 @@ export const AllianceCompareView: React.FC = () => {
   const rivalRoot = rival ? getNodeStats('root', rival) : null;
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+    <div className="stack-md">
       <div className="panel-card">
-        <h2 className="section-title">⚔️ Alianças & Duelo de Árvores</h2>
+        <h2 className="section-title">Alianças</h2>
         <p className="section-subtitle">
-          Convide amigos para estudar juntos para a Câmara de Cuiabá e compare acertos, XP e progresso folha por folha!
+          Convide amigos por código ou link para comparar acertos e árvores folha por folha.
         </p>
-
-        {!user && (
-          <div className="auth-banner" style={{ marginTop: 14, marginBottom: 0 }}>
-            <div>
-              <strong style={{ color: '#78350f' }}>Entre com Google para criar ou entrar em uma aliança.</strong>
-              {pendingInviteCode && (
-                <div style={{ fontSize: '0.84rem', color: '#92400e', fontWeight: 700 }}>
-                  Convite detectado: <strong>{pendingInviteCode}</strong>
-                </div>
-              )}
-            </div>
-            <button type="button" className="btn-game btn-green btn-sm" onClick={handleSignIn}>
-              Entrar com Google
-            </button>
-          </div>
-        )}
       </div>
 
       {/* Create & Join Forms */}
       <div className="compare-duel-grid">
         <div className="panel-card">
-          <h3 style={{ margin: '0 0 10px', fontFamily: 'var(--font-display)', color: '#4f2c12' }}>
-            <PlusCircle size={18} style={{ verticalAlign: 'middle', marginRight: 6 }} />
-            Criar Nova Aliança
-          </h3>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <h3 className="card-heading">Criar aliança</h3>
+          <div className="form-inline-row">
             <input
               type="text"
               className="game-input"
-              placeholder="Nome do clã (ex.: Esquadrão Cuiabá)"
+              placeholder="Nome do grupo"
+              aria-label="Nome do grupo"
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
               style={{ flex: 1, minWidth: 180 }}
@@ -142,28 +123,27 @@ export const AllianceCompareView: React.FC = () => {
                 if (created) setNewName('');
               }}
             >
-              Criar Convite
+              <Plus size={16} strokeWidth={2.2} aria-hidden="true" />
+              Criar convite
             </button>
           </div>
         </div>
 
         <div className="panel-card">
-          <h3 style={{ margin: '0 0 10px', fontFamily: 'var(--font-display)', color: '#4f2c12' }}>
-            <UserPlus size={18} style={{ verticalAlign: 'middle', marginRight: 6 }} />
-            Entrar com Código de Convite
-          </h3>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <h3 className="card-heading">Entrar com código</h3>
+          <div className="form-inline-row">
             <input
               type="text"
               className="game-input"
-              placeholder="Ex.: CMC9X2K7A"
+              placeholder="Código de convite"
+              aria-label="Código de convite"
               value={joinCode}
               onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
               style={{ flex: 1, minWidth: 160, textTransform: 'uppercase' }}
             />
             <button
               type="button"
-              className="btn-game btn-blue"
+              className="btn-game btn-quiet"
               onClick={async () => {
                 const joined = await handleJoinAlliance(joinCode);
                 if (joined) {
@@ -172,7 +152,8 @@ export const AllianceCompareView: React.FC = () => {
                 }
               }}
             >
-              Entrar
+              <UserPlus size={16} strokeWidth={2.2} aria-hidden="true" />
+              Entrar na aliança
             </button>
           </div>
         </div>
@@ -181,10 +162,8 @@ export const AllianceCompareView: React.FC = () => {
       {/* Active Alliances List */}
       {alliances.length > 0 && (
         <div className="panel-card">
-          <h3 style={{ margin: '0 0 12px', fontFamily: 'var(--font-display)', color: '#4f2c12' }}>
-            Suas Alianças ({alliances.length})
-          </h3>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <h3 className="card-heading">Suas alianças ({alliances.length})</h3>
+          <div className="plain-list">
             {alliances.map((a) => {
               const inviteLink =
                 typeof window !== 'undefined'
@@ -192,45 +171,48 @@ export const AllianceCompareView: React.FC = () => {
                   : `/?invite=${a.inviteCode}`;
               const isCreator = user?.uid === a.creatorId;
               return (
-                <div key={a.id} className="node-card">
+                <div key={a.id} className="plain-list-row">
                   <div>
-                    <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', color: '#292524' }}>
+                    <div className="node-title" style={{ fontSize: 'var(--text-base)' }}>
                       {getMascot(a.creatorMascot).emoji} {a.name}
                     </div>
-                    <div style={{ fontSize: '0.84rem', color: '#57534e', fontWeight: 700 }}>
-                      Código: <strong>{a.inviteCode}</strong> • Jogadores: {a.memberIds.length}/20
+                    <div className="muted-meta">
+                      Código: <strong>{a.inviteCode}</strong>, jogadores: {a.memberIds.length}/20
                     </div>
                   </div>
-                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  <div className="toolbar-actions">
                     <button
                       type="button"
                       className="btn-game btn-gold btn-sm"
                       onClick={() => copyText(inviteLink, 'Link de convite')}
                     >
-                      <Copy size={14} /> Copiar Link
+                      <Copy size={14} strokeWidth={2.2} aria-hidden="true" />
+                      Copiar link
                     </button>
                     <button
                       type="button"
-                      className="btn-game btn-blue btn-sm"
+                      className="btn-game btn-quiet btn-sm"
                       onClick={() => copyText(a.inviteCode, 'Código')}
                     >
-                      Código
+                      Copiar código
                     </button>
                     {isCreator ? (
                       <button
                         type="button"
-                        className="btn-game btn-rose btn-sm"
+                        className="btn-game btn-quiet btn-sm"
+                        aria-label="Excluir aliança"
                         onClick={() => handleDeleteAlliance(a.id)}
                       >
-                        <Trash2 size={14} />
+                        <Trash2 size={14} strokeWidth={2.2} color="#e11d48" aria-hidden="true" />
                       </button>
                     ) : (
                       <button
                         type="button"
-                        className="btn-game btn-wood btn-sm"
+                        className="btn-game btn-quiet btn-sm"
                         onClick={() => handleLeaveAlliance(a.id)}
                       >
-                        <LogOut size={14} /> Sair
+                        <LogOut size={14} strokeWidth={2.2} aria-hidden="true" />
+                        Sair
                       </button>
                     )}
                   </div>
@@ -241,23 +223,23 @@ export const AllianceCompareView: React.FC = () => {
         </div>
       )}
 
-      {/* Side-by-Side Comparison Arena */}
+      {/* Side-by-Side Comparison */}
       <div className="panel-card">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 14 }}>
-          <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', color: '#4f2c12' }}>
-            <Swords size={20} style={{ verticalAlign: 'middle', marginRight: 6 }} />
-            Comparador de Árvores Lado a Lado
+        <div className="panel-head-row" style={{ marginBottom: 16 }}>
+          <h3 className="card-heading" style={{ margin: 0 }}>
+            Comparar árvores
           </h3>
           {rivalOptions.length > 0 && (
             <select
               className="game-select"
               style={{ width: 'auto', minWidth: 220 }}
+              aria-label="Escolher jogador para comparar"
               value={selectedRivalUid}
               onChange={(e) => setSelectedRivalUid(e.target.value)}
             >
               {rivalOptions.map((r) => (
                 <option key={r.uid} value={r.uid}>
-                  {getMascot(r.mascotId).emoji} {r.displayName} (Nv. {getLevelInfo(r.xp).current.level})
+                  {r.displayName} (Nv. {getLevelInfo(r.xp).current.level})
                 </option>
               ))}
             </select>
@@ -265,92 +247,60 @@ export const AllianceCompareView: React.FC = () => {
         </div>
 
         {!rival || !rivalRoot ? (
-          <div style={{ textAlign: 'center', padding: 24, color: '#78716c', fontWeight: 700 }}>
-            Crie uma aliança acima, copie o link de convite e envie para um amigo! Assim que ele entrar, a árvore dele aparecerá lado a lado com a sua aqui.
+          <div className="empty-state">
+            <p>Compartilhe um link de convite para comparar sua árvore com outro jogador.</p>
           </div>
         ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            {/* Duel Header Cards */}
+          <div className="stack-md">
             <div className="compare-duel-grid">
               <div className="player-duel-card">
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <span style={{ fontSize: 36 }}>{getMascot(profile.mascotId).emoji}</span>
+                <div className="duel-player-head">
+                  <span style={{ fontSize: 32 }} aria-hidden="true">{getMascot(profile.mascotId).emoji}</span>
                   <div>
-                    <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', color: '#0369a1' }}>
-                      {profile.displayName} (Você)
-                    </div>
-                    <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#57534e' }}>
-                      Nv. {getLevelInfo(profile.xp).current.level} • {getLevelInfo(profile.xp).current.title}
+                    <div className="duel-name me">{profile.displayName} (você)</div>
+                    <div className="muted-meta">
+                      Nv. {getLevelInfo(profile.xp).current.level}, {getLevelInfo(profile.xp).current.title}
                     </div>
                   </div>
                 </div>
-                <div className="stats-mini-grid">
-                  <div className="stat-pill-box">
-                    <div className="stat-pill-val">{profile.xp}</div>
-                    <div className="stat-pill-lbl">XP</div>
-                  </div>
-                  <div className="stat-pill-box">
-                    <div className="stat-pill-val">{myRoot.pct}%</div>
-                    <div className="stat-pill-lbl">Árvore</div>
-                  </div>
-                  <div className="stat-pill-box">
-                    <div className="stat-pill-val">{myRoot.accuracy}%</div>
-                    <div className="stat-pill-lbl">Acertos</div>
-                  </div>
+                <div className="inline-stats spread">
+                  <div className="stat-inline"><strong>{profile.xp}</strong><span>XP</span></div>
+                  <div className="stat-inline"><strong>{myRoot.pct}%</strong><span>árvore</span></div>
+                  <div className="stat-inline"><strong>{myRoot.accuracy}%</strong><span>acertos</span></div>
                 </div>
               </div>
 
               <div className="player-duel-card rival">
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <span style={{ fontSize: 36 }}>{getMascot(rival.mascotId).emoji}</span>
+                <div className="duel-player-head">
+                  <span style={{ fontSize: 32 }} aria-hidden="true">{getMascot(rival.mascotId).emoji}</span>
                   <div>
-                    <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', color: '#be123c' }}>
-                      {rival.displayName}
-                    </div>
-                    <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#57534e' }}>
-                      Nv. {getLevelInfo(rival.xp).current.level} • {getLevelInfo(rival.xp).current.title}
+                    <div className="duel-name rival">{rival.displayName}</div>
+                    <div className="muted-meta">
+                      Nv. {getLevelInfo(rival.xp).current.level}, {getLevelInfo(rival.xp).current.title}
                     </div>
                   </div>
                 </div>
-                <div className="stats-mini-grid">
-                  <div className="stat-pill-box">
-                    <div className="stat-pill-val">{rival.xp}</div>
-                    <div className="stat-pill-lbl">XP</div>
-                  </div>
-                  <div className="stat-pill-box">
-                    <div className="stat-pill-val">{rivalRoot.pct}%</div>
-                    <div className="stat-pill-lbl">Árvore</div>
-                  </div>
-                  <div className="stat-pill-box">
-                    <div className="stat-pill-val">{rivalRoot.accuracy}%</div>
-                    <div className="stat-pill-lbl">Acertos</div>
-                  </div>
+                <div className="inline-stats spread">
+                  <div className="stat-inline"><strong>{rival.xp}</strong><span>XP</span></div>
+                  <div className="stat-inline"><strong>{rivalRoot.pct}%</strong><span>árvore</span></div>
+                  <div className="stat-inline"><strong>{rivalRoot.accuracy}%</strong><span>acertos</span></div>
                 </div>
               </div>
             </div>
 
-            {/* Branch Comparison Bars */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div className="plain-list">
               {(SKILL_TREE.children || []).map((branch) => {
                 const me = getNodeStats(branch.id, profile);
                 const rv = getNodeStats(branch.id, rival);
                 return (
-                  <div
-                    key={branch.id}
-                    style={{
-                      background: '#fff',
-                      border: '2.5px solid #e7e0d2',
-                      borderRadius: 16,
-                      padding: 12,
-                    }}
-                  >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-display)', fontWeight: 700, color: '#4f2c12', marginBottom: 6 }}>
-                      <span>{branch.icon} {branch.title}</span>
-                      <span style={{ fontSize: '0.84rem' }}>
-                        Você {me.pct}% ({me.accuracy}% ac.) × Amigo {rv.pct}% ({rv.accuracy}% ac.)
+                  <div key={branch.id} className="compare-branch-row">
+                    <div className="island-stats-line">
+                      <span style={{ fontWeight: 700, color: '#292524' }}>{branch.title}</span>
+                      <span>
+                        Você {me.pct}% ({me.accuracy}%) vs {rival.displayName.split(' ')[0]} {rv.pct}% ({rv.accuracy}%)
                       </span>
                     </div>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+                    <div className="stack-xs">
                       <div className="progress-track" style={{ height: 10 }}>
                         <div className="progress-fill blue" style={{ width: `${me.pct}%` }} />
                       </div>
@@ -363,14 +313,13 @@ export const AllianceCompareView: React.FC = () => {
               })}
             </div>
 
-            {/* Leaf-by-Leaf Differential Table */}
             <div>
-              <div className="filter-row" style={{ marginBottom: 10 }}>
+              <div className="filter-row" style={{ marginBottom: 12 }}>
                 <button type="button" className={`chip-toggle ${diffFilter === 'all' ? 'active' : ''}`} onClick={() => setDiffFilter('all')}>
                   Todos
                 </button>
                 <button type="button" className={`chip-toggle ${diffFilter === 'me_ahead' ? 'active' : ''}`} onClick={() => setDiffFilter('me_ahead')}>
-                  Estou na frente
+                  Você na frente
                 </button>
                 <button type="button" className={`chip-toggle ${diffFilter === 'rival_ahead' ? 'active' : ''}`} onClick={() => setDiffFilter('rival_ahead')}>
                   Amigo na frente
@@ -379,7 +328,7 @@ export const AllianceCompareView: React.FC = () => {
                   Ambos dominaram
                 </button>
                 <button type="button" className={`chip-toggle ${diffFilter === 'both_pending' ? 'active' : ''}`} onClick={() => setDiffFilter('both_pending')}>
-                  Falta pros dois
+                  Falta aos dois
                 </button>
               </div>
 
@@ -398,22 +347,22 @@ export const AllianceCompareView: React.FC = () => {
                       <tr key={row.leaf.id}>
                         <td>
                           <strong>{row.leaf.title}</strong>
-                          <div style={{ fontSize: '0.75rem', color: '#78716c' }}>{row.leaf.editalRef}</div>
+                          <div className="muted-meta">{row.leaf.editalRef}</div>
                         </td>
                         <td>
-                          <span className={`node-status-pill ${row.meMaster ? 'mastered' : row.myAttempts > 0 ? 'in_progress' : 'not_started'}`}>
-                            {row.meMaster ? '✓ Dominado' : `${row.myAcc}% (${row.myAttempts})`}
+                          <span className={`node-status-pill ${row.meMaster ? 'mastered' : row.myAttempts > 0 ? 'in_progress' : 'neutral'}`}>
+                            {row.meMaster ? 'Dominado' : `${row.myAcc}% (${row.myAttempts})`}
                           </span>
                         </td>
                         <td>
-                          <span className={`node-status-pill ${row.rivalMaster ? 'mastered' : row.rivalAttempts > 0 ? 'in_progress' : 'not_started'}`}>
-                            {row.rivalMaster ? '✓ Dominado' : `${row.rivalAcc}% (${row.rivalAttempts})`}
+                          <span className={`node-status-pill ${row.rivalMaster ? 'mastered' : row.rivalAttempts > 0 ? 'in_progress' : 'neutral'}`}>
+                            {row.rivalMaster ? 'Dominado' : `${row.rivalAcc}% (${row.rivalAttempts})`}
                           </span>
                         </td>
                         <td>
                           <button
                             type="button"
-                            className="btn-game btn-green btn-sm"
+                            className="btn-game btn-quiet btn-sm"
                             onClick={() => startLeaf(row.leaf.id, false)}
                           >
                             Treinar
