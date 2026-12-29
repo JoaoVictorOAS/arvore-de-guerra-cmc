@@ -11,19 +11,39 @@ const PRESETS = [
 
 export const GoalModal: React.FC = () => {
   const { goalModalOpen, setGoalModalOpen, profile, updateGoal } = useGame();
-  const [qty, setQty] = useState(profile.goalQty);
-  const [pct, setPct] = useState(profile.goalPct);
+  const [qtyInput, setQtyInput] = useState(String(profile.goalQty));
+  const [pctInput, setPctInput] = useState(String(profile.goalPct));
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    setQty(profile.goalQty);
-    setPct(profile.goalPct);
-  }, [profile.goalQty, profile.goalPct, goalModalOpen]);
+    if (goalModalOpen) {
+      setQtyInput(String(profile.goalQty));
+      setPctInput(String(profile.goalPct));
+      setSaving(false);
+    }
+    // Sync only when modal opens so live snapshots do not overwrite typing
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [goalModalOpen]);
 
   if (!goalModalOpen) return null;
 
-  const handleSave = async () => {
-    await updateGoal(qty, pct);
-    setGoalModalOpen(false);
+  const currentQtyNum = Number(qtyInput);
+  const currentPctNum = Number(pctInput);
+
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (saving) return;
+    const rawQty = qtyInput.trim() === '' ? NaN : Number(qtyInput);
+    const rawPct = pctInput.trim() === '' ? NaN : Number(pctInput);
+    const parsedQty = Number.isFinite(rawQty) ? rawQty : profile.goalQty;
+    const parsedPct = Number.isFinite(rawPct) ? rawPct : profile.goalPct;
+    setSaving(true);
+    try {
+      const ok = await updateGoal(parsedQty, parsedPct);
+      if (ok) setGoalModalOpen(false);
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -43,55 +63,62 @@ export const GoalModal: React.FC = () => {
           </button>
         </div>
 
-        <div className="filter-row" style={{ marginBottom: 16 }}>
-          {PRESETS.map((p) => (
+        <form onSubmit={handleSave}>
+          <div className="filter-row" style={{ marginBottom: 16 }}>
+            {PRESETS.map((p) => (
+              <button
+                key={p.label}
+                type="button"
+                className={`chip-toggle ${currentQtyNum === p.qty && currentPctNum === p.pct ? 'active' : ''}`}
+                onClick={() => {
+                  setQtyInput(String(p.qty));
+                  setPctInput(String(p.pct));
+                }}
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 20 }}>
+            <label className="field-label">
+              Questões mínimas
+              <input
+                type="number"
+                min={1}
+                max={200}
+                className="game-input"
+                value={qtyInput}
+                onChange={(e) => setQtyInput(e.target.value)}
+              />
+            </label>
+            <label className="field-label">
+              Acerto mínimo (%)
+              <input
+                type="number"
+                min={10}
+                max={100}
+                className="game-input"
+                value={pctInput}
+                onChange={(e) => setPctInput(e.target.value)}
+              />
+            </label>
+          </div>
+
+          <div className="modal-footer-row">
             <button
-              key={p.label}
               type="button"
-              className={`chip-toggle ${qty === p.qty && pct === p.pct ? 'active' : ''}`}
-              onClick={() => {
-                setQty(p.qty);
-                setPct(p.pct);
-              }}
+              className="btn-game btn-quiet"
+              disabled={saving}
+              onClick={() => setGoalModalOpen(false)}
             >
-              {p.label}
+              Cancelar
             </button>
-          ))}
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 20 }}>
-          <label className="field-label">
-            Questões mínimas
-            <input
-              type="number"
-              min={1}
-              max={200}
-              className="game-input"
-              value={qty}
-              onChange={(e) => setQty(Number(e.target.value))}
-            />
-          </label>
-          <label className="field-label">
-            Acerto mínimo (%)
-            <input
-              type="number"
-              min={10}
-              max={100}
-              className="game-input"
-              value={pct}
-              onChange={(e) => setPct(Number(e.target.value))}
-            />
-          </label>
-        </div>
-
-        <div className="modal-footer-row">
-          <button type="button" className="btn-game btn-quiet" onClick={() => setGoalModalOpen(false)}>
-            Cancelar
-          </button>
-          <button type="button" className="btn-game btn-green" onClick={handleSave}>
-            Salvar meta
-          </button>
-        </div>
+            <button type="submit" className="btn-game btn-green" disabled={saving}>
+              {saving ? 'Salvando...' : 'Salvar meta'}
+            </button>
+          </div>
+        </form>
       </div>
     </div>
   );

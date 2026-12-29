@@ -149,18 +149,24 @@ export async function savePlayerProfile(profile: PlayerProfile): Promise<void> {
       ? profile.photoURL.slice(0, 1024)
       : '';
 
+  const safeXp = Number.isFinite(Number(profile.xp)) ? Number(profile.xp) : 0;
+  const safeStreak = Number.isFinite(Number(profile.streak)) ? Number(profile.streak) : 0;
+  const safeMaxStreak = Number.isFinite(Number(profile.maxStreak)) ? Number(profile.maxStreak) : safeStreak;
+  const safeGoalQty = Number.isFinite(Number(profile.goalQty)) ? Number(profile.goalQty) : 20;
+  const safeGoalPct = Number.isFinite(Number(profile.goalPct)) ? Number(profile.goalPct) : 100;
+
   const updatePayload = {
     displayName: (profile.displayName || '').trim().slice(0, 80) || 'Guardião Legislativo',
     photoURL: safePhoto,
     mascotId: profile.mascotId,
-    xp: Math.max(0, Math.round(profile.xp)),
-    streak: Math.max(0, Math.round(profile.streak)),
-    maxStreak: Math.max(Math.max(0, Math.round(profile.streak)), Math.round(profile.maxStreak)),
+    xp: Math.max(0, Math.round(safeXp)),
+    streak: Math.max(0, Math.round(safeStreak)),
+    maxStreak: Math.max(Math.max(0, Math.round(safeStreak)), Math.round(safeMaxStreak)),
     totalAttempts: summary.totalAttempts,
     totalCorrect: summary.totalCorrect,
     masteredCount: summary.masteredCount,
-    goalQty: Math.max(1, Math.min(200, Math.round(profile.goalQty))),
-    goalPct: Math.max(10, Math.min(100, Math.round(profile.goalPct))),
+    goalQty: Math.max(1, Math.min(200, Math.round(safeGoalQty))),
+    goalPct: Math.max(10, Math.min(100, Math.round(safeGoalPct))),
     hideDispensedIT: false,
     activePhase: profile.activePhase === 'fase2' ? 'fase2' : 'fase1',
     achievements: Array.from(new Set(profile.achievements)).slice(0, 40),
@@ -173,6 +179,25 @@ export async function savePlayerProfile(profile: PlayerProfile): Promise<void> {
     await updateDoc(ref, updatePayload);
   } catch (err) {
     handleFirestoreError(err, OperationType.UPDATE, `players/${profile.uid}`);
+  }
+}
+
+export async function savePlayerGoal(
+  uid: string,
+  goalQty: number,
+  goalPct: number
+): Promise<void> {
+  const ref = doc(db, 'players', uid);
+  const safeQty = Math.max(1, Math.min(200, Math.round(Number.isFinite(goalQty) ? goalQty : 20)));
+  const safePct = Math.max(10, Math.min(100, Math.round(Number.isFinite(goalPct) ? goalPct : 100)));
+  try {
+    await updateDoc(ref, {
+      goalQty: safeQty,
+      goalPct: safePct,
+      updatedAt: serverTimestamp(),
+    });
+  } catch (err) {
+    handleFirestoreError(err, OperationType.UPDATE, `players/${uid}`);
   }
 }
 

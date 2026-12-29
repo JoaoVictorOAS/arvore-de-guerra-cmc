@@ -19,6 +19,7 @@ import {
   fetchPlayersByIds,
   joinAllianceByCode,
   leaveAlliance,
+  savePlayerGoal,
   savePlayerProfile,
   subscribeAlliances,
   subscribeErrorNotes,
@@ -94,7 +95,7 @@ interface GameContextValue {
   recordAnswer: (leafId: string, question: QuestionItem, chosenIndex: number, isReview?: boolean) => Promise<void>;
   resetLeafProgress: (leafId: string) => Promise<void>;
   markLeafMastered: (leafId: string) => Promise<void>;
-  updateGoal: (qty: number, pct: number) => Promise<void>;
+  updateGoal: (qty: number, pct: number) => Promise<boolean>;
   updateSettings: (patch: Partial<Pick<PlayerProfile, 'displayName' | 'mascotId' | 'hideDispensedIT' | 'activePhase'>>) => Promise<void>;
   saveErrorNoteEdit: (noteId: string, patch: { userNote?: string; resolved?: boolean }) => Promise<void>;
   removeErrorNote: (noteId: string) => Promise<void>;
@@ -641,19 +642,33 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
   );
 
   const updateGoal = useCallback(
-    async (qty: number, pct: number) => {
+    async (qty: number, pct: number): Promise<boolean> => {
       const signed = await requireSignedInUser();
-      if (!signed) return;
+      if (!signed) return false;
+      const prevProfile = profileRef.current;
+      const baseQty = Number.isFinite(Number(qty)) ? Number(qty) : prevProfile.goalQty || 20;
+      const basePct = Number.isFinite(Number(pct)) ? Number(pct) : prevProfile.goalPct || 100;
+      const safeQty = Math.max(1, Math.min(200, Math.round(baseQty)));
+      const safePct = Math.max(10, Math.min(100, Math.round(basePct)));
       const nextProfile = {
-        ...profileRef.current,
+        ...prevProfile,
         uid: signed.uid,
-        goalQty: Math.max(1, Math.min(200, Math.round(qty))),
-        goalPct: Math.max(10, Math.min(100, Math.round(pct))),
+        goalQty: safeQty,
+        goalPct: safePct,
       };
       setProfile(nextProfile);
       profileRef.current = nextProfile;
-      await savePlayerProfile(nextProfile);
-      pushToast(`Nova meta salva: ${nextProfile.goalQty} questões (${nextProfile.goalPct}%)`, 'success');
+      try {
+        await savePlayerGoal(signed.uid, safeQty, safePct);
+        pushToast(`Nova meta salva: ${safeQty} questões (${safePct}%)`, 'success');
+        return true;
+      } catch (err) {
+        console.error('Erro ao salvar meta de domínio:', err);
+        setProfile(prevProfile);
+        profileRef.current = prevProfile;
+        pushToast('Não foi possível salvar a meta. Tente novamente.', 'error');
+        return false;
+      }
     },
     [pushToast, requireSignedInUser]
   );
