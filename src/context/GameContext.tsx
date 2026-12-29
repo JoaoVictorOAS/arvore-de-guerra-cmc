@@ -14,6 +14,8 @@ import {
   deleteAlliance,
   deleteErrorNote,
   ensurePlayerProfile,
+  fetchCloudBankSummary,
+  fetchCloudQuestionsForLeaf,
   fetchPlayersByIds,
   joinAllianceByCode,
   leaveAlliance,
@@ -77,6 +79,10 @@ interface GameContextValue {
   setGeminiKey: (key: string) => void;
   questionCache: Record<string, QuestionItem[]>;
   appendQuestionsToCache: (leafId: string, items: QuestionItem[]) => void;
+  cloudQuestionsByLeaf: Record<string, QuestionItem[]>;
+  loadingCloudLeaf: string | null;
+  cloudBankTotal: number;
+  ensureCloudQuestionsForLeaf: (leafId: string) => Promise<void>;
   pendingInviteCode: string | null;
   clearPendingInviteCode: () => void;
 
@@ -155,6 +161,10 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [goalModalOpen, setGoalModalOpen] = useState(false);
   const [geminiKey, setGeminiKey] = useState('');
   const [questionCache, setQuestionCache] = useState<Record<string, QuestionItem[]>>({});
+  const [cloudQuestionsByLeaf, setCloudQuestionsByLeaf] = useState<Record<string, QuestionItem[]>>({});
+  const [loadingCloudLeaf, setLoadingCloudLeaf] = useState<string | null>(null);
+  const [cloudBankTotal, setCloudBankTotal] = useState<number>(0);
+  const loadedCloudLeavesRef = useRef<Set<string>>(new Set());
   const [pendingInviteCode, setPendingInviteCode] = useState<string | null>(() => {
     if (typeof window === 'undefined') return null;
     const params = new URLSearchParams(window.location.search);
@@ -216,6 +226,9 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setStudySessions([]);
         setAlliances([]);
         setAllianceMembers({});
+        setCloudQuestionsByLeaf({});
+        setCloudBankTotal(0);
+        loadedCloudLeavesRef.current.clear();
         return;
       }
 
@@ -228,6 +241,12 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
         );
         const mergedNodes = { ...buildDefaultNodes(), ...(ensured.nodes || {}) };
         setProfile({ ...ensured, nodes: mergedNodes });
+
+        fetchCloudBankSummary()
+          .then((summary) => {
+            if (summary) setCloudBankTotal(summary.totalQuestions);
+          })
+          .catch((e) => console.warn('Resumo do banco indisponível:', e));
 
         unsubPlayer = subscribePlayer(nextUser.uid, (data) => {
           if (!data) return;
@@ -386,6 +405,25 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
       ...prev,
       [leafId]: [...(prev[leafId] || []), ...items],
     }));
+  }, []);
+
+  const ensureCloudQuestionsForLeaf = useCallback(async (leafId: string) => {
+    if (!auth.currentUser || !leafId) return;
+    if (loadedCloudLeavesRef.current.has(leafId)) return;
+    loadedCloudLeavesRef.current.add(leafId);
+    setLoadingCloudLeaf(leafId);
+    try {
+      const items = await fetchCloudQuestionsForLeaf(leafId);
+      setCloudQuestionsByLeaf((prev) => ({
+        ...prev,
+        [leafId]: items,
+      }));
+    } catch (err) {
+      loadedCloudLeavesRef.current.delete(leafId);
+      console.warn('Falha ao buscar lotes na nuvem:', err);
+    } finally {
+      setLoadingCloudLeaf((curr) => (curr === leafId ? null : curr));
+    }
   }, []);
 
   const unlockAchievementsIfNeeded = (nextProfile: PlayerProfile, newlyUnlocked: string[]) => {
@@ -837,6 +875,10 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setGeminiKey,
         questionCache,
         appendQuestionsToCache,
+        cloudQuestionsByLeaf,
+        loadingCloudLeaf,
+        cloudBankTotal,
+        ensureCloudQuestionsForLeaf,
         pendingInviteCode,
         clearPendingInviteCode,
         handleSignIn,

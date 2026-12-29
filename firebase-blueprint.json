@@ -301,6 +301,32 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "QuestionBatch": {
+      "title": "QuestionBatch",
+      "description": "Lote compartilhado de 10 questões por subtópico folha (somente leitura para clientes).",
+      "type": "object",
+      "properties": {
+        "leafId": { "type": "string", "maxLength": 64 },
+        "branchId": { "type": "string", "maxLength": 64 },
+        "batchNumber": { "type": "number" },
+        "count": { "type": "number" },
+        "questions": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["leafId", "branchId", "batchNumber", "count", "questions", "updatedAt"]
+    },
+    "QuestionBankSummary": {
+      "title": "QuestionBankSummary",
+      "description": "Resumo global do banco de questões em nuvem (somente leitura para clientes).",
+      "type": "object",
+      "properties": {
+        "totalQuestions": { "type": "number" },
+        "totalBatches": { "type": "number" },
+        "byLeaf": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["totalQuestions", "totalBatches", "byLeaf", "updatedAt"]
     }
   },
   "firestore": {
@@ -319,6 +345,14 @@
     "/alliances/{allianceId}": {
       "schema": "Alliance",
       "description": "Alianças e códigos de convite para comparar árvores e acertos entre jogadores."
+    },
+    "/question_batches/{batchId}": {
+      "schema": "QuestionBatch",
+      "description": "Lotes de questões de concurso compartilhados por folha do edital (escrita restrita a Admin/servidor)."
+    },
+    "/question_bank_meta/{docId}": {
+      "schema": "QuestionBankSummary",
+      "description": "Totais e estatísticas do banco de questões na nuvem (escrita restrita a Admin/servidor)."
     }
   }
 }

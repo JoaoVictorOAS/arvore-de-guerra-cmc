@@ -11,6 +11,7 @@ import {
   Swords,
 } from 'lucide-react';
 import { getPathToNode, NODE_MAP, PARENT_MAP, SKILL_TREE } from '../data/editalTree';
+import { TOTAL_LOCAL_QUESTIONS } from '../data/questions';
 import { useGame } from '../context/GameContext';
 import type { EditalNode } from '../types';
 import { TheoryScrollModal } from './TheoryScrollModal';
@@ -39,6 +40,7 @@ export const IslandMapView: React.FC = () => {
     startLeaf,
     getNodeStats,
     updateSettings,
+    cloudBankTotal,
   } = useGame();
 
   const [scrollNode, setScrollNode] = useState<EditalNode | null>(null);
@@ -48,6 +50,7 @@ export const IslandMapView: React.FC = () => {
   const path = getPathToNode(currentNode.id);
   const parentId = PARENT_MAP[currentNode.id];
   const rootStats = getNodeStats('root');
+  const totalBankQuestions = TOTAL_LOCAL_QUESTIONS + cloudBankTotal;
 
   const navBar = (
     <div className="breadcrumb-bar">
@@ -122,7 +125,7 @@ export const IslandMapView: React.FC = () => {
             <div>
               <h2 className="hero-heading">Ilhas do Edital</h2>
               <p className="hero-desc">
-                Câmara Municipal de Cuiabá, Técnico Legislativo. Escolha qualquer ilha para estudar teoria e resolver questões.
+                Câmara Municipal de Cuiabá, Técnico Legislativo. {totalBankQuestions.toLocaleString('pt-BR')} questões disponíveis no banco.
               </p>
               <div className="hero-progress-row">
                 <div style={{ minWidth: 220 }}>

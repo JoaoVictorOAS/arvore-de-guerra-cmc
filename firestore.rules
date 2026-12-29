@@ -273,6 +273,16 @@ service cloud.firestore {
       allow delete: if isAuthenticated() && resource.data.creatorId == request.auth.uid;
     }
 
+    match /question_batches/{batchId} {
+      allow get, list: if isAuthenticated();
+      allow write: if false;
+    }
+
+    match /question_bank_meta/{docId} {
+      allow get: if isAuthenticated();
+      allow list, write: if false;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

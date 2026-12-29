@@ -49,7 +49,13 @@ export interface QuestionItem {
   explanation: string;
   difficulty?: 'facil' | 'medio' | 'dificil';
   legalRef?: string;
-  source?: 'local' | 'gemini';
+  source?: 'local' | 'cloud' | 'gemini';
+}
+
+export interface CloudBankSummary {
+  totalQuestions: number;
+  totalBatches: number;
+  byLeaf: Record<string, number>;
 }
 
 export interface LeafProgress {

@@ -19,10 +19,12 @@ import { ALL_LEAVES, SKILL_TREE, getLeavesUnder } from '../data/editalTree';
 import type {
   Alliance,
   BranchStat,
+  CloudBankSummary,
   ErrorNote,
   LeafProgress,
   MascotId,
   PlayerProfile,
+  QuestionItem,
   StudyPhase,
   StudySession,
 } from '../types';
@@ -466,4 +468,52 @@ export async function getAllErrorNoteIdsForExport(uid: string): Promise<ErrorNot
   const q = query(collection(db, 'error_notes'), where('ownerId', '==', uid));
   const snap = await getDocs(q);
   return snap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<ErrorNote, 'id'>) }));
+}
+
+export async function fetchCloudBankSummary(): Promise<CloudBankSummary | null> {
+  const ref = doc(db, 'question_bank_meta', 'summary');
+  try {
+    const snap = await getDoc(ref);
+    if (!snap.exists()) return null;
+    const data = snap.data() as Partial<CloudBankSummary>;
+    return {
+      totalQuestions: Number(data.totalQuestions || 0),
+      totalBatches: Number(data.totalBatches || 0),
+      byLeaf: data.byLeaf && typeof data.byLeaf === 'object' ? data.byLeaf : {},
+    };
+  } catch (err) {
+    handleFirestoreError(err, OperationType.GET, 'question_bank_meta/summary');
+  }
+}
+
+export async function fetchCloudQuestionsForLeaf(leafId: string): Promise<QuestionItem[]> {
+  const q = query(collection(db, 'question_batches'), where('leafId', '==', leafId));
+  try {
+    const snap = await getDocs(q);
+    const batches = snap.docs
+      .map((d) => d.data() as { batchNumber?: number; questions?: QuestionItem[] })
+      .sort((a, b) => Number(a.batchNumber || 0) - Number(b.batchNumber || 0));
+
+    const result: QuestionItem[] = [];
+    for (const batch of batches) {
+      if (!Array.isArray(batch.questions)) continue;
+      for (const item of batch.questions) {
+        if (
+          item &&
+          typeof item.question === 'string' &&
+          Array.isArray(item.options) &&
+          item.options.length === 4 &&
+          typeof item.correctIndex === 'number'
+        ) {
+          result.push({
+            ...item,
+            source: 'cloud',
+          });
+        }
+      }
+    }
+    return result;
+  } catch (err) {
+    handleFirestoreError(err, OperationType.LIST, `question_batches/${leafId}`);
+  }
 }

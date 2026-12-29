@@ -34,6 +34,9 @@ export const ArenaView: React.FC<Props> = ({ leaf, onOpenTheory }) => {
     geminiKey,
     questionCache,
     appendQuestionsToCache,
+    cloudQuestionsByLeaf,
+    loadingCloudLeaf,
+    ensureCloudQuestionsForLeaf,
     pushToast,
     setMainTab,
   } = useGame();
@@ -42,11 +45,24 @@ export const ArenaView: React.FC<Props> = ({ leaf, onOpenTheory }) => {
   const [selected, setSelected] = useState<number | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
 
+  useEffect(() => {
+    ensureCloudQuestionsForLeaf(leaf.id);
+  }, [leaf.id, ensureCloudQuestionsForLeaf]);
+
+  const localQuestions = useMemo(() => getLocalQuestionsForLeaf(leaf.id), [leaf.id]);
+  const cloudQuestions = useMemo(() => cloudQuestionsByLeaf[leaf.id] || [], [cloudQuestionsByLeaf, leaf.id]);
+
   const pool = useMemo<QuestionItem[]>(() => {
-    const local = getLocalQuestionsForLeaf(leaf.id);
     const cached = questionCache[leaf.id] || [];
-    return [...local, ...cached];
-  }, [leaf.id, questionCache]);
+    const merged = [...localQuestions, ...cloudQuestions, ...cached];
+    const seen = new Set<string>();
+    return merged.filter((q) => {
+      const key = q.question.trim().toLowerCase().replace(/\s+/g, ' ');
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }, [localQuestions, cloudQuestions, questionCache, leaf.id]);
 
   useEffect(() => {
     setCursor(0);
@@ -160,7 +176,10 @@ export const ArenaView: React.FC<Props> = ({ leaf, onOpenTheory }) => {
             />
           </div>
           <div className="progress-sub-row">
-            <span>{pool.length} questões disponíveis ({getLocalQuestionsForLeaf(leaf.id).length} offline)</span>
+            <span>
+              {pool.length} questões disponíveis ({localQuestions.length} offline, {cloudQuestions.length} na nuvem)
+              {loadingCloudLeaf === leaf.id ? ' — carregando lotes...' : ''}
+            </span>
             <span>Acertos: {leafProg.correct}, erros: {leafProg.attempts - leafProg.correct}</span>
           </div>
         </div>
@@ -202,7 +221,13 @@ export const ArenaView: React.FC<Props> = ({ leaf, onOpenTheory }) => {
         <div className="question-box">
           <div className="question-meta-row">
             <span className="muted-meta">
-              Questão {cursor + 1} ({currentQuestion.source === 'gemini' ? 'gerada' : 'offline'})
+              Questão {cursor + 1} (
+              {currentQuestion.source === 'gemini'
+                ? 'gerada'
+                : currentQuestion.source === 'cloud'
+                  ? 'nuvem'
+                  : 'offline'}
+              )
             </span>
             <div className="node-meta-row" style={{ marginBottom: 0 }}>
               {currentQuestion.difficulty && (
