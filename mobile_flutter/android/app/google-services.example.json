@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "953363796610",
+    "project_id": "chromatic-vista-h3zd3",
+    "storage_bucket": "chromatic-vista-h3zd3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:953363796610:android:9276227c02ce7e48831a9b",
+        "android_client_info": {
+          "package_name": "com.arvoredeguerra.cmc"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "REPLACE_WITH_OAUTH_CLIENT_ID.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.arvoredeguerra.cmc",
+            "certificate_hash": "73810ac7225517134ca074b4afc25f91638373d1"
+          }
+        },
+        {
+          "client_id": "REPLACE_WITH_OAUTH_CLIENT_ID.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "REPLACE_WITH_FIREBASE_ANDROID_API_KEY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "REPLACE_WITH_OAUTH_CLIENT_ID.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "REPLACE_WITH_OAUTH_CLIENT_ID.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.arvoredeguerra.cmc"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

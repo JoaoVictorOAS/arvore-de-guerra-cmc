@@ -1,0 +1,2700 @@
+{
+  "l-1-1-1": [
+    {
+      "id": "esp-1-1-1-q1",
+      "question": "De acordo com a teoria geral do Estado e do Direito Administrativo, são elementos constitutivos clássicos do Estado:",
+      "options": [
+        "População, território e Administração Pública.",
+        "Povo, território e governo soberano.",
+        "Nação, território e Poder Judiciário.",
+        "Povo, cidadania e serviço público."
+      ],
+      "correctIndex": 1,
+      "explanation": "Os três elementos clássicos indispensáveis à formação do Estado são povo (vínculo jurídico-político), território (base física delimitada) e governo soberano (poder supremo na ordem interna e independente na ordem externa). Não se confunde \"povo\" com \"população\" (conceito demográfico/estatístico) nem com \"nação\" (vínculo histórico-cultural).",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-1-1-q2",
+      "question": "Ao analisar o conceito de Administração Pública sob o critério objetivo, material ou funcional, o técnico legislativo refere-se corretamente:",
+      "options": [
+        "Ao conjunto de órgãos, entidades e agentes públicos encarregados de exercer as funções estatais.",
+        "À estrutura política transitória que define os rumos soberanos do Estado.",
+        "À própria atividade administrativa exercida pelo Estado para atender ao interesse público, como serviços públicos e poder de polícia.",
+        "Apenas às pessoas jurídicas de direito público interno integrantes da Administração Direta."
+      ],
+      "correctIndex": 2,
+      "explanation": "Em sentido objetivo, material ou funcional, a Administração Pública significa a atividade administrativa em si (o que é feito: serviços públicos, poder de polícia, fomento e intervenção). Já o conjunto de órgãos, entidades e agentes corresponde ao sentido subjetivo, formal ou orgânico (quem faz).",
+      "difficulty": "medio",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-1-1-q3",
+      "question": "Assinale a alternativa que distingue corretamente os conceitos de Governo e Administração Pública:",
+      "options": [
+        "O Governo exerce atividade permanente, neutra e subordinada; a Administração Pública possui caráter transitório e função política.",
+        "A Administração Pública detém soberania estatal e atua sem vinculação legal; o Governo executa exclusivamente rotinas técnicas.",
+        "Ambos são sinônimos perfeitos no Direito Administrativo brasileiro, pois todo ato administrativo tem natureza política.",
+        "O Governo conduz a função política e diretiva, com maior discricionariedade e transitoriedade; a Administração Pública executa tecnicamente as políticas públicas com impessoalidade e continuidade."
+      ],
+      "correctIndex": 3,
+      "explanation": "O Governo (função política) é responsável pelas decisões estratégicas e pela condução soberana do Estado, sendo transitório e dotado de ampla discricionariedade política. A Administração Pública (função administrativa) é permanente, técnica, neutra e vinculada à lei na execução concreta das políticas públicas.",
+      "difficulty": "medio",
+      "source": "local"
+    }
+  ],
+  "l-1-1-2": [
+    {
+      "id": "esp-1-1-2-q1",
+      "question": "Os princípios constitucionais expressos no caput do art. 37 da Constituição Federal de 1988 são legalidade, impessoalidade, moralidade, publicidade e eficiência. A respeito desse rol, é correto afirmar que o princípio da eficiência:",
+      "options": [
+        "Foi inserido no texto constitucional posteriormente, por meio da Emenda Constitucional nº 19/1998.",
+        "Constava da redação originária da Constituição de 1988 desde a sua promulgação.",
+        "Aplica-se exclusivamente às empresas públicas e sociedades de economia mista.",
+        "Autoriza o administrador público a descumprir a lei sempre que obtiver resultado mais rápido."
+      ],
+      "correctIndex": 0,
+      "explanation": "Na redação original da CF/88 constavam apenas quatro princípios expressos (LIMP). A eficiência foi acrescentada pela Emenda Constitucional nº 19/1998 (Reforma Administrativa), impondo celeridade, economia e rendimento funcional, sempre em harmonia com a legalidade.",
+      "difficulty": "facil",
+      "legalRef": "CF/88, art. 37, caput (EC nº 19/1998)",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-1-2-q2",
+      "question": "Determinado vereador determinou que fossem inseridos seu nome e seu slogan de campanha em folheto institucional custeado pela Câmara Municipal para divulgar obra pública. Essa conduta viola diretamente o princípio da:",
+      "options": [
+        "Continuidade do serviço público.",
+        "Impessoalidade.",
+        "Autotutela.",
+        "Razoabilidade."
+      ],
+      "correctIndex": 1,
+      "explanation": "O art. 37, § 1º, da CF/88 estabelece que a publicidade dos atos e obras dos órgãos públicos deve ter caráter educativo, informativo ou de orientação social, dela não podendo constar nomes, símbolos ou imagens que caracterizem promoção pessoal de autoridades ou servidores — desdobramento direto do princípio da impessoalidade.",
+      "difficulty": "facil",
+      "legalRef": "CF/88, art. 37, § 1º",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-1-2-q3",
+      "question": "Com base na jurisprudência consolidada do STF (Súmula 473) e nos princípios implícitos da Administração Pública, o poder-dever de a própria Administração anular seus atos ilegais e revogar os inconvenientes ou inoportunos decorre do princípio da:",
+      "options": [
+        "Supremacia do interesse privado.",
+        "Especialidade.",
+        "Autotutela.",
+        "Hierarquia mitigada."
+      ],
+      "correctIndex": 2,
+      "explanation": "A Súmula 473/STF consagra o princípio da autotutela: a Administração pode anular seus próprios atos quando eivados de vícios que os tornam ilegais (porque deles não se originam direitos) ou revogá-los por motivo de conveniência ou oportunidade, respeitados os direitos adquiridos e ressalvada a apreciação judicial.",
+      "difficulty": "medio",
+      "legalRef": "Súmulas 346 e 473 do STF",
+      "source": "local"
+    }
+  ],
+  "l-1-2-1": [
+    {
+      "id": "esp-1-2-1-q1",
+      "question": "A distribuição interna de competências entre órgãos integrantes da mesma pessoa jurídica estatal, mantendo-se relação de hierarquia e subordinação, denomina-se:",
+      "options": [
+        "Descentralização por colaboração.",
+        "Tutela administrativa.",
+        "Descentralização por outorga.",
+        "Desconcentração."
+      ],
+      "correctIndex": 3,
+      "explanation": "A desconcentração ocorre dentro de uma única pessoa jurídica, criando órgãos públicos internos submetidos à hierarquia. Já a descentralização transfere atribuições para outra pessoa jurídica (entidade da Administração Indireta ou particular), sem relação de hierarquia.",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-2-1-q2",
+      "question": "Sobre as entidades da Administração Pública Indireta previstas no ordenamento jurídico brasileiro, assinale a alternativa correta:",
+      "options": [
+        "A sociedade de economia mista deve ser constituída obrigatoriamente sob a forma de sociedade anônima (S/A) e tem capital majoritariamente público nas ações com direito a voto.",
+        "A autarquia tem personalidade jurídica de direito privado e depende de autorização legislativa seguida de registro na Junta Comercial.",
+        "A empresa pública pode admitir participação societária majoritária de particulares, desde que autorizada por decreto municipal.",
+        "Existe subordinação hierárquica plena entre a Prefeitura Municipal e suas autarquias, permitindo avocação livre de atos."
+      ],
+      "correctIndex": 0,
+      "explanation": "As sociedades de economia mista têm personalidade de direito privado, forma obrigatória de S/A e maioria do capital votante pertencente ao Poder Público. Autarquias são de direito público e criadas diretamente por lei específica (art. 37, XIX, CF/88). Empresas públicas têm capital 100% público. Entre Administração Direta e Indireta há vinculação/controle finalístico (tutela), não hierarquia.",
+      "difficulty": "medio",
+      "legalRef": "CF/88, art. 37, XIX; Decreto-Lei 200/1967",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-2-1-q3",
+      "question": "Segundo o art. 37, inciso XIX, da Constituição Federal, assinale a entidade cuja criação é feita diretamente por lei específica, e não apenas autorizada por ela:",
+      "options": [
+        "Empresa pública.",
+        "Autarquia.",
+        "Sociedade de economia mista.",
+        "Fundação pública de direito privado."
+      ],
+      "correctIndex": 1,
+      "explanation": "Conforme o art. 37, XIX, da CF/88, somente por lei específica poderá ser CRIADA autarquia e AUTORIZADA a instituição de empresa pública, de sociedade de economia mista e de fundação (de direito privado, sendo que as fundações de direito público — autarquias fundacionais — seguem o regime das autarquias).",
+      "difficulty": "medio",
+      "legalRef": "CF/88, art. 37, XIX",
+      "source": "local"
+    }
+  ],
+  "l-1-2-2": [
+    {
+      "id": "esp-1-2-2-q1",
+      "question": "Segundo a Teoria do Órgão (imputação volitiva), amplamente adotada no Direito Administrativo brasileiro, os atos praticados por um servidor da Câmara Municipal no exercício regular de suas atribuições:",
+      "options": [
+        "São imputados pessoalmente ao órgão legislativo, pois a Câmara possui personalidade jurídica própria distinta do Município.",
+        "Constituem atos privados do agente até que sejam homologados pelo Poder Judiciário.",
+        "São imputados diretamente à pessoa jurídica à qual o órgão pertence (o Município), visto que os órgãos públicos não têm personalidade jurídica própria.",
+        "Só produzem efeitos jurídicos quando ratificados por escrito pelo Prefeito Municipal."
+      ],
+      "correctIndex": 2,
+      "explanation": "Pela Teoria do Órgão (Otto von Gierke), a vontade do agente público é imputada diretamente à pessoa jurídica estatal da qual o órgão é parte integrante. Órgãos públicos não possuem personalidade jurídica própria, ainda que órgãos independentes tenham capacidade processual excepcional na defesa de suas prerrogativas institucionais.",
+      "difficulty": "medio",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-2-2-q2",
+      "question": "Na classificação tradicional de Hely Lopes Meirelles quanto à posição estatal, a Câmara Municipal é classificada como um órgão público:",
+      "options": [
+        "Subalterno.",
+        "Superior.",
+        "Autônomo.",
+        "Independente."
+      ],
+      "correctIndex": 3,
+      "explanation": "Órgãos independentes são os originários da Constituição e representativos dos Poderes do Estado, sem qualquer subordinação hierárquica ou funcional — como a Câmara Municipal, o Congresso Nacional, a Presidência da República, a Prefeitura e os Tribunais.",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-2-2-q3",
+      "question": "Em relação às funções de confiança e aos cargos em comissão previstos no art. 37, inciso V, da Constituição Federal, é correto afirmar que:",
+      "options": [
+        "As funções de confiança devem ser exercidas exclusivamente por servidores ocupantes de cargo efetivo, e ambos destinam-se apenas às atribuições de direção, chefia e assessoramento.",
+        "Tanto as funções de confiança quanto os cargos em comissão podem ser preenchidos livremente por pessoas estranhas ao serviço público.",
+        "Os cargos em comissão são exclusivos de servidores efetivos estáveis, exigindo prévia aprovação em concurso específico.",
+        "Ambos se destinam ao desempenho de atividades operacionais e rotineiras, dispensando motivação ou lei para sua criação."
+      ],
+      "correctIndex": 0,
+      "explanation": "O art. 37, V, da CF/88 determina que as funções de confiança são exercidas EXCLUSIVAMENTE por servidores ocupantes de cargo efetivo, enquanto os cargos em comissão destinam-se a ser preenchidos por servidores de carreira nos casos, condições e percentuais mínimos previstos em lei — ambos voltados apenas a direção, chefia e assessoramento.",
+      "difficulty": "medio",
+      "legalRef": "CF/88, art. 37, V",
+      "source": "local"
+    }
+  ],
+  "l-1-3-1": [
+    {
+      "id": "esp-1-3-1-q1",
+      "question": "Quando a autoridade administrativa pratica um ato fora dos limites de sua competência legal, ocorre uma espécie de abuso de poder denominada:",
+      "options": [
+        "Desvio de poder.",
+        "Excesso de poder.",
+        "Poder regulamentar autônomo.",
+        "Discricionariedade técnica."
+      ],
+      "correctIndex": 1,
+      "explanation": "O abuso de poder subdivide-se em excesso de poder (vício de competência — o agente atua além do que a lei lhe permite) e desvio de poder ou de finalidade (o agente atua dentro de sua competência, mas com finalidade diversa da prevista em lei ou contrária ao interesse público).",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-3-1-q2",
+      "question": "A aplicação de penalidade administrativa de suspensão a um servidor público ou a uma empresa contratada pelo órgão, em razão de infração funcional ou contratual, é manifestação direta do poder:",
+      "options": [
+        "De polícia.",
+        "Regulamentar.",
+        "Disciplinar.",
+        "Constituinte derivado."
+      ],
+      "correctIndex": 2,
+      "explanation": "O poder disciplinar permite à Administração apurar infrações e aplicar penalidades a servidores públicos e a particulares que mantenham vínculo jurídico específico com ela (como contratados e permissionários). Já o poder de polícia atinge particulares em geral, sem vínculo especial.",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-3-1-q3",
+      "question": "Os atributos clássicos do poder de polícia administrativa costumam ser reunidos pela doutrina no mnemônico DAC. Acerca desses atributos, assinale a opção correta:",
+      "options": [
+        "Independência, anualidade e coercibilidade.",
+        "Discricionariedade, presunção absoluta e sigilo.",
+        "Autoexecutoriedade plena para toda e qualquer medida, inclusive cobrança forçada de multas pecuniárias sem intervenção judicial.",
+        "Discricionariedade, autoexecutoriedade e coercibilidade — ressaltando-se que a autoexecutoriedade não abrange a cobrança coercitiva de multas."
+      ],
+      "correctIndex": 3,
+      "explanation": "São atributos do poder de polícia a discricionariedade (em regra), a autoexecutoriedade e a coercibilidade. Entretanto, a autoexecutoriedade não está presente em todos os atos de polícia: caso o particular não pague voluntariamente uma multa, a Administração não pode expropriar bens por conta própria, devendo recorrer ao Judiciário (execução fiscal).",
+      "difficulty": "dificil",
+      "source": "local"
+    }
+  ],
+  "l-1-3-2": [
+    {
+      "id": "esp-1-3-2-q1",
+      "question": "Quanto aos requisitos (elementos) do ato administrativo, assinale a alternativa que apresenta apenas elementos que, em regra, são SEMPRE vinculados (isto é, definidos estritamente em lei, sem margem de escolha ao agente):",
+      "options": [
+        "Competência, finalidade e forma.",
+        "Motivo, objeto e finalidade.",
+        "Competência, motivo e objeto.",
+        "Forma, objeto e mérito."
+      ],
+      "correctIndex": 0,
+      "explanation": "Nos atos discricionários, a margem de conveniência e oportunidade (mérito administrativo) recai apenas sobre o motivo e o objeto. Os elementos competência, finalidade e forma são sempre vinculados (salvo exceções legais pontuais quanto à forma).",
+      "difficulty": "medio",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-3-2-q2",
+      "question": "A extinção de um ato administrativo válido e discricionário, realizada exclusivamente pela própria Administração por razões de conveniência e oportunidade, com efeitos prospectivos (ex nunc), denomina-se:",
+      "options": [
+        "Anulação.",
+        "Revogação.",
+        "Cassação.",
+        "Caducidade."
+      ],
+      "correctIndex": 1,
+      "explanation": "A revogação recai sobre ato válido e discricionário, por razões de mérito administrativo, produzindo efeitos ex nunc (não retroativos), e só pode ser feita pela própria Administração (jamais pelo Poder Judiciário no exercício da função jurisdicional). A anulação recai sobre ato ilegal (efeitos ex tunc).",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-3-2-q3",
+      "question": "A retirada de uma licença para funcionamento de estabelecimento comercial em virtude de o particular ter descumprido as condições legais necessárias para manter a autorização denomina-se:",
+      "options": [
+        "Anulação por vício de forma.",
+        "Revogação por interesse público superveniente.",
+        "Cassação.",
+        "Contraposição ou derrubada."
+      ],
+      "correctIndex": 2,
+      "explanation": "Ocorre cassação quando o destinatário de um ato administrativo descumpre condições que deveria manter para continuar gozando da situação jurídica favorável (ex.: cassação de licença de funcionamento ou de carteira de habilitação). Na caducidade, sobrevém nova lei incompatível com o ato anterior.",
+      "difficulty": "dificil",
+      "source": "local"
+    }
+  ],
+  "l-1-4-1": [
+    {
+      "id": "esp-1-4-1-q1",
+      "question": "Sobre o controle judicial dos atos administrativos no sistema jurídico brasileiro, é correto afirmar que o Poder Judiciário:",
+      "options": [
+        "Pode revogar atos administrativos válidos sempre que discordar do critério de oportunidade adotado pelo gestor.",
+        "Atua de ofício em todas as licitações municipais para controlar o mérito administrativo.",
+        "Exerce controle externo exclusivamente sobre a legalidade/legitimidade dos atos, mediante provocação, sem adentrar o mérito administrativo.",
+        "Integra o Tribunal de Contas do Estado como uma de suas câmaras criminais especializadas."
+      ],
+      "correctIndex": 2,
+      "explanation": "No Brasil vigora o sistema de jurisdição una (art. 5º, XXXV, CF/88). O controle judicial é externo, posterior ou preventivo, depende de provocação e limita-se à legalidade/legitimidade — não cabendo ao Judiciário substituir o administrador na valoração de conveniência e oportunidade (mérito).",
+      "difficulty": "facil",
+      "legalRef": "CF/88, art. 5º, XXXV",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-4-1-q2",
+      "question": "No exercício da fiscalização contábil, financeira, orçamentária, operacional e patrimonial do Município, a Câmara Municipal atua com o auxílio técnico do Tribunal de Contas. Em relação à posição institucional do Tribunal de Contas, é correto afirmar que ele:",
+      "options": [
+        "É órgão subordinado à Secretaria Municipal de Fazenda.",
+        "Integra o Poder Judiciário estadual como segunda instância.",
+        "Atua apenas na esfera federal, não alcançando municípios.",
+        "É órgão técnico auxiliar do Poder Legislativo, dotado de competências constitucionais próprias, não integrando o Poder Judiciário."
+      ],
+      "correctIndex": 3,
+      "explanation": "Os Tribunais de Contas (TCU e TCEs/TCMs) não integram o Poder Judiciário: são órgãos constitucionais autônomos e independentes que auxiliam o Poder Legislativo no exercício do controle externo sobre as contas públicas (CF/88, arts. 31 e 70-71).",
+      "difficulty": "facil",
+      "legalRef": "CF/88, arts. 31 e 71",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-4-1-q3",
+      "question": "O controle interno que a Câmara Municipal exerce sobre seus próprios servidores e atos administrativos, tanto quanto à legalidade quanto quanto ao mérito, classifica-se como controle:",
+      "options": [
+        "Administrativo.",
+        "Jurisdicional.",
+        "Popular externo.",
+        "Parlamentar repressivo."
+      ],
+      "correctIndex": 0,
+      "explanation": "O controle administrativo é o poder de fiscalização e correção que a Administração Pública (de qualquer dos Poderes, em sua função administrativa) exerce sobre sua própria atuação, abrangendo tanto aspectos de legalidade quanto de mérito (conveniência e oportunidade).",
+      "difficulty": "medio",
+      "source": "local"
+    }
+  ],
+  "l-1-4-2": [
+    {
+      "id": "esp-1-4-2-q1",
+      "question": "Nos termos do art. 37, § 6º, da Constituição Federal, a responsabilidade civil do Estado pelos danos que seus agentes, nessa qualidade, causarem a terceiros é:",
+      "options": [
+        "Subjetiva, exigindo sempre que a vítima prove o dolo específico do agente.",
+        "Objetiva, fundada na Teoria do Risco Administrativo, assegurado o direito de regresso contra o responsável nos casos de dolo ou culpa.",
+        "Fundada na Teoria do Risco Integral como regra geral, vedando qualquer excludente de nexo causal.",
+        "Inexistente quando se tratar de pessoas jurídicas de direito privado prestadoras de serviços públicos."
+      ],
+      "correctIndex": 1,
+      "explanation": "O art. 37, § 6º, da CF/88 adota a responsabilidade civil objetiva (Teoria do Risco Administrativo) para pessoas jurídicas de direito público e as de direito privado prestadoras de serviços públicos. O Estado responde independentemente de dolo ou culpa, admitindo-se excludentes de nexo causal; já a ação regressiva contra o agente exige prova de dolo ou culpa (subjetiva).",
+      "difficulty": "facil",
+      "legalRef": "CF/88, art. 37, § 6º",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-4-2-q2",
+      "question": "Um motorista particular em altíssima velocidade atravessa o sinal vermelho e colide frontalmente com uma viatura pública que transitava regularmente em sua mão preferencial, ferindo um passageiro. Para afastar totalmente a obrigação indenizatória do ente público nessa hipótese, invoca-se como excludente da responsabilidade objetiva:",
+      "options": [
+        "A ausência de dolo do servidor público condutor da viatura.",
+        "A imunidade absoluta de jurisdição do Município.",
+        "O fato exclusivo de terceiro ou a culpa exclusiva da vítima, que rompem o nexo de causalidade.",
+        "A prescrição intercorrente automática."
+      ],
+      "correctIndex": 2,
+      "explanation": "Pela Teoria do Risco Administrativo (adotada como regra no Brasil), o Estado pode afastar sua responsabilidade objetiva quando comprovar uma causa excludente do nexo causal, como culpa exclusiva da vítima, fato exclusivo de terceiro, caso fortuito ou força maior.",
+      "difficulty": "medio",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-4-2-q3",
+      "question": "Condenado o Município a indenizar um cidadão por dano causado por servidor no exercício da função, a eventual ação regressiva promovida pelo ente municipal contra o servidor causador do dano:",
+      "options": [
+        "Prescinde de comprovação de culpa ou dolo, bastando a condenação anterior do Município.",
+        "É vedada pela Constituição Federal em razão da estabilidade funcional.",
+        "Só pode ser proposta contra agentes políticos, nunca contra servidores efetivos.",
+        "Tem natureza subjetiva, exigindo a comprovação de que o agente atuou com dolo ou culpa."
+      ],
+      "correctIndex": 3,
+      "explanation": "Enquanto a responsabilidade do Estado perante o terceiro lesado é objetiva (independe de dolo ou culpa), a responsabilidade do agente público perante o Estado, em ação de regresso, é subjetiva — depende da demonstração de dolo ou culpa (art. 37, § 6º, parte final, da CF/88).",
+      "difficulty": "medio",
+      "legalRef": "CF/88, art. 37, § 6º",
+      "source": "local"
+    }
+  ],
+  "l-1-5-1": [
+    {
+      "id": "esp-1-5-1-q1",
+      "question": "Conforme o art. 5º, inciso XI, da Constituição Federal, a casa é asilo inviolável do indivíduo, ninguém nela podendo penetrar sem consentimento do morador, SALVO:",
+      "options": [
+        "Em caso de flagrante delito ou desastre, ou para prestar socorro, ou, durante o dia, por determinação judicial.",
+        "Por determinação judicial a qualquer hora do dia ou da noite, independentemente de flagrante.",
+        "Mediante ordem verbal da autoridade policial, mesmo durante a noite.",
+        "Em qualquer hipótese de fiscalização tributária municipal sem ordem judicial."
+      ],
+      "correctIndex": 0,
+      "explanation": "O art. 5º, XI, da CF/88 autoriza a entrada sem consentimento do morador em qualquer hora apenas em flagrante delito, desastre ou para prestar socorro. Por determinação judicial, o ingresso só é permitido DURANTE O DIA.",
+      "difficulty": "facil",
+      "legalRef": "CF/88, art. 5º, XI",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-5-1-q2",
+      "question": "Assinale o remédio constitucional que tem como legitimado ativo EXCLUSIVO o cidadão (pessoa natural no pleno gozo dos direitos políticos) e visa anular ato lesivo ao patrimônio público, à moralidade administrativa, ao meio ambiente ou ao patrimônio histórico e cultural:",
+      "options": [
+        "Habeas Data.",
+        "Ação Popular.",
+        "Mandado de Segurança Coletivo.",
+        "Mandado de Injunção."
+      ],
+      "correctIndex": 1,
+      "explanation": "A Ação Popular (art. 5º, LXXIII, CF/88) só pode ser proposta por cidadão — isto é, brasileiro com título de eleitor regular e no gozo dos direitos políticos. Pessoas jurídicas e estrangeiros não possuem legitimidade ativa para ajuizá-la.",
+      "difficulty": "facil",
+      "legalRef": "CF/88, art. 5º, LXXIII",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-5-1-q3",
+      "question": "Para assegurar o conhecimento de informações relativas à pessoa do impetrante constantes de registros ou bancos de dados de entidades governamentais ou de caráter público, bem como para a retificação de dados, o remédio constitucional adequado é o:",
+      "options": [
+        "Habeas Corpus.",
+        "Mandado de Segurança.",
+        "Habeas Data.",
+        "Reclamação Constitucional."
+      ],
+      "correctIndex": 2,
+      "explanation": "Nos termos do art. 5º, LXXII, da CF/88, concede-se Habeas Data para assegurar o conhecimento de informações relativas à pessoa do impetrante em registros governamentais/públicos ou para a retificação de dados, quando não se prefira fazê-lo por processo sigiloso, judicial ou administrativo.",
+      "difficulty": "medio",
+      "legalRef": "CF/88, art. 5º, LXXII",
+      "source": "local"
+    }
+  ],
+  "l-1-5-2": [
+    {
+      "id": "esp-1-5-2-q1",
+      "question": "Um concurso público para Técnico Legislativo fixou no edital o prazo de validade de 1 (um) ano. De acordo com o art. 37, inciso III, da Constituição Federal, esse prazo poderá ser prorrogado:",
+      "options": [
+        "Sucessivas vezes, até completar o total de 4 anos.",
+        "Uma única vez, por até 2 anos.",
+        "Apenas por decisão unânime do Poder Judiciário.",
+        "Uma única vez, por igual período (ou seja, mais 1 ano)."
+      ],
+      "correctIndex": 3,
+      "explanation": "O art. 37, III, da CF/88 dispõe que o prazo de validade do concurso público será de até dois anos, prorrogável uma vez, por igual período. Assim, se o edital estabeleceu 1 ano, a única prorrogação possível será de exatamente 1 ano.",
+      "difficulty": "medio",
+      "legalRef": "CF/88, art. 37, III",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-5-2-q2",
+      "question": "A Constituição Federal veda, em regra, a acumulação remunerada de cargos públicos. Havendo compatibilidade de horários e observado o teto remuneratório, é EXCEÇÃO constitucional permitida a acumulação de:",
+      "options": [
+        "Um cargo de professor com outro técnico ou científico.",
+        "Dois cargos administrativos de nível médio em órgãos distintos.",
+        "Um cargo de Técnico Legislativo com um cargo de motorista efetivo da Prefeitura.",
+        "Três cargos privativos de profissionais de saúde em municípios diferentes."
+      ],
+      "correctIndex": 0,
+      "explanation": "O art. 37, XVI, da CF/88 permite apenas três hipóteses de acumulação remunerada (com compatibilidade de horários): (a) dois cargos de professor; (b) um cargo de professor com outro técnico ou científico; (c) dois cargos ou empregos privativos de profissionais de saúde, com profissões regulamentadas.",
+      "difficulty": "facil",
+      "legalRef": "CF/88, art. 37, XVI",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-5-2-q3",
+      "question": "Conforme o art. 41 da Constituição Federal (após a EC nº 19/1998), são requisitos para que o servidor nomeado para cargo de provimento efetivo em virtude de concurso público adquira estabilidade:",
+      "options": [
+        "2 anos de efetivo exercício, dispensada qualquer avaliação.",
+        "3 anos de efetivo exercício e avaliação especial de desempenho por comissão instituída para essa finalidade.",
+        "3 anos de serviço, independentemente de aprovação em concurso público.",
+        "5 anos de efetivo exercício e diploma de nível superior."
+      ],
+      "correctIndex": 1,
+      "explanation": "Nos termos do art. 41, caput e § 4º, da CF/88, a estabilidade é alcançada após três anos de efetivo exercício, sendo condição obrigatória a avaliação especial de desempenho por comissão instituída para essa finalidade.",
+      "difficulty": "facil",
+      "legalRef": "CF/88, art. 41, caput e § 4º",
+      "source": "local"
+    }
+  ],
+  "l-1-6-1": [
+    {
+      "id": "esp-1-6-1-q1",
+      "question": "Em relação às funções institucionais da Câmara Municipal no sistema constitucional brasileiro, classificam-se como suas funções TÍPICAS:",
+      "options": [
+        "Administrar o patrimônio municipal e julgar litígios civis entre moradores.",
+        "Executar obras públicas e arrecadar tributos municipais.",
+        "Legislar e fiscalizar (contabilmente, financeiramente e politicamente o Poder Executivo).",
+        "Apenas julgar o Prefeito e realizar licitações."
+      ],
+      "correctIndex": 2,
+      "explanation": "As funções típicas do Poder Legislativo municipal (Câmara de Vereadores) são legislar (elaborar leis e normas de interesse local) e fiscalizar (art. 31, CF/88). Atipicamente, a Câmara administra (sua gestão interna, pessoal e contratos) e julga (ex.: Prefeito por infrações político-administrativas).",
+      "difficulty": "facil",
+      "legalRef": "CF/88, art. 31",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-6-1-q2",
+      "question": "No âmbito da organização interna da Câmara Municipal, o órgão colegiado máximo e soberano de deliberação, integrado pela totalidade dos vereadores em exercício, denomina-se:",
+      "options": [
+        "Mesa Diretora.",
+        "Comissão de Constituição e Justiça.",
+        "Secretaria de Apoio Administrativo.",
+        "Plenário."
+      ],
+      "correctIndex": 3,
+      "explanation": "O Plenário é o órgão soberano e deliberativo máximo da Câmara Municipal. À Mesa Diretora cabe a direção dos trabalhos legislativos e dos serviços administrativos; às Comissões compete o estudo técnico, a emissão de pareceres e a investigação parlamentar.",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-6-1-q3",
+      "question": "Nos termos do art. 31, § 2º, da Constituição Federal, o parecer prévio emitido pelo órgão competente sobre as contas que o Prefeito deve anualmente prestar:",
+      "options": [
+        "Só deixará de prevalecer por decisão de dois terços dos membros da Câmara Municipal.",
+        "É meramente opinativo e pode ser rejeitado por maioria simples dos vereadores presentes.",
+        "Tem caráter definitivo e irrecorrível, não sendo apreciado pela Câmara Municipal.",
+        "Depende de homologação prévia do Ministério Público Estadual para ser votado."
+      ],
+      "correctIndex": 0,
+      "explanation": "De acordo com o art. 31, § 2º, da CF/88, o parecer prévio emitido pelo Tribunal de Contas sobre as contas anuais do Prefeito só deixará de prevalecer por decisão de 2/3 (dois terços) dos membros da Câmara Municipal.",
+      "difficulty": "dificil",
+      "legalRef": "CF/88, art. 31, § 2º",
+      "source": "local"
+    }
+  ],
+  "l-1-6-2": [
+    {
+      "id": "esp-1-6-2-q1",
+      "question": "Para a instauração válida de uma Comissão Parlamentar de Inquérito (CPI) no âmbito legislativo, exige-se, por simetria ao art. 58, § 3º, da Constituição Federal:",
+      "options": [
+        "Aprovação da maioria absoluta do Plenário, objeto genérico e prazo indeterminado.",
+        "Requerimento de um terço dos membros da Casa, apuração de fato determinado e prazo certo.",
+        "Autorização prévia do Poder Executivo e parecer vinculante do Tribunal de Contas.",
+        "Requerimento de um quinto dos vereadores e sigilo absoluto sobre os resultados."
+      ],
+      "correctIndex": 1,
+      "explanation": "São três os requisitos constitucionais para a criação de uma CPI: requerimento de 1/3 (um terço) dos membros da Casa Legislativa, indicação de fato determinado e fixação de prazo certo (embora prorrogável dentro da mesma legislatura).",
+      "difficulty": "facil",
+      "legalRef": "CF/88, art. 58, § 3º",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-6-2-q2",
+      "question": "Com base na jurisprudência do STF acerca dos poderes de investigação próprios das autoridades judiciais atribuídos às CPIs, assinale a medida que NÃO pode ser determinada diretamente por uma CPI (por estar submetida à reserva de jurisdição):",
+      "options": [
+        "Oitiva de testemunhas e convocação de indiciados.",
+        "Requisição de documentos públicos e informações.",
+        "Interceptação telefônica e busca e apreensão domiciliar.",
+        "Aprovação de relatório conclusivo para encaminhamento ao Ministério Público."
+      ],
+      "correctIndex": 2,
+      "explanation": "Embora detenha poderes de investigação próprios das autoridades judiciais, a CPI não pode decretar medidas sujeitas à cláusula constitucional de reserva de jurisdição, tais como interceptação telefônica, busca e apreensão domiciliar, prisão cautelar (salvo flagrante) e indisponibilidade de bens.",
+      "difficulty": "medio",
+      "legalRef": "CF/88, arts. 5º, XI e XII, e 58, § 3º",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-6-2-q3",
+      "question": "As comissões legislativas que subsistem através das legislaturas, possuem caráter técnico-temático contínuo (como a de Constituição e Justiça e a de Finanças e Orçamento) e emitem pareceres sobre proposições são denominadas:",
+      "options": [
+        "Comissões Especiais de Inquérito.",
+        "Comissões de Representação Externa.",
+        "Bancadas Partidárias Provisórias.",
+        "Comissões Permanentes."
+      ],
+      "correctIndex": 3,
+      "explanation": "As Comissões Permanentes integram a estrutura fixa da Casa Legislativa e subsistem nas legislaturas, apreciando matérias conforme sua área temática. Já as Temporárias (Especiais, CPIs e de Representação) são constituídas com finalidade específica e extinguem-se ao término da tarefa ou do prazo.",
+      "difficulty": "facil",
+      "source": "local"
+    }
+  ],
+  "l-1-7-1": [
+    {
+      "id": "esp-1-7-1-q1",
+      "question": "Conforme determina o art. 29, caput, da Constituição Federal, a Lei Orgânica do Município será votada e emendada pela Câmara Municipal mediante:",
+      "options": [
+        "Dois turnos de votação, com interstício mínimo de dez dias, e aprovação por dois terços dos membros.",
+        "Turno único de votação e aprovação por maioria simples dos presentes.",
+        "Dois turnos de votação, sem interstício mínimo, e sanção expressa do Prefeito.",
+        "Aprovação por maioria absoluta e referendo popular obrigatório em qualquer matéria."
+      ],
+      "correctIndex": 0,
+      "explanation": "O art. 29, caput, da CF/88 exige que a Lei Orgânica (e suas emendas, por simetria) seja votada em dois turnos, com interstício mínimo de 10 dias, aprovada por dois terços (2/3) dos membros da Câmara Municipal, sendo promulgada pela própria Câmara (sem sanção do Prefeito).",
+      "difficulty": "medio",
+      "legalRef": "CF/88, art. 29, caput",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-7-1-q2",
+      "question": "Entre as espécies normativas elaboradas no processo legislativo municipal, assinale aquelas que NÃO são submetidas à sanção ou ao veto do Prefeito Municipal:",
+      "options": [
+        "Lei Ordinária e Lei Complementar.",
+        "Decreto Legislativo e Resolução.",
+        "Lei Complementar e Decreto Legislativo.",
+        "Lei Ordinária e Resolução."
+      ],
+      "correctIndex": 1,
+      "explanation": "Atos de competência exclusiva da Câmara Municipal — como Emendas à Lei Orgânica, Decretos Legislativos (efeitos externos) e Resoluções (matéria interna) — não passam pela fase de sanção ou veto do Chefe do Executivo.",
+      "difficulty": "medio",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-7-1-q3",
+      "question": "Aprovado um projeto de lei ordinária pela Câmara Municipal e enviado ao Prefeito, caso este permaneça em silêncio após transcorrido o prazo constitucional de 15 dias úteis, ocorrerá:",
+      "options": [
+        "Veto tácito automático.",
+        "Arquivamento definitivo da proposição.",
+        "Sanção tácita do projeto de lei.",
+        "Conversão automática em lei complementar."
+      ],
+      "correctIndex": 2,
+      "explanation": "Por simetria ao art. 66, § 3º, da CF/88, decorrido o prazo de 15 dias úteis sem manifestação expressa do Chefe do Executivo (sanção ou veto), o silêncio importará sanção tácita — nunca veto tácito.",
+      "difficulty": "facil",
+      "legalRef": "CF/88, art. 66, § 3º",
+      "source": "local"
+    }
+  ],
+  "l-1-7-2": [
+    {
+      "id": "esp-1-7-2-q1",
+      "question": "De acordo com a Lei Complementar nº 95/1998 (que dispõe sobre elaboração, redação, alteração e consolidação das leis), a unidade básica de articulação do texto legal e a forma correta de sua numeração são:",
+      "options": [
+        "Parágrafo, numerado por algarismos romanos até o décimo.",
+        "Inciso, numerado de forma ordinal até o nono e cardinal a partir do décimo.",
+        "Artigo, numerado exclusivamente por algarismos cardinais seguidos de ponto desde o primeiro.",
+        "Artigo, com numeração ordinal até o nono (\"Art. 1º\" a \"Art. 9º\") e cardinal a partir do décimo (\"Art. 10.\")."
+      ],
+      "correctIndex": 3,
+      "explanation": "Nos termos do art. 10, inciso I, da LC nº 95/1998, o artigo é a unidade básica de articulação e será indicado pela abreviatura \"Art.\", seguida de numeração ordinal até o nono (\"Art. 9º\") e cardinal acompanhada de ponto a partir do décimo (\"Art. 10.\").",
+      "difficulty": "facil",
+      "legalRef": "LC nº 95/1998, art. 10, I",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-7-2-q2",
+      "question": "Segundo a LC nº 95/1998, a ordem hierárquica correta de desdobramento dos dispositivos de um artigo é:",
+      "options": [
+        "Parágrafos (§), incisos (algarismos romanos), alíneas (letras minúsculas) e itens (algarismos arábicos).",
+        "Incisos (letras minúsculas), parágrafos (algarismos romanos), itens e alíneas.",
+        "Parágrafos (§), alíneas (algarismos arábicos), incisos (algarismos romanos) e itens.",
+        "Alíneas (letras maiúsculas), incisos (algarismos romanos), parágrafos e itens."
+      ],
+      "correctIndex": 0,
+      "explanation": "Conforme o art. 10, II a V, da LC nº 95/1998: os artigos desdobram-se em parágrafos ou em incisos; os parágrafos em incisos; os incisos (algarismos romanos) em alíneas (letras minúsculas); e as alíneas em itens (algarismos arábicos).",
+      "difficulty": "facil",
+      "legalRef": "LC nº 95/1998, art. 10, II a V",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-7-2-q3",
+      "question": "Quanto à cláusula de revogação na parte final de uma lei, a LC nº 95/1998 determina que:",
+      "options": [
+        "Deve ser utilizada obrigatoriamente a expressão genérica \"revogam-se as disposições em contrário\".",
+        "Deve enumerar expressamente as leis ou disposições legais revogadas.",
+        "A revogação só pode constar na ementa, sendo proibida no articulado final.",
+        "Não é necessário indicar a vigência nem a revogação, pois ambas decorrem do preâmbulo."
+      ],
+      "correctIndex": 1,
+      "explanation": "O art. 9º da LC nº 95/1998 (redação dada pela LC nº 107/2001) dispõe que a cláusula de revogação deverá enumerar, expressamente, as leis ou disposições legais revogadas, afastando a antiga prática da cláusula genérica \"revogam-se as disposições em contrário\".",
+      "difficulty": "medio",
+      "legalRef": "LC nº 95/1998, art. 9º",
+      "source": "local"
+    }
+  ],
+  "l-1-8-1": [
+    {
+      "id": "esp-1-8-1-q1",
+      "question": "Segundo o Manual de Redação da Presidência da República (3ª edição), os dois fechos oficiais padronizados para comunicações oficiais são:",
+      "options": [
+        "\"Cordialmente,\" (para autoridades superiores) e \"Atenciosamente,\" (para autoridades inferiores).",
+        "\"Saudações,\" (para servidores) e \"Respeitosamente,\" (para particulares).",
+        "\"Respeitosamente,\" (para autoridades superiores) e \"Atenciosamente,\" (para autoridades de mesma hierarquia ou hierarquia inferior).",
+        "\"Com estima e consideração,\" (para todas as autoridades públicas)."
+      ],
+      "correctIndex": 2,
+      "explanation": "O Manual de Redação da Presidência da República adota apenas dois fechos: \"Respeitosamente,\" (seguido de vírgula) para autoridades superiores (inclusive o Presidente da República) e \"Atenciosamente,\" para autoridades de mesma hierarquia ou hierarquia inferior.",
+      "difficulty": "facil",
+      "legalRef": "Manual de Redação da Presidência da República (3ª ed.)",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-8-1-q2",
+      "question": "Em um ofício encaminhado a um Vereador da Câmara Municipal de Cuiabá, qual alternativa apresenta concordância gramatical e uso do pronome de tratamento em conformidade com a Redação Oficial?",
+      "options": [
+        "\"Solicito a Vossa Excelência que envieis vosso parecer até sexta-feira.\"",
+        "\"Vossa Excelência apresentastes um projeto muito relevante para a população.\"",
+        "\"Encaminho-vos, Excelentíssimo Vereador, a pauta que Vossa Excelência solicitastes.\"",
+        "\"Solicito a Vossa Excelência que encaminhe seu parecer técnico até sexta-feira.\""
+      ],
+      "correctIndex": 3,
+      "explanation": "Embora os pronomes de tratamento como \"Vossa Excelência\" se refiram à 2ª pessoa (o destinatário), toda a concordância verbal e pronominal (possessivos e oblíquos) deve ser feita obrigatoriamente na 3ª pessoa (\"encaminhe\", \"seu parecer\").",
+      "difficulty": "medio",
+      "legalRef": "Manual de Redação da Presidência da República (3ª ed.)",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-8-1-q3",
+      "question": "A 3ª edição do Manual de Redação da Presidência da República promoveu uma importante unificação documental conhecida como \"padrão ofício\", que passou a abranger os antigos expedientes:",
+      "options": [
+        "Ofício, aviso e memorando.",
+        "Ata, parecer e certidão.",
+        "Decreto, portaria e resolução.",
+        "Requerimento, circular e edital de citação."
+      ],
+      "correctIndex": 0,
+      "explanation": "A 3ª edição do MRPR aboliu a distinção formal entre aviso, ofício e memorando, reunindo todos eles sob a nomenclatura e diagramação únicas do \"padrão ofício\".",
+      "difficulty": "medio",
+      "legalRef": "Manual de Redação da Presidência da República (3ª ed.)",
+      "source": "local"
+    }
+  ],
+  "l-1-8-2": [
+    {
+      "id": "esp-1-8-2-q1",
+      "question": "Durante a lavratura manuscrita da ata de uma sessão ordinária da Câmara, o técnico percebe, no exato instante da escrita, que registrou incorretamente o nome de um vereador. Segundo a técnica de redação oficial de atas, ele deve:",
+      "options": [
+        "Apagar o erro com corretivo líquido e sobrescrever o nome correto.",
+        "Não rasurar nem deixar espaços em branco, empregando a palavra corretiva \"digo\" seguida da informação exata.",
+        "Deixar o parágrafo em branco e recomeçar a ata em outra página avulsa.",
+        "Riscar o nome com caneta vermelha e rubricar na margem direita."
+      ],
+      "correctIndex": 1,
+      "explanation": "A ata é documento de valor probatório e deve ser redigida de forma sequencial, sem rasuras, sem emendas e sem espaços em branco (nem parágrafos abertos). Erros percebidos no momento da redação corrigem-se com \"digo\"; erros notados após a conclusão registram-se ao final com \"em tempo\".",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-8-2-q2",
+      "question": "No expediente legislativo, não se deve confundir \"ata\" com \"pauta\". Assinale a distinção correta:",
+      "options": [
+        "A ata é elaborada antes da sessão para organizar a votação; a pauta é assinada após o encerramento para validar presenças.",
+        "Ambas são denominações equivalentes de um parecer jurídico conclusivo.",
+        "A pauta é a relação prévia dos assuntos a serem tratados na reunião ou sessão; a ata é o registro fiel dos fatos e deliberações ocorridos.",
+        "A pauta tem valor de lei ordinária e a ata é exclusiva de audiências judiciais."
+      ],
+      "correctIndex": 2,
+      "explanation": "A pauta (ou ordem do dia, no âmbito parlamentar) antecede o encontro, elencando os temas previstos para debate e votação. A ata é posterior/simultânea à reunião e documenta o que efetivamente aconteceu e foi decidido.",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-8-2-q3",
+      "question": "O documento administrativo que apresenta uma síntese resumida, objetiva e ordenada do conteúdo de um processo, projeto de lei ou tramitação, facilitando sua consulta rápida, denomina-se:",
+      "options": [
+        "Apostila.",
+        "Alvará.",
+        "Ofício-circular.",
+        "Sinopse."
+      ],
+      "correctIndex": 3,
+      "explanation": "Na rotina legislativa e administrativa, a sinopse consiste em um resumo conciso e ordenado de documento, projeto ou tramitação; o relatório é a exposição técnica detalhada; e o requerimento é a petição escrita solicitando providência, informação ou direito.",
+      "difficulty": "medio",
+      "source": "local"
+    }
+  ],
+  "l-1-9-1": [
+    {
+      "id": "esp-1-9-1-q1",
+      "question": "De acordo com a Teoria das Três Idades dos arquivos (ciclo vital dos documentos), a passagem de documentos do arquivo corrente (1ª idade) para o arquivo intermediário (2ª idade) e a passagem para o arquivo permanente (3ª idade) denominam-se, respectivamente:",
+      "options": [
+        "Transferência e recolhimento.",
+        "Recolhimento e transferência.",
+        "Autuação e expedição.",
+        "Eliminação e tombamento."
+      ],
+      "correctIndex": 0,
+      "explanation": "Na Arquivologia, transferência é a passagem de documentos do arquivo corrente para o intermediário (aguarda cumprimento de prazos da tabela de temporalidade). Recolhimento é a entrada de documentos no arquivo permanente (sejam vindos do intermediário ou diretamente do corrente).",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-9-1-q2",
+      "question": "Em relação aos documentos classificados na 3ª idade (arquivo permanente), dotados de valor secundário (histórico, cultural ou probatório), é correto afirmar que:",
+      "options": [
+        "Podem ser descartados após 5 anos, desde que haja autorização verbal do chefe do setor.",
+        "Jamais podem ser eliminados, mesmo após microfilmagem ou digitalização.",
+        "Permanecem sempre na mesa do servidor que os produziu, por terem uso diário obrigatório.",
+        "São classificados exclusivamente por valor administrativo imediato."
+      ],
+      "correctIndex": 1,
+      "explanation": "Conforme os princípios arquivísticos e a Lei nº 8.159/1991, os documentos de valor permanente (3ª idade) são inalienáveis, imprescritíveis e NUNCA podem ser eliminados — a digitalização ou microfilmagem serve para preservação e difusão, não autorizando o descarte do original.",
+      "difficulty": "facil",
+      "legalRef": "Lei nº 8.159/1991, art. 10",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-9-1-q3",
+      "question": "No setor de protocolo de uma Câmara Municipal, a atividade específica que consiste em abrir formalmente um processo, reunindo documentos, atribuindo numeração única e colocando capa e etiqueta identificadora, é chamada de:",
+      "options": [
+        "Desarquivamento.",
+        "Higienização preventiva.",
+        "Autuação.",
+        "Expurgo."
+      ],
+      "correctIndex": 2,
+      "explanation": "As atividades típicas do protocolo incluem recebimento, registro, classificação, autuação (formação formal do processo com capa, numeração e ordenação das peças), expedição/distribuição e controle da tramitação.",
+      "difficulty": "medio",
+      "source": "local"
+    }
+  ],
+  "l-1-9-2": [
+    {
+      "id": "esp-1-9-2-q1",
+      "question": "Na Arquivologia, quanto à necessidade ou não de consulta a um índice auxiliar para localizar documentos, os métodos alfabético e numérico classificam-se, respectivamente, como:",
+      "options": [
+        "Ambos diretos.",
+        "Indireto e direto.",
+        "Ambos indiretos.",
+        "Direto e indireto."
+      ],
+      "correctIndex": 3,
+      "explanation": "Os métodos alfabético e geográfico são diretos porque permitem buscar o documento diretamente na pasta/caixa sem consultar outro instrumento. O método numérico (simples, cronológico ou dígito-terminal) é indireto, pois exige um índice alfabético auxiliar para identificar o número atribuído.",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-9-2-q2",
+      "question": "Aplicando as regras clássicas de alfabetação para nomes de pessoas físicas, qual é a forma correta de arquivar a pasta nominal de \"João da Silva Júnior\"?",
+      "options": [
+        "SILVA JÚNIOR, João da.",
+        "JÚNIOR, João da Silva.",
+        "DA SILVA, João Júnior.",
+        "JOÃO DA SILVA JÚNIOR."
+      ],
+      "correctIndex": 0,
+      "explanation": "Nas regras de alfabetação, os graus de parentesco que acompanham o sobrenome (Filho, Júnior, Neto, Sobrinho) NÃO se separam do último sobrenome. Portanto, arquiva-se como \"SILVA JÚNIOR, João da\".",
+      "difficulty": "medio",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-9-2-q3",
+      "question": "A intervenção técnica de caráter curativo realizada em documentos físicos já deteriorados — como rasgos, perda de suporte ou ataque de fungos e insetos — para recuperar sua integridade física denomina-se:",
+      "options": [
+        "Acondicionamento.",
+        "Restauração.",
+        "Temporalidade.",
+        "Notação."
+      ],
+      "correctIndex": 1,
+      "explanation": "Preservação abrange políticas amplas de proteção do acervo; conservação refere-se a medidas preventivas e controle ambiental (temperatura, umidade, luz UV, ventilação e higienização); restauração é a intervenção curativa para reparar documentos já danificados.",
+      "difficulty": "medio",
+      "source": "local"
+    }
+  ],
+  "l-1-10-1": [
+    {
+      "id": "esp-1-10-1-q1",
+      "question": "Segundo a Lei nº 4.320/1964, a sequência clássica dos estágios da DESPESA pública orçamentária, após sua fixação na LOA, é:",
+      "options": [
+        "Previsão, lançamento e arrecadação.",
+        "Liquidação, empenho e recolhimento.",
+        "Empenho, liquidação e pagamento.",
+        "Lançamento, liquidação e pagamento."
+      ],
+      "correctIndex": 2,
+      "explanation": "Na execução da despesa orçamentária (Lei nº 4.320/1964, arts. 58 a 65), após a fixação na LOA ocorrem: Empenho (reserva da dotação), Liquidação (verificação do direito adquirido pelo credor) e Pagamento (entrega do recurso financeiro). PLAR (Previsão, Lançamento, Arrecadação, Recolhimento) refere-se à receita.",
+      "difficulty": "facil",
+      "legalRef": "Lei nº 4.320/1964, arts. 58 a 65",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-10-1-q2",
+      "question": "De acordo com o art. 35 da Lei nº 4.320/1964, pertencem ao exercício financeiro (regime orçamentário misto):",
+      "options": [
+        "As receitas previstas e as despesas efetivamente pagas no exercício.",
+        "As receitas lançadas e as despesas liquidadas no exercício.",
+        "Tanto receitas quanto despesas pelo regime exclusivo de caixa.",
+        "As receitas nele arrecadadas (caixa) e as despesas nele legalmente empenhadas (competência)."
+      ],
+      "correctIndex": 3,
+      "explanation": "O art. 35 da Lei nº 4.320/1964 consagra o regime orçamentário misto: pertencem ao exercício financeiro as receitas nele arrecadadas (critério de caixa) e as despesas nele legalmente empenhadas (critério de competência).",
+      "difficulty": "medio",
+      "legalRef": "Lei nº 4.320/1964, art. 35",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-10-1-q3",
+      "question": "Na classificação da receita orçamentária por categoria econômica (Lei nº 4.320/1964, art. 11), são exemplos típicos de Receita de Capital:",
+      "options": [
+        "Operações de crédito (empréstimos obtidos) e alienação de bens.",
+        "Impostos municipais (IPTU e ISS) e receitas de serviços.",
+        "Taxas de poder de polícia e contribuições de melhoria.",
+        "Transferências correntes destinadas à manutenção de pessoal."
+      ],
+      "correctIndex": 0,
+      "explanation": "São Receitas de Capital as provenientes de operações de crédito, alienação de bens, amortização de empréstimos concedidos, transferências de capital e outras de capital. Impostos, taxas, contribuições e receitas de serviços classificam-se como Receitas Correntes.",
+      "difficulty": "medio",
+      "legalRef": "Lei nº 4.320/1964, art. 11",
+      "source": "local"
+    }
+  ],
+  "l-1-10-2": [
+    {
+      "id": "esp-1-10-2-q1",
+      "question": "Entre os instrumentos de planejamento orçamentário previstos no art. 165 da Constituição Federal, aquele que estabelece, de forma regionalizada, as diretrizes, objetivos e metas da Administração Pública para as despesas de capital e para as relativas aos programas de duração continuada, com vigência de 4 anos, é:",
+      "options": [
+        "A Lei de Diretrizes Orçamentárias (LDO).",
+        "O Plano Plurianual (PPA).",
+        "A Lei Orçamentária Anual (LOA).",
+        "O Balanço Orçamentário Consolidado."
+      ],
+      "correctIndex": 1,
+      "explanation": "O PPA (art. 165, § 1º, CF/88) é o instrumento de médio prazo (4 anos): vigora do 2º ano do mandato do Chefe do Executivo até o fim do 1º ano do mandato subsequente e fixa diretrizes, objetivos e metas (DOM) para despesas de capital e programas de duração continuada.",
+      "difficulty": "facil",
+      "legalRef": "CF/88, art. 165, § 1º",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-10-2-q2",
+      "question": "O princípio orçamentário segundo o qual a Lei Orçamentária Anual não conterá dispositivo estranho à previsão da receita e à fixação da despesa — ressalvadas a autorização para abertura de créditos suplementares e a contratação de operações de crédito — é o princípio da:",
+      "options": [
+        "Anualidade.",
+        "Não afetação de impostos.",
+        "Exclusividade.",
+        "Universalidade."
+      ],
+      "correctIndex": 2,
+      "explanation": "Previsto no art. 165, § 8º, da CF/88, o princípio da exclusividade (pureza orçamentária) busca impedir as chamadas \"caudas orçamentárias\", permitindo na LOA apenas previsão de receita, fixação de despesa e as exceções expressas (créditos suplementares e operações de crédito, ainda que por antecipação de receita).",
+      "difficulty": "medio",
+      "legalRef": "CF/88, art. 165, § 8º",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-10-2-q3",
+      "question": "Conforme o art. 165, § 5º, da Constituição Federal, a Lei Orçamentária Anual (LOA) compreende três orçamentos distintos:",
+      "options": [
+        "Orçamento de pessoal, orçamento de custeio e orçamento tributário.",
+        "Orçamento ordinário, orçamento extraordinário e orçamento plurianual.",
+        "Orçamento corrente, orçamento de capital e orçamento da dívida ativa.",
+        "Orçamento fiscal, orçamento de investimento das empresas estatais e orçamento da seguridade social."
+      ],
+      "correctIndex": 3,
+      "explanation": "A LOA integra, sob o princípio da unidade, três peças orçamentárias: o orçamento fiscal (Poderes, órgãos, fundos e entidades), o orçamento de investimento das empresas em que o ente detenha a maioria do capital social com direito a voto e o orçamento da seguridade social.",
+      "difficulty": "medio",
+      "legalRef": "CF/88, art. 165, § 5º",
+      "source": "local"
+    }
+  ],
+  "l-1-11-1": [
+    {
+      "id": "esp-1-11-1-q1",
+      "question": "Durante o atendimento presencial na recepção da Câmara Municipal, um cidadão demonstra irritação por não encontrar imediatamente o setor responsável por sua demanda. Qual postura do técnico legislativo reflete corretamente as boas práticas de atendimento e gestão de conflitos?",
+      "options": [
+        "Manter a calma, praticar escuta ativa sem interromper, validar o transtorno e focar na solução ou no encaminhamento adequado.",
+        "Elevar o tom de voz para restabelecer autoridade e encerrar o atendimento rapidamente.",
+        "Prometer prazo imediato de aprovação do pedido do cidadão, mesmo sem consultar a autoridade competente.",
+        "Ignorar o relato do cidadão e atender apenas quem estiver em silêncio na fila."
+      ],
+      "correctIndex": 0,
+      "explanation": "A gestão eficaz de conflitos no atendimento público baseia-se em autocontrole emocional, escuta ativa, empatia e foco no problema (não na pessoa), evitando promessas de prazos ou resultados sem confirmação técnica.",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-11-1-q2",
+      "question": "Nos termos da Lei nº 10.048/2000 (atualizada) e do Estatuto da Pessoa Idosa, sobre o atendimento prioritário em repartições públicas, assinale a alternativa correta:",
+      "options": [
+        "A prioridade aplica-se exclusivamente a servidores efetivos em horário de almoço.",
+        "Têm direito ao atendimento prioritário pessoas com deficiência, pessoas com transtorno do espectro autista, idosos (com prioridade especial para maiores de 80 anos), gestantes, lactantes, pessoas com crianças de colo, obesos e pessoas com mobilidade reduzida.",
+        "A legislação permite cobrar taxa adicional para agilizar o atendimento prioritário.",
+        "Gestantes e lactantes não gozam de atendimento prioritário em órgãos do Poder Legislativo."
+      ],
+      "correctIndex": 1,
+      "explanation": "A Lei nº 10.048/2000 (com redações atualizadas, inclusive pela Lei nº 14.626/2023) garante atendimento prioritário em órgãos públicos às pessoas com deficiência, TEA, idosos (com prioridade especial aos maiores de 80 anos conforme o art. 3º, § 2º, da Lei nº 10.741/2003), gestantes, lactantes, pessoas com criança de colo, obesos, pessoas com mobilidade reduzida e doadores de sangue (conforme regras legais).",
+      "difficulty": "medio",
+      "legalRef": "Lei nº 10.048/2000; Lei nº 10.741/2003",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-11-1-q3",
+      "question": "No processo de comunicação interpessoal durante o atendimento ao público, a postura corporal, o contato visual, as expressões faciais e o tom de voz compõem a chamada comunicação:",
+      "options": [
+        "Redacional oficial.",
+        "Estenográfica.",
+        "Não verbal (e paraverbal), que influencia diretamente a percepção de acolhimento e clareza pelo cidadão.",
+        "Burocrática unilateral."
+      ],
+      "correctIndex": 2,
+      "explanation": "A comunicação não verbal (gestos, postura, contato visual e expressão facial) e os elementos paraverbais (tom de voz, ritmo, volume) reforçam ou contradizem o discurso falado, sendo essenciais para transmitir profissionalismo, empatia e confiança no atendimento.",
+      "difficulty": "facil",
+      "source": "local"
+    }
+  ],
+  "l-1-11-2": [
+    {
+      "id": "esp-1-11-2-q1",
+      "question": "Na classificação dos riscos ocupacionais utilizada em mapas de risco (5 grupos e respectivas cores), assinale a associação CORRETA:",
+      "options": [
+        "Físicos (vermelho) e Químicos (verde).",
+        "Biológicos (amarelo) e Ergonômicos (marrom).",
+        "De Acidentes/Mecânicos (verde) e Físicos (azul).",
+        "Físicos (verde), Químicos (vermelho), Biológicos (marrom), Ergonômicos (amarelo) e de Acidentes/Mecânicos (azul)."
+      ],
+      "correctIndex": 3,
+      "explanation": "As cores padronizadas dos 5 grupos de riscos ocupacionais são: Físicos (verde — ex.: ruído, radiação, frio/calor), Químicos (vermelho — poeiras, gases, vapores), Biológicos (marrom — vírus, bactérias, fungos), Ergonômicos (amarelo — postura, repetitividade) e de Acidentes/Mecânicos (azul — arranjo físico, choque elétrico).",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-11-2-q2",
+      "question": "De acordo com a hierarquia das medidas de controle de riscos ocupacionais e as Normas Regulamentadoras (especialmente a NR-6), é correto afirmar que:",
+      "options": [
+        "As medidas de proteção coletiva (EPC) têm prioridade sobre o uso de equipamentos de proteção individual (EPI), e o EPI deve ser fornecido gratuitamente pelo empregador em perfeito estado.",
+        "O EPI deve ser preferido em primeiro lugar, antes de qualquer medida de eliminação do risco ou proteção coletiva.",
+        "O custo de aquisição e reposição do EPI pode ser descontado integralmente do salário do trabalhador.",
+        "O EPI pode ser utilizado sem Certificado de Aprovação (CA) sempre que houver acordo verbal com a equipe."
+      ],
+      "correctIndex": 0,
+      "explanation": "A hierarquia de controle determina priorizar: (1) eliminação/substituição do risco; (2) medidas de proteção coletiva (EPC); (3) medidas administrativas/organização do trabalho; e (4) EPI. Nos termos da NR-6, o EPI deve possuir Certificado de Aprovação (CA) e ser fornecido gratuitamente pelo empregador.",
+      "difficulty": "facil",
+      "legalRef": "CLT, art. 166; NR-6",
+      "source": "local"
+    },
+    {
+      "id": "esp-1-11-2-q3",
+      "question": "A respeito da Comissão Interna de Prevenção de Acidentes e de Assédio (CIPA), disciplinada pela NR-5, assinale a alternativa correta:",
+      "options": [
+        "É um órgão punitivo encarregado exclusivamente de demitir empregados envolvidos em acidentes.",
+        "Tem objetivo preventivo de acidentes e doenças relacionados ao trabalho (além de ações contra o assédio), atuando de modo compatível com a preservação da vida e da saúde do trabalhador.",
+        "Substitui inteiramente o atendimento médico hospitalar e dispensa a existência do SESMT.",
+        "É composta exclusivamente por diretores nomeados pelo empregador, vedada participação de representantes dos trabalhadores."
+      ],
+      "correctIndex": 1,
+      "explanation": "A CIPA (NR-5, atualizada pela Lei nº 14.457/2022) tem finalidade eminentemente preventiva: observa e relata condições de risco, propõe medidas de melhoria junto ao SESMT e atua na prevenção e combate ao assédio sexual e demais formas de violência no trabalho. Sua composição envolve representantes do empregador e dos empregados.",
+      "difficulty": "medio",
+      "legalRef": "NR-5; Lei nº 14.457/2022",
+      "source": "local"
+    }
+  ],
+  "l-2-1-1": [
+    {
+      "id": "leg-2-1-1-1",
+      "question": "De acordo com os preceitos constitucionais aplicáveis à Lei Orgânica do Município de Cuiabá, a votação e aprovação da Lei Orgânica — bem como de suas emendas — ocorrem:",
+      "options": [
+        "Em turno único, por maioria absoluta dos membros da Câmara Municipal, sujeita à sanção do Prefeito.",
+        "Em dois turnos, com interstício mínimo de dez dias, aprovada por dois terços dos membros da Câmara Municipal, sendo promulgada pela própria Câmara.",
+        "Em dois turnos, com interstício mínimo de cinco dias, aprovada por maioria simples dos vereadores presentes, com veto facultado ao Chefe do Executivo.",
+        "Em turno único, por quórum de três quintos dos membros da Câmara Municipal, promulgada pelo Tribunal de Justiça do Estado."
+      ],
+      "correctIndex": 1,
+      "explanation": "Nos termos do art. 29 da Constituição Federal, que rege a Lei Orgânica Municipal, sua aprovação (e a de suas emendas) exige dois turnos de votação, interstício mínimo de 10 dias e quórum qualificado de 2/3 dos membros da Câmara Municipal, sendo promulgada pela própria Câmara — sem sanção ou veto do Prefeito.",
+      "difficulty": "facil",
+      "legalRef": "LOM Cuiabá / Art. 29 CF",
+      "source": "local"
+    },
+    {
+      "id": "leg-2-1-1-2",
+      "question": "Sobre as competências legislativas e administrativas atribuídas ao Município pela Constituição Federal e reproduzidas na Lei Orgânica de Cuiabá, é CORRETO afirmar que compete privativamente ao Município:",
+      "options": [
+        "Legislar sobre direito civil, comercial, penal e processual no território municipal.",
+        "Emitir moeda e regulamentar o sistema financeiro e creditício local.",
+        "Instituir e manter serviço de segurança pública estadual e polícia judiciária própria.",
+        "Legislar sobre assuntos de interesse local e suplementar a legislação federal e estadual no que couber."
+      ],
+      "correctIndex": 3,
+      "explanation": "O art. 30, I e II, da CF/88 estabelece a competência municipal para legislar sobre assuntos de interesse local e suplementar a legislação federal e estadual no que couber. Direito civil/penal/processual e moeda são competências privativas da União (art. 22 CF), e polícia judiciária cabe à União e aos Estados.",
+      "difficulty": "medio",
+      "legalRef": "LOM Cuiabá / Art. 30 CF",
+      "source": "local"
+    },
+    {
+      "id": "leg-2-1-1-3",
+      "question": "Assinale a alternativa que apresenta um exemplo de competência material COMUM do Município de Cuiabá em conjunto com a União, os Estados e o Distrito Federal:",
+      "options": [
+        "Proteger o meio ambiente, combater a poluição e preservar as florestas, a fauna e a flora.",
+        "Instituir e arrecadar o Imposto sobre a Propriedade Predial e Territorial Urbana (IPTU).",
+        "Organizar e manter o transporte coletivo urbano municipal, por concessão ou permissão.",
+        "Elaborar o Plano Diretor e promover o adequado ordenamento territorial urbano."
+      ],
+      "correctIndex": 0,
+      "explanation": "A proteção do meio ambiente, o combate à poluição e a preservação das florestas, da fauna e da flora integram a competência administrativa comum (art. 23, VI e VII, da CF/88). Já o IPTU, o transporte coletivo local e o ordenamento territorial são competências próprias/privativas do Município (art. 30 CF).",
+      "difficulty": "medio",
+      "legalRef": "LOM Cuiabá / Art. 23 CF",
+      "source": "local"
+    },
+    {
+      "id": "leg-2-1-1-4",
+      "question": "A respeito da natureza jurídica e da autonomia do Município de Cuiabá na Federação brasileira, assinale a alternativa CORRETA:",
+      "options": [
+        "O Município possui soberania plena, podendo elaborar sua Lei Orgânica independentemente das Constituições Federal e Estadual.",
+        "A autonomia municipal compreende os Poderes Executivo, Legislativo e Judiciário próprios em âmbito local.",
+        "O Município é ente federativo dotado de autonomia política, administrativa, financeira e de auto-organização, mas não detém soberania nem Poder Judiciário próprio.",
+        "O Município está hierarquicamente subordinado ao Estado de Mato Grosso no exercício de suas competências de interesse local."
+      ],
+      "correctIndex": 2,
+      "explanation": "Na República Federativa do Brasil, apenas a União (Estado brasileiro) detém soberania. Os Municípios são entes federativos dotados de autonomia (política, administrativa, financeira e de auto-organização), sem subordinação hierárquica ao Estado, devendo sua Lei Orgânica observar os princípios da CF/88 e da Constituição Estadual. Municípios não têm Poder Judiciário próprio.",
+      "difficulty": "dificil",
+      "legalRef": "LOM Cuiabá / Arts. 18 e 29 CF",
+      "source": "local"
+    },
+    {
+      "id": "leg-2-1-1-5",
+      "question": "Aprovada uma proposta de Emenda à Lei Orgânica do Município de Cuiabá pelo Plenário da Câmara Municipal, observados os dois turnos e o quórum constitucional, qual deve ser o encaminhamento subsequente?",
+      "options": [
+        "Remessa ao Prefeito para sanção expressa ou veto no prazo de quinze dias úteis.",
+        "Promulgação pela própria Mesa Diretora da Câmara Municipal, sem participação do Prefeito.",
+        "Submissão obrigatória à homologação prévia pela Assembleia Legislativa de Mato Grosso.",
+        "Publicação provisória seguida de referendo popular obrigatório em todos os casos."
+      ],
+      "correctIndex": 1,
+      "explanation": "Propostas de Emenda à Lei Orgânica não são submetidas à sanção nem ao veto do Chefe do Poder Executivo. Assim como ocorre com a Emenda Constitucional em âmbito federal, a promulgação cabe à própria Mesa Diretora da Câmara Municipal.",
+      "difficulty": "facil",
+      "legalRef": "LOM Cuiabá / Art. 29 CF",
+      "source": "local"
+    }
+  ],
+  "l-2-1-2": [
+    {
+      "id": "leg-2-1-2-1",
+      "question": "Considerando a organização temporal do Poder Legislativo Municipal prevista no ordenamento constitucional e na Lei Orgânica de Cuiabá, cada legislatura tem duração de:",
+      "options": [
+        "Dois anos, dividida em duas sessões legislativas anuais.",
+        "Quatro anos, dividida em duas sessões legislativas bienais.",
+        "Quatro anos, compreendendo quatro sessões legislativas anuais.",
+        "Cinco anos, correspondendo a uma sessão legislativa contínua."
+      ],
+      "correctIndex": 2,
+      "explanation": "Cada legislatura municipal acompanha o mandato eletivo dos vereadores, durando 4 anos, divididos em 4 sessões legislativas anuais (distintas da legislatura e das sessões plenárias ordinárias ou extraordinárias).",
+      "difficulty": "facil",
+      "legalRef": "LOM Cuiabá / Art. 29 CF",
+      "source": "local"
+    },
+    {
+      "id": "leg-2-1-2-2",
+      "question": "No exercício do mandato parlamentar, os vereadores de Cuiabá gozam de inviolabilidade por suas opiniões, palavras e votos. Conforme o art. 29, VIII, da Constituição Federal e a Lei Orgânica, essa garantia aplica-se:",
+      "options": [
+        "No exercício do mandato e dentro da circunscrição do Município.",
+        "Em todo o território nacional, mesmo para declarações sem relação com o mandato.",
+        "Apenas durante o horário oficial de realização das sessões ordinárias no Plenário.",
+        "Somente após autorização prévia da Mesa Diretora para cada pronunciamento."
+      ],
+      "correctIndex": 0,
+      "explanation": "Diferentemente de deputados e senadores, a inviolabilidade material (imunidade material) dos vereadores possui duplo limite constitucional: deve ocorrer no exercício do mandato e na circunscrição territorial do respectivo Município (art. 29, VIII, CF/88).",
+      "difficulty": "medio",
+      "legalRef": "LOM Cuiabá / Art. 29, VIII, CF",
+      "source": "local"
+    },
+    {
+      "id": "leg-2-1-2-3",
+      "question": "No tocante ao controle externo e ao julgamento das contas anuais do Prefeito Municipal pela Câmara de Cuiabá, com o auxílio do Tribunal de Contas do Estado de Mato Grosso (TCE-MT), o parecer prévio emitido pelo TCE-MT:",
+      "options": [
+        "É meramente opinativo e pode ser afastado por maioria simples dos vereadores presentes.",
+        "É vinculante e definitivo, não podendo ser contrariado pela Câmara Municipal em nenhuma hipótese.",
+        "Só deixa de prevalecer se assim decidir o Chefe do Poder Executivo mediante decreto motivado.",
+        "Só deixará de prevalecer por decisão de dois terços dos membros da Câmara Municipal."
+      ],
+      "correctIndex": 3,
+      "explanation": "Conforme o art. 31, § 2º, da CF/88, o parecer prévio emitido pelo órgão competente (TCE-MT) sobre as contas que o Prefeito deve anualmente prestar só deixará de prevalecer por decisão de 2/3 dos membros da Câmara Municipal.",
+      "difficulty": "medio",
+      "legalRef": "LOM Cuiabá / Art. 31, § 2º, CF",
+      "source": "local"
+    },
+    {
+      "id": "leg-2-1-2-4",
+      "question": "As atividades exercidas pela Câmara Municipal dividem-se em funções típicas e atípicas. Assinale a alternativa que identifica corretamente apenas funções TÍPICAS do Poder Legislativo Municipal:",
+      "options": [
+        "Executar obras públicas urbanas e arrecadar tributos municipais.",
+        "Legislar sobre matérias de interesse local e fiscalizar os atos e contas do Executivo.",
+        "Administrar sua folha de pagamento e julgar demandas cíveis entre particulares.",
+        "Expedir decretos regulamentares para fiel execução das leis e aplicar sanções penais."
+      ],
+      "correctIndex": 1,
+      "explanation": "As funções típicas do Poder Legislativo são legislar (elaborar leis de interesse local) e fiscalizar (controle externo, político e financeiro, com auxílio do TCE-MT). Administrar seus serviços internos e julgar o Prefeito por infrações político-administrativas são funções atípicas.",
+      "difficulty": "facil",
+      "legalRef": "LOM Cuiabá / Art. 31 CF",
+      "source": "local"
+    },
+    {
+      "id": "leg-2-1-2-5",
+      "question": "Em atendimento ao princípio da transparência e da fiscalização popular previsto no art. 31, § 3º, da Constituição Federal, as contas do Município ficarão anualmente à disposição de qualquer contribuinte, para exame e apreciação, durante o prazo de:",
+      "options": [
+        "15 (quinze) dias.",
+        "30 (trinta) dias.",
+        "60 (sessenta) dias.",
+        "90 (noventa) dias."
+      ],
+      "correctIndex": 2,
+      "explanation": "O art. 31, § 3º, da CF/88 determina expressamente que as contas dos Municípios ficarão, durante sessenta dias, anualmente, à disposição de qualquer contribuinte, para exame e apreciação, o qual poderá questionar-lhes a legitimidade, nos termos da lei.",
+      "difficulty": "dificil",
+      "legalRef": "LOM Cuiabá / Art. 31, § 3º, CF",
+      "source": "local"
+    }
+  ],
+  "l-2-2-1": [
+    {
+      "id": "leg-2-2-1-1",
+      "question": "O Regimento Interno da Câmara Municipal de Cuiabá (Resolução nº 08/2016) disciplina o funcionamento interno do Poder Legislativo. Sobre a espécie normativa utilizada para aprová-lo ou alterá-lo, assinale a alternativa CORRETA:",
+      "options": [
+        "É instituído e alterado por meio de Resolução, promulgada pela Mesa Diretora, sem sanção ou veto do Prefeito.",
+        "Depende de Lei Ordinária de iniciativa conjunta do Prefeito e da Mesa Diretora.",
+        "Exige Lei Complementar sancionada pelo Chefe do Poder Executivo municipal.",
+        "Pode ser alterado por simples decreto administrativo expedido pelo Presidente da Câmara, sem deliberação do Plenário."
+      ],
+      "correctIndex": 0,
+      "explanation": "Matérias de competência interna corporis e organização dos trabalhos da Câmara Municipal são veiculadas por Resolução (como a Res. nº 08/2016), não sendo submetidas à sanção ou veto do Prefeito.",
+      "difficulty": "facil",
+      "legalRef": "Res. nº 08/2016 (RI-CMC)",
+      "source": "local"
+    },
+    {
+      "id": "leg-2-2-1-2",
+      "question": "No funcionamento regimental da Câmara Municipal de Cuiabá, as sessões plenárias destinadas à instalação da legislatura, à posse dos vereadores eleitos e à eleição da Mesa Diretora classificam-se como sessões:",
+      "options": [
+        "Solenes.",
+        "Extraordinárias.",
+        "Preparatórias.",
+        "Especiais de fiscalização."
+      ],
+      "correctIndex": 2,
+      "explanation": "As sessões preparatórias têm por objetivo organizar o início dos trabalhos legislativos (posse dos eleitos e eleição da Mesa Diretora). Sessões ordinárias seguem o calendário regular; extraordinárias tratam de matéria urgente/específica fora do período ou horário regular; e solenes/especiais destinam-se a homenagens ou debates temáticos.",
+      "difficulty": "medio",
+      "legalRef": "Res. nº 08/2016 (RI-CMC)",
+      "source": "local"
+    },
+    {
+      "id": "leg-2-2-1-3",
+      "question": "Considerando a distribuição de competências entre os órgãos internos da Câmara Municipal prevista no Regimento Interno, assinale a afirmativa CORRETA:",
+      "options": [
+        "A Mesa Diretora é o órgão máximo e soberano de deliberação legislativa, sobrepondo-se às decisões do Plenário.",
+        "A Mesa Diretora dirige os trabalhos legislativos e os serviços administrativos internos, enquanto o Plenário é o órgão máximo e soberano de deliberação da Casa.",
+        "O Plenário possui apenas atribuições administrativas, cabendo exclusivamente às comissões aprovar leis municipais.",
+        "A liderança partidária substitui a Mesa Diretora na gestão orçamentária e patrimonial da Câmara."
+      ],
+      "correctIndex": 1,
+      "explanation": "Na estrutura clássica do Legislativo municipal, a Mesa Diretora conduz os trabalhos legislativos e a gestão administrativa interna, ao passo que o Plenário constitui o órgão soberano e máximo de deliberação colegiada da Câmara.",
+      "difficulty": "medio",
+      "legalRef": "Res. nº 08/2016 (RI-CMC)",
+      "source": "local"
+    },
+    {
+      "id": "leg-2-2-1-4",
+      "question": "Sobre a atuação das lideranças partidárias, bancadas e blocos parlamentares no âmbito do Regimento Interno, e a composição das comissões da Câmara Municipal, é CORRETO afirmar que:",
+      "options": [
+        "Apenas o partido com maior número de vereadores pode indicar líder para atuar nas sessões plenárias.",
+        "Os líderes partidários exercem exclusivamente atribuições protocolares, sendo vedado encaminhar votações.",
+        "Blocos parlamentares são vedados no âmbito municipal, sendo permitida apenas a atuação isolada de vereadores.",
+        "As lideranças representam bancadas partidárias ou blocos parlamentares na condução política das deliberações, observando-se, tanto quanto possível, a representação proporcional na constituição das comissões."
+      ],
+      "correctIndex": 3,
+      "explanation": "No processo regimental, vereadores se agrupam em bancadas ou blocos parlamentares conduzidos por líderes (que falam pela bancada, encaminham votações e indicam representantes), devendo a composição das comissões assegurar, tanto quanto possível, a representação proporcional dos partidos ou blocos (princípio do art. 58, § 1º, CF/88 por simetria).",
+      "difficulty": "dificil",
+      "legalRef": "Res. nº 08/2016 (RI-CMC) / Art. 58 CF",
+      "source": "local"
+    },
+    {
+      "id": "leg-2-2-1-5",
+      "question": "Em uma sessão da Câmara Municipal composta por 27 vereadores, caso determinada proposição exija aprovação por maioria simples (relativa), qual condição deve ser satisfeita?",
+      "options": [
+        "Estar presente a maioria absoluta dos membros da Casa e obter o voto favorável da maioria dos vereadores presentes.",
+        "Obter o voto favorável de pelo menos dois terços de todos os vereadores integrantes da Câmara.",
+        "Contar com a aprovação unânime dos líderes de todas as bancadas partidárias.",
+        "Atingir necessariamente mais da metade do total de integrantes da Câmara em votos favoráveis, independentemente de quantos estiverem presentes."
+      ],
+      "correctIndex": 0,
+      "explanation": "Pela regra constitucional e regimental (art. 47 CF/88 por simetria), a maioria simples (relativa) requer quórum de instalação/abertura de votação correspondente à maioria absoluta dos membros e aprovação pela maioria dos votos dos presentes. A maioria absoluta exige mais da metade do total de membros em votos favoráveis, e 2/3 é quórum qualificado.",
+      "difficulty": "facil",
+      "legalRef": "Res. nº 08/2016 (RI-CMC) / Art. 47 CF",
+      "source": "local"
+    }
+  ],
+  "l-2-2-2": [
+    {
+      "id": "leg-2-2-2-1",
+      "question": "Entre as espécies de proposições previstas no Regimento Interno da Câmara Municipal de Cuiabá, aquela utilizada pelo vereador para sugerir ao Poder Executivo ou a outro órgão público a adoção de medida de interesse público (sem força obrigatória de lei) denomina-se:",
+      "options": [
+        "Projeto de Decreto Legislativo.",
+        "Emenda Aglutinativa.",
+        "Moção de Repúdio.",
+        "Indicação."
+      ],
+      "correctIndex": 3,
+      "explanation": "A indicação é a proposição pela qual o parlamentar sugere a autoridade competente (em especial ao Poder Executivo) medidas ou providências de interesse público. Não se confunde com requerimento (pedido administrativo/legislativo formal) nem com moção (manifestação de pesar, aplauso, apoio, protesto ou repúdio).",
+      "difficulty": "facil",
+      "legalRef": "Res. nº 08/2016 (RI-CMC)",
+      "source": "local"
+    },
+    {
+      "id": "leg-2-2-2-2",
+      "question": "No processo legislativo regimental, as emendas constituem proposições acessórias destinadas a alterar o texto de um projeto principal. Uma emenda que resulta da fusão de outras emendas, ou de emenda com o texto da proposição principal, denomina-se emenda:",
+      "options": [
+        "Supressiva.",
+        "Aglutinativa.",
+        "Aditiva.",
+        "Modificativa."
+      ],
+      "correctIndex": 1,
+      "explanation": "A emenda aglutinativa nasce da fusão de outras emendas, ou destas com o texto principal, visando obter consenso. A supressiva exclui parte do texto; a aditiva acrescenta dispositivo; a modificativa altera a redação sem suprimir ou substituir sua substância; e a substitutiva troca integralmente o texto ou artigo.",
+      "difficulty": "medio",
+      "legalRef": "Res. nº 08/2016 (RI-CMC)",
+      "source": "local"
+    },
+    {
+      "id": "leg-2-2-2-3",
+      "question": "Acerca dos processos de votação adotados no Plenário da Câmara Municipal (votação simbólica e votação nominal), assinale a alternativa CORRETA:",
+      "options": [
+        "A votação simbólica constitui a regra geral, enquanto a votação nominal registra individualmente o voto de cada vereador nos casos de quórum qualificado ou quando exigido pelo Regimento.",
+        "A votação nominal é utilizada exclusivamente para eleições internas da Mesa Diretora, sendo proibida na apreciação de projetos de lei.",
+        "Na votação simbólica, o voto de cada parlamentar é obrigatoriamente lido em ata nominalmente e assinado em livro próprio.",
+        "Todas as proposições legislativas municipais exigem votação secreta por cédula como regra geral."
+      ],
+      "correctIndex": 0,
+      "explanation": "Nos Regimentos Internos legislativos, a votação simbólica é a regra ordinária (manifestação sem registro nominal individualizado). A votação nominal — que identifica o voto de cada vereador — é adotada quando o Regimento exige quórum qualificado (maioria absoluta ou 2/3), apreciação de veto ou requerimento específico aprovado.",
+      "difficulty": "medio",
+      "legalRef": "Res. nº 08/2016 (RI-CMC)",
+      "source": "local"
+    },
+    {
+      "id": "leg-2-2-2-4",
+      "question": "Em regra, durante a condução dos trabalhos plenários, o Presidente da Câmara Municipal não profere voto nas deliberações comuns. Entretanto, o Regimento Interno prevê hipóteses excepcionais em que seu voto é admitido, entre as quais se inclui:",
+      "options": [
+        "Sempre que o parecer da Comissão de Constituição e Justiça for contrário ao projeto.",
+        "Apenas em projetos de lei de iniciativa popular ou de autoria do Poder Executivo.",
+        "No desempate de votações, na eleição da Mesa Diretora, em matérias que exijam quórum qualificado (como dois terços) ou quando o assunto envolver diretamente seu mandato.",
+        "Exclusivamente em votações de moções de aplauso ou de pesar."
+      ],
+      "correctIndex": 2,
+      "explanation": "Por presidir os trabalhos legislativos, o Presidente vota apenas em situações específicas previstas no Regimento: desempate (voto de minerva), eleição da Mesa Diretora, deliberações sujeitas a quórum especial/qualificado (ex.: 2/3) e matérias diretamente relacionadas ao exercício ou perda de seu mandato.",
+      "difficulty": "dificil",
+      "legalRef": "Res. nº 08/2016 (RI-CMC)",
+      "source": "local"
+    },
+    {
+      "id": "leg-2-2-2-5",
+      "question": "Após a aprovação pelo Plenário da Câmara Municipal, quais espécies normativas NÃO são encaminhadas ao Prefeito para sanção ou veto?",
+      "options": [
+        "Lei Ordinária e Lei Complementar.",
+        "Lei Ordinária e Decreto Legislativo.",
+        "Lei Complementar e Resolução.",
+        "Decreto Legislativo e Resolução."
+      ],
+      "correctIndex": 3,
+      "explanation": "Decreto Legislativo (efeitos externos de competência exclusiva da Câmara, como julgamento de contas do Prefeito) e Resolução (efeitos internos, como o Regimento Interno) são atos de competência exclusiva do Legislativo e não passam por sanção ou veto do Prefeito — assim como Emendas à Lei Orgânica.",
+      "difficulty": "facil",
+      "legalRef": "Res. nº 08/2016 (RI-CMC)",
+      "source": "local"
+    }
+  ],
+  "l-2-3-1": [
+    {
+      "id": "leg-2-3-1-1",
+      "question": "No âmbito do regime estatutário municipal (LC nº 93/2003), o retorno do servidor estável ao cargo anteriormente ocupado, em decorrência de inabilitação em estágio probatório relativo a outro cargo ou de reintegração do anterior ocupante, denomina-se:",
+      "options": [
+        "Reversão.",
+        "Recondução.",
+        "Reintegração.",
+        "Readaptação."
+      ],
+      "correctIndex": 1,
+      "explanation": "Recondução é o retorno do servidor estável ao cargo de origem (por inabilitação em novo estágio probatório ou reintegração do ocupante anterior). Reintegração = retorno do demitido invalidamente; Reversão = retorno do aposentado; Readaptação = investidura em cargo compatível com limitação física ou mental.",
+      "difficulty": "facil",
+      "legalRef": "LC nº 93/2003",
+      "source": "local"
+    },
+    {
+      "id": "leg-2-3-1-2",
+      "question": "Sobre a investidura no cargo público estatutário, assinale a alternativa que distingue corretamente POSSE e EXERCÍCIO:",
+      "options": [
+        "A posse corresponde ao ato de investidura no cargo público (no prazo legal contado da publicação do provimento), enquanto o exercício é o efetivo desempenho das atribuições do cargo.",
+        "O exercício ocorre antes da posse e dispensa a assinatura do termo de compromisso legal.",
+        "A posse já garante ao servidor o pagamento integral de vencimentos, mesmo que nunca entre em exercício.",
+        "Posse e exercício são expressões juridicamente sinônimas, sem efeitos distintos na contagem de tempo de serviço."
+      ],
+      "correctIndex": 0,
+      "explanation": "A posse é a aceitação formal das atribuições, deveres e responsabilidades do cargo, consolidando a investidura (com prazo clássico de 30 dias da publicação do ato de provimento). O exercício é o efetivo desempenho das atribuições do cargo, marco inicial da contraprestação pecuniária e da contagem do estágio probatório.",
+      "difficulty": "facil",
+      "legalRef": "LC nº 93/2003",
+      "source": "local"
+    },
+    {
+      "id": "leg-2-3-1-3",
+      "question": "Entre as formas de vacância de cargo público previstas no Estatuto dos Servidores de Cuiabá (LC nº 93/2003), assinale a alternativa que apresenta a diferença essencial entre EXONERAÇÃO e DEMISSÃO:",
+      "options": [
+        "A exoneração só pode ser aplicada mediante processo administrativo disciplinar, enquanto a demissão ocorre livremente a pedido.",
+        "Exoneração e demissão possuem caráter punitivo e impedem o retorno ao serviço público pelo mesmo prazo.",
+        "A demissão aplica-se apenas a cargos em comissão, enquanto a exoneração destina-se exclusivamente a servidores estáveis.",
+        "A exoneração não possui natureza disciplinar punitiva (podendo ser a pedido ou de ofício), ao passo que a demissão constitui penalidade disciplinar."
+      ],
+      "correctIndex": 3,
+      "explanation": "Pegadinha clássica de concurso: exoneração NÃO é penalidade (ocorre a pedido do servidor ou de ofício, como na livre exoneração de cargo em comissão ou não aprovação em estágio probatório). Demissão É penalidade disciplinar decorrente de infração grave apurada em PAD.",
+      "difficulty": "medio",
+      "legalRef": "LC nº 93/2003",
+      "source": "local"
+    },
+    {
+      "id": "leg-2-3-1-4",
+      "question": "De acordo com o art. 41 da Constituição Federal e as regras estatutárias aplicáveis aos servidores públicos municipais, são requisitos cumulativos para a aquisição da estabilidade:",
+      "options": [
+        "Dois anos de efetivo exercício em cargo efetivo ou em comissão, independentemente de avaliação.",
+        "Três anos de exercício em cargo em comissão, com aprovação em concurso interno de títulos.",
+        "Três anos de efetivo exercício em cargo de provimento efetivo obtido por concurso público, além de avaliação especial de desempenho por comissão instituída para essa finalidade.",
+        "Cinco anos de efetivo exercício após a posse, bastando a ausência de penalidades disciplinares."
+      ],
+      "correctIndex": 2,
+      "explanation": "Desde a EC nº 19/1998 (art. 41 da CF/88), a estabilidade é exclusiva de servidores nomeados para cargo de provimento efetivo em virtude de concurso público, adquirida após 3 anos de efetivo exercício, mediante avaliação especial de desempenho obrigatória conduzida por comissão específica.",
+      "difficulty": "medio",
+      "legalRef": "LC nº 93/2003 / Art. 41 CF",
+      "source": "local"
+    },
+    {
+      "id": "leg-2-3-1-5",
+      "question": "Nos termos da Constituição Federal (arts. 41, § 1º, e 169, § 4º), o servidor público estável NÃO poderá perder o cargo por meio de:",
+      "options": [
+        "Decisão judicial liminar ou sentença condenatória de primeira instância ainda sujeita a recurso.",
+        "Sentença judicial transitada em julgado.",
+        "Processo administrativo disciplinar (PAD), assegurada a ampla defesa.",
+        "Procedimento de avaliação periódica de desempenho, na forma de lei complementar, assegurada ampla defesa."
+      ],
+      "correctIndex": 0,
+      "explanation": "A perda do cargo do servidor estável exige: (1) sentença judicial transitada em julgado (não basta decisão de 1ª instância nem liminar); (2) PAD com ampla defesa; (3) avaliação periódica de desempenho (na forma de lei complementar, com ampla defesa); ou (4) corte de despesas com pessoal previsto no art. 169, § 4º, da CF/88.",
+      "difficulty": "dificil",
+      "legalRef": "LC nº 93/2003 / Arts. 41 e 169 CF",
+      "source": "local"
+    }
+  ],
+  "l-2-3-2": [
+    {
+      "id": "leg-2-3-2-1",
+      "question": "Pelo exercício irregular de suas atribuições, o servidor público responde civil, penal e administrativamente. Considerando a relação de independência entre essas instâncias, a responsabilidade administrativa será AFASTADA no caso de:",
+      "options": [
+        "Arquivamento do inquérito policial por falta de indícios suficientes.",
+        "Absolvição criminal fundada em insuficiência de provas para a condenação.",
+        "Absolvição criminal que negue a existência do fato ou sua autoria.",
+        "Prescrição da pretensão punitiva penal, em qualquer hipótese."
+      ],
+      "correctIndex": 2,
+      "explanation": "As esferas civil, penal e administrativa são independentes e cumuláveis. Excepcionalmente, a sentença penal absolutória vincula e afasta a responsabilidade administrativa quando negar cabalmente a existência do fato ou a autoria do servidor. A absolvição por falta de provas não impede a punição disciplinar.",
+      "difficulty": "facil",
+      "legalRef": "LC nº 93/2003",
+      "source": "local"
+    },
+    {
+      "id": "leg-2-3-2-2",
+      "question": "No regime disciplinar estatutário (LC nº 93/2003), a respeito da sindicância e do Processo Administrativo Disciplinar (PAD), assinale a alternativa CORRETA:",
+      "options": [
+        "A sindicância pode aplicar diretamente a penalidade de demissão, dispensando o contraditório.",
+        "O PAD destina-se apenas à apuração de infrações puníveis com advertência verbal.",
+        "É dispensável a garantia da ampla defesa quando a falta funcional tiver sido flagrada por superior hierárquico.",
+        "A sindicância pode resultar em arquivamento, aplicação de penalidade mais branda (advertência ou suspensão breve) ou instauração de PAD, sendo este indispensável para penalidades graves como demissão."
+      ],
+      "correctIndex": 3,
+      "explanation": "A sindicância funciona como apuração sumária que pode encerrar-se em arquivamento, penalidade mais leve (advertência/suspensão breve) ou abertura de PAD. Penalidades severas — como demissão, cassação de aposentadoria/disponibilidade ou destituição de cargo em comissão — exigem PAD com amplo contraditório e defesa.",
+      "difficulty": "medio",
+      "legalRef": "LC nº 93/2003",
+      "source": "local"
+    },
+    {
+      "id": "leg-2-3-2-3",
+      "question": "Um servidor ocupante exclusivamente de cargo em comissão (sem vínculo efetivo) pratica falta funcional grave sujeita, para um servidor efetivo, à pena de demissão. Nesse caso, a penalidade disciplinar adequada prevista no regime estatutário é:",
+      "options": [
+        "Cassação de disponibilidade.",
+        "Destituição de cargo em comissão.",
+        "Recondução ao cargo de origem.",
+        "Suspensão perpétua sem vencimentos."
+      ],
+      "correctIndex": 1,
+      "explanation": "Como o servidor ocupa apenas cargo em comissão (não é titular de cargo efetivo nem está aposentado), a penalidade disciplinar correspondente à falta grave é a destituição de cargo em comissão — figura distinta da demissão (cargo efetivo) e da cassação de aposentadoria ou disponibilidade.",
+      "difficulty": "medio",
+      "legalRef": "LC nº 93/2003",
+      "source": "local"
+    },
+    {
+      "id": "leg-2-3-2-4",
+      "question": "Conforme a regra constitucional sobre acumulação remunerada de cargos públicos (art. 37, XVI, da CF/88), reproduzida no regime estatutário municipal, é permitida a acumulação — desde que haja compatibilidade de horários — de:",
+      "options": [
+        "Um cargo de professor com outro cargo técnico ou científico.",
+        "Dois cargos de técnico legislativo em municípios distintos.",
+        "Um cargo administrativo geral com um cargo de motorista público.",
+        "Dois cargos efetivos quaisquer, desde que a soma das jornadas não ultrapasse 60 horas semanais."
+      ],
+      "correctIndex": 0,
+      "explanation": "A regra é a vedação à acumulação remunerada de cargos públicos. As únicas exceções constitucionais (havendo compatibilidade de horários) são: (a) dois cargos de professor; (b) um cargo de professor com outro técnico ou científico; (c) dois cargos ou empregos privativos de profissionais de saúde com profissões regulamentadas.",
+      "difficulty": "facil",
+      "legalRef": "LC nº 93/2003 / Art. 37, XVI, CF",
+      "source": "local"
+    },
+    {
+      "id": "leg-2-3-2-5",
+      "question": "Em um Processo Administrativo Disciplinar (PAD) instaurado contra servidor municipal, o acusado opta por apresentar sua defesa escrita pessoalmente, sem constituir advogado. Segundo o entendimento consolidado pelo Supremo Tribunal Federal na Súmula Vinculante nº 5, tal situação:",
+      "options": [
+        "Torna nulo todo o PAD de pleno direito, independentemente de prejuízo comprovado.",
+        "Exige a suspensão do processo até que a Defensoria Pública nomeie defensor para todos os atos.",
+        "Gera nulidade relativa apenas se a infração puder resultar em advertência.",
+        "Não ofende a Constituição Federal, pois a falta de defesa técnica por advogado no PAD não invalida o processo quando assegurados o contraditório e a ampla defesa."
+      ],
+      "correctIndex": 3,
+      "explanation": "Nos termos literais da Súmula Vinculante nº 5 do STF: \"A falta de defesa técnica por advogado no processo administrativo disciplinar não ofende a Constituição.\" O essencial é que o órgão processe o feito respeitando o contraditório e a ampla defesa material do servidor.",
+      "difficulty": "dificil",
+      "legalRef": "LC nº 93/2003 / Súmula Vinculante nº 5 STF",
+      "source": "local"
+    }
+  ],
+  "l-2-4-1": [
+    {
+      "id": "leg-2-4-1-1",
+      "question": "Na técnica do Direito Administrativo aplicada aos Planos de Cargos, Carreiras e Vencimentos (PCCV) — como a LC nº 235/2011 com as atualizações da LC nº 609/2026 —, a diferença correta entre VENCIMENTO e REMUNERAÇÃO é:",
+      "options": [
+        "Vencimento é a retribuição pecuniária básica pelo exercício do cargo público fixada em lei, enquanto remuneração é o vencimento acrescido das vantagens pecuniárias permanentes estabelecidas em lei.",
+        "Remuneração equivale apenas ao valor básico da tabela salarial, sem inclusão de gratificações ou adicionais.",
+        "Vencimento inclui horas extras eventuais e indenizações de diárias, ao passo que remuneração exclui qualquer vantagem permanente.",
+        "Vencimento e remuneração são institutos idênticos no regime estatutário, variando apenas conforme o poder que realiza o pagamento."
+      ],
+      "correctIndex": 0,
+      "explanation": "Vencimento (no singular) corresponde à retribuição básica pelo exercício do cargo público, fixada em lei. Remuneração é o somatório do vencimento do cargo efetivo acrescido das vantagens pecuniárias permanentes estabelecidas em lei.",
+      "difficulty": "facil",
+      "legalRef": "LC nº 235/2011 e LC nº 609/2026",
+      "source": "local"
+    },
+    {
+      "id": "leg-2-4-1-2",
+      "question": "No desenvolvimento funcional estruturado pelo Plano de Cargos, Carreiras e Vencimentos da Câmara Municipal de Cuiabá, costuma-se distinguir a progressão horizontal da progressão vertical (promoção). A esse respeito, assinale a alternativa CORRETA:",
+      "options": [
+        "A progressão horizontal transfere o servidor de um cargo efetivo para outro de carreira diversa, sem concurso público.",
+        "Ambas dependem exclusivamente de indicação discricionária do Presidente da Câmara, dispensando tempo de serviço ou qualificação.",
+        "A progressão horizontal ocorre por avanço em níveis/referências dentro da mesma classe (geralmente ligada a tempo de serviço e avaliação de desempenho), enquanto a progressão vertical promove a passagem entre classes (associada à qualificação/escolaridade e requisitos de carreira).",
+        "A progressão vertical aplica-se exclusivamente aos ocupantes de cargos em comissão de livre nomeação."
+      ],
+      "correctIndex": 2,
+      "explanation": "Na estrutura clássica dos PCCVs públicos, a evolução horizontal movimenta o servidor pelos níveis/referências da mesma classe (tempo de serviço + desempenho), enquanto a evolução vertical (promoção) desloca o servidor para classe superior dentro da mesma carreira (titulação, qualificação e requisitos legais).",
+      "difficulty": "medio",
+      "legalRef": "LC nº 235/2011 e LC nº 609/2026",
+      "source": "local"
+    },
+    {
+      "id": "leg-2-4-1-3",
+      "question": "À luz dos incisos X e XV do art. 37 da Constituição Federal, a alteração das tabelas de vencimentos, da estrutura de carreiras e dos requisitos dos cargos da Câmara Municipal (a exemplo das modificações promovidas pela LC nº 609/2026 sobre a LC nº 235/2011) exige:",
+      "options": [
+        "Portaria conjunta da Diretoria de Recursos Humanos e da Controladoria Interna.",
+        "Ato administrativo normativo da Mesa Diretora, dispensando lei formal.",
+        "Decreto expedido unilateralmente pelo Prefeito Municipal.",
+        "Lei específica, observada a iniciativa privativa em cada caso, assegurada a irredutibilidade dos vencimentos nos termos constitucionais."
+      ],
+      "correctIndex": 3,
+      "explanation": "Pelo art. 37, X, da CF/88, a remuneração e o subsídio dos servidores públicos somente podem ser fixados ou alterados por lei específica (observada a iniciativa privativa). Pelo inciso XV, subsídios e vencimentos são irredutíveis, ressalvados os limites constitucionais.",
+      "difficulty": "dificil",
+      "legalRef": "LC nº 235/2011 e LC nº 609/2026 / Art. 37 CF",
+      "source": "local"
+    },
+    {
+      "id": "leg-2-4-1-4",
+      "question": "Considerando a terminologia técnica adotada na estruturação do Plano de Cargos, Carreiras e Vencimentos (PCCV), o conjunto de atribuições e responsabilidades cometidas ao servidor público na estrutura organizacional, criado por lei com denominação própria e remuneração paga pelos cofres públicos, é definido como:",
+      "options": [
+        "Classe isolada.",
+        "Cargo público.",
+        "Estágio probatório.",
+        "Referência salarial."
+      ],
+      "correctIndex": 1,
+      "explanation": "Cargo público é o conjunto de atribuições e responsabilidades previstas na estrutura organizacional, criadas por lei, com denominação própria e remuneração custeada pelos cofres públicos. Classe agrupa cargos equivalentes; carreira escalona classes; e referência/nível indica o degrau vencimental dentro da classe.",
+      "difficulty": "medio",
+      "legalRef": "LC nº 235/2011 e LC nº 609/2026",
+      "source": "local"
+    },
+    {
+      "id": "leg-2-4-1-5",
+      "question": "Sobre a aplicação conjunta da LC nº 235/2011 com as alterações promovidas pela LC nº 609/2026, especialmente quanto aos requisitos de carreira e investidura em cargos públicos, é CORRETO afirmar que:",
+      "options": [
+        "A lei nova pode promover o enquadramento automático de servidores em carreira diversa, dispensando concurso público.",
+        "As regras alteradas pela lei complementar posterior somente valem para servidores que se aposentaram antes de sua vigência.",
+        "Deve-se observar a redação compilada e vigente (LC nº 235/2011 com as atualizações da LC nº 609/2026), sendo inconstitucional qualquer modalidade de provimento que invista o servidor sem prévia aprovação em concurso público em cargo que não integra a carreira.",
+        "A simples mudança de nomenclatura do cargo por lei revoga automaticamente a estabilidade já adquirida pelo servidor efetivo."
+      ],
+      "correctIndex": 2,
+      "explanation": "A leitura de legislação alterada exige atenção ao texto compilado e vigente (LC nº 235/2011 atualizada pela LC nº 609/2026). Ademais, conforme a Súmula Vinculante nº 43 do STF, é inconstitucional toda modalidade de provimento derivado que permita investidura sem concurso público em cargo pertencente a carreira diversa daquela para a qual o servidor prestou certame.",
+      "difficulty": "facil",
+      "legalRef": "LC nº 235/2011 e LC nº 609/2026 / SV nº 43 STF",
+      "source": "local"
+    }
+  ],
+  "l-3-1-1": [
+    {
+      "id": "bas-3-1-1-1",
+      "question": "Leia o trecho: \"Segundo relatório da Comissão de Fiscalização da Câmara Municipal, 72% dos contratos analisados em 2025 cumpriram os prazos de transparência ativa, embora apenas 40% apresentassem anexos em formato aberto.\" Assinale a alternativa que apresenta uma afirmação estritamente sustentada pelo texto.",
+      "options": [
+        "Todos os contratos celebrados pela Câmara em 2025 cumpriram os prazos de transparência ativa.",
+        "A maioria dos contratos examinados atendeu aos prazos de transparência ativa, mas menos da metade disponibilizou anexos em formato aberto.",
+        "Os 28% que não cumpriram os prazos de transparência ativa foram automaticamente anulados pela Comissão de Fiscalização.",
+        "A publicação em formato aberto é considerada dispensável pela Comissão, pois 72% dos contratos cumpriram os prazos."
+      ],
+      "correctIndex": 1,
+      "explanation": "Passo 1: Identifique os dados explícitos: 72% dos contratos *analisados* cumpriram os prazos de transparência ativa (maioria, pois > 50%); apenas 40% tinham anexos em formato aberto (menos da metade, pois < 50%).\nPasso 2: A alternativa A extrapola ao dizer \"todos\" (eram 72% dos analisados, não 100% de todos os contratos).\nPasso 3: A alternativa C inventa consequência não mencionada (anulação automática).\nPasso 4: A alternativa D distorce o sentido concessivo de \"embora\", criando juízo de valor inexistente.\nLogo, a B traduz fielmente as informações do texto.",
+      "difficulty": "medio",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-1-1-2",
+      "question": "No âmbito da redação e circulação de documentos na Câmara Municipal (como atas, ofícios, pareceres e projetos de lei), assinale a alternativa que diferencia corretamente \"gênero textual\" de \"tipo textual\".",
+      "options": [
+        "Tipos textuais são ilimitados e definidos pelo suporte físico do documento, enquanto gêneros textuais restringem-se a cinco modelos fixos.",
+        "Gênero textual e tipo textual são sinônimos perfeitos, diferenciando-se apenas pelo grau de formalidade vocabular.",
+        "Gêneros textuais são formas concretas de uso social da língua (como ata, ofício e projeto de lei), ao passo que tipos textuais correspondem a categorias estruturais limitadas (como narração, descrição, dissertação, exposição e injunção).",
+        "Todo gênero textual admite exclusivamente um único tipo textual em sua composição, vedando-se a heterogeneidade tipológica."
+      ],
+      "correctIndex": 2,
+      "explanation": "Passo 1: Relembre o conceito de tipo textual: refere-se à organização linguística e estrutural (narração, descrição, dissertação/argumentação, exposição e injunção) — conjunto limitado.\nPasso 2: Relembre o conceito de gênero textual: realizações concretas da língua em práticas sociais (ata, ofício, e-mail, requerimento, relatório) — conjunto aberto/ilimitado.\nPasso 3: Gêneros são frequentemente heterogêneos (uma ata pode combinar narração, descrição e trechos expositivos), o que elimina a alternativa D.\nPortanto, apenas a alternativa C está correta.",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-1-1-3",
+      "question": "Observe o aviso fixado no setor de protocolo: \"Para solicitar acesso presencial a processos arquivados, apresente documento oficial com foto, preencha o requerimento padrão e guarde o comprovante para acompanhamento.\" Quanto às condições de produção e tipologia textual, predomina o tipo:",
+      "options": [
+        "Injuntivo (ou instrucional), com o propósito de orientar a conduta do leitor mediante ações sequenciadas.",
+        "Narrativo, pois relata uma série cronológica de eventos ocorridos com um requerente específico.",
+        "Descritivo, visto que caracteriza detalhadamente as propriedades físicas do documento oficial.",
+        "Argumentativo, pois busca persuadir o leitor por meio de tese e contra-argumentos."
+      ],
+      "correctIndex": 0,
+      "explanation": "Passo 1: Analise as formas verbais dominantes: \"apresente\", \"preencha\", \"guarde\" (verbos no modo imperativo).\nPasso 2: O objetivo comunicativo é instruir/orientar o cidadão a cumprir um procedimento passo a passo.\nPasso 3: Textos cujo foco é orientar ações, ditar procedimentos ou dar instruções pertencem à tipologia injuntiva (ou instrucional).\nLogo, a alternativa A é a correta.",
+      "difficulty": "medio",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-1-1-4",
+      "question": "Considere a frase: \"A Diretoria Legislativa voltou a publicar os boletins semanais de tramitação no portal oficial.\" Assinale a alternativa que identifica corretamente um pressuposto marcado linguisticamente no enunciado.",
+      "options": [
+        "Os boletins semanais de tramitação são lidos diariamente por todos os vereadores.",
+        "A interrupção anterior ocorreu por falha técnica no servidor de internet.",
+        "A publicação dos boletins agora é obrigatória por decisão judicial.",
+        "Os boletins semanais já haviam sido publicados anteriormente e sofreram uma interrupção."
+      ],
+      "correctIndex": 3,
+      "explanation": "Passo 1: Diferencie pressuposto (ideia implícita sustentada por marca linguística explícita) de subentendido (inferência dependente apenas do contexto/situação).\nPasso 2: A locução verbal \"voltou a publicar\" atua como marcador linguístico de pressuposição: só \"volta a\" fazer algo quem já o fazia antes e parou de fazê-lo por algum tempo.\nPasso 3: As demais alternativas são especulações não marcadas na frase (extrapolações).\nLogo, a alternativa D é a correta.",
+      "difficulty": "dificil",
+      "source": "local"
+    }
+  ],
+  "l-3-1-2": [
+    {
+      "id": "bas-3-1-2-1",
+      "question": "Durante o intervalo, um técnico legislativo conversa de modo descontraído com colegas, empregando gírias e construções coloquiais. Minutos depois, ao redigir um parecer oficial para a Presidência, adota rigorosamente a norma-padrão e o vocabulário técnico. Esse fenômeno ilustra a variação linguística:",
+      "options": [
+        "Diatópica (geográfica), determinada pela região de origem do falante.",
+        "Diacrônica (histórica), decorrente da evolução da língua ao longo dos séculos.",
+        "Diafásica (situacional ou estilística), ajustada ao grau de formalidade e ao contexto comunicativo.",
+        "Diastrática (social), relacionada exclusivamente à escolaridade do emissor."
+      ],
+      "correctIndex": 2,
+      "explanation": "Passo 1: Observe que se trata do MESMO falante adaptando sua linguagem conforme a situação (conversa informal vs. parecer oficial).\nPasso 2: Relembre as classificações:\n- Diatópica = lugar/região;\n- Diacrônica = tempo/história;\n- Diastrática = grupo social/escolaridade/profissão;\n- Diafásica = situação/contexto/registro (formal ou informal).\nPasso 3: Como o falante transitou entre registros de formalidade distintos, trata-se de variação diafásica (alternativa C).",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-1-2-2",
+      "question": "Assinale a alternativa que transpõe corretamente para o discurso indireto a seguinte fala:\n\nO presidente da comissão afirmou: \"Protocolarei o parecer amanhã.\"",
+      "options": [
+        "O presidente da comissão afirmou que protocolará o parecer amanhã.",
+        "O presidente da comissão afirmou que protocolaria o parecer no dia seguinte.",
+        "O presidente da comissão afirmou que protocolou o parecer na véspera.",
+        "O presidente da comissão afirmou que eu protocolaria o parecer no dia seguinte."
+      ],
+      "correctIndex": 1,
+      "explanation": "Passo 1: Na passagem do discurso direto para o indireto com verbo dicendi no pretérito perfeito (\"afirmou\"), ocorrem três ajustes obrigatórios:\n- Pessoa verbal: 1ª pessoa (\"protocolarei\") → 3ª pessoa (\"ele protocolaria\");\n- Tempo verbal: futuro do presente (\"protocolarei\") → futuro do pretérito (\"protocolaria\");\n- Marcador temporal: \"amanhã\" → \"no dia seguinte\".\nPasso 2: Conferindo as opções: A mantém \"protocolará\" e \"amanhã\"; C muda o sentido para passado (\"protocolou\"/\"véspera\"); D mantém indevidamente o pronome \"eu\".\nLogo, a alternativa B está correta.",
+      "difficulty": "medio",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-1-2-3",
+      "question": "Leia o fragmento: \"Mariana encarou a pilha de processos sobre a mesa. Como daria conta de tudo antes do encerramento da sessão? Precisava priorizar os urgentes.\" O tipo de discurso predominante no segundo e terceiro períodos é o:",
+      "options": [
+        "Discurso direto, caracterizado pelo uso obrigatório de travessão e verbo de elocução.",
+        "Discurso indireto tradicional, introduzido por conjunção integrante \"que\" ou \"se\".",
+        "Discurso metalinguístico, pois o narrador explica regras de organização processual.",
+        "Discurso indireto livre, pois mescla a voz do narrador em terceira pessoa aos pensamentos da personagem, sem verbos de elocução nem sinais gráficos de citação."
+      ],
+      "correctIndex": 3,
+      "explanation": "Passo 1: Note que não há aspas, travessão nem verbo de elocução (\"perguntou\", \"pensou\") — isso descarta o discurso direto e o indireto clássico.\nPasso 2: Os verbos permanecem em 3ª pessoa e no pretérito imperfeito / futuro do pretérito (\"daria\", \"precisava\"), típicos do narrador em 3ª pessoa, mas a interrogação (\"Como daria conta de tudo...?\") traduz diretamente a inquietação interior de Mariana.\nPasso 3: Essa fusão sutil entre narrador e personagem define o discurso indireto livre (alternativa D).",
+      "difficulty": "dificil",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-1-2-4",
+      "question": "À luz da linguística contemporânea e das exigências da comunicação pública institucional, assinale a alternativa correta sobre adequação linguística.",
+      "options": [
+        "A norma-padrão deve ser empregada nos atos e documentos oficiais em razão do caráter institucional e impessoal, sem que isso torne outras variedades \"inferiores\" em contextos informais.",
+        "Qualquer registro diferente da norma-padrão escrita constitui erro gramatical absoluto, mesmo na fala espontânea cotidiana.",
+        "A redação de ofícios e pareceres legislativos admite livremente gírias regionais para aproximar o Estado da população.",
+        "O nível de formalidade de um texto deve ignorar o interlocutor e o gênero textual, mantendo-se sempre idêntico."
+      ],
+      "correctIndex": 0,
+      "explanation": "Passo 1: A linguística moderna adota o critério da *adequação comunicativa*, e não o preconceito linguístico: não há variedade intrinsecamente \"melhor\" ou \"inferior\".\nPasso 2: Entretanto, no serviço público e na redação oficial, a norma-padrão é obrigatória para garantir clareza, impessoalidade, precisão e uniformidade institucional.\nPasso 3: As alternativas B, C e D contrariam esses princípios. Assim, a alternativa A é a correta.",
+      "difficulty": "facil",
+      "source": "local"
+    }
+  ],
+  "l-3-1-3": [
+    {
+      "id": "bas-3-1-3-1",
+      "question": "De acordo com as regras vigentes do Acordo Ortográfico da Língua Portuguesa, assinale a alternativa em que TODAS as palavras estão grafadas corretamente quanto à acentuação gráfica.",
+      "options": [
+        "ideia, heróico, assembleia, juízes",
+        "pêlo (substantivo), pôr (verbo), pára (verbo), caráter",
+        "gratúito, rubríca, ínterim, assembleia",
+        "juízes, caráter, ideia, pôr (verbo)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Passo 1: Analise cada grupo:\n- A: \"heróico\" perdeu o acento no Acordo Ortográfico (ditongo aberto \"oi\" em paroxítona → heroico).\n- B: os acentos diferenciais de \"pêlo\" e \"pára\" foram abolidos (grafa-se pelo, para). Apenas \"pôr\" (verbo) manteve o diferencial.\n- C: \"gratuito\" e \"rubrica\" são paroxítonas terminadas em \"o\" e \"a\" sem acento (a sílaba tônica é \"tui\" e \"bri\", não \"tú\" nem \"brí\").\n- D: \"juízes\" (hiato \"i\" tônico seguido de \"z\", sem \"nh\"), \"caráter\" (paroxítona terminada em \"r\"), \"ideia\" (ditongo aberto \"ei\" em paroxítona — sem acento) e \"pôr\" (verbo — acento diferencial mantido).\nLogo, todas estão corretas na alternativa D.",
+      "difficulty": "medio",
+      "legalRef": "Acordo Ortográfico da Língua Portuguesa (Decreto nº 6.583/2008)",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-1-3-2",
+      "question": "Assinale a alternativa em que TODAS as palavras respeitam as regras atuais de uso do hífen após o Acordo Ortográfico.",
+      "options": [
+        "micro-ondas, autoestrada, minissaia, contrarregra",
+        "microondas, auto-estrada, mini-saia, contra-regra",
+        "anti-inflamatório, infraestrutura, super-homem, anti-social",
+        "inter-municipal, co-autor, sub-região, hipermercado"
+      ],
+      "correctIndex": 0,
+      "explanation": "Passo 1: Aplique as regras básicas de prefixação do Acordo Ortográfico:\n- Vogais iguais separam-se por hífen: micro-ondas, anti-inflamatório;\n- Vogais diferentes juntam-se sem hífen: autoestrada, infraestrutura;\n- Prefixo terminado em vogal + \"r\" ou \"s\": junta e dobra a consoante → minissaia, contrarregra, antissocial (por isso C está errada);\n- Prefixo terminado em consoante + vogal/consoante diferente: junta sem hífen → intermunicipal (por isso D erra em \"inter-municipal\" e \"co-autor\", cujo correto é \"coautor\").\nLogo, a alternativa A apresenta todas as grafias corretas.",
+      "difficulty": "medio",
+      "legalRef": "Acordo Ortográfico da Língua Portuguesa (Base XV e XVI)",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-1-3-3",
+      "question": "Assinale a alternativa que apresenta uma palavra formada pelo processo de derivação PARASSINTÉTICA (parassíntese).",
+      "options": [
+        "deslealdade",
+        "infelizmente",
+        "anoitecer",
+        "reorganização"
+      ],
+      "correctIndex": 2,
+      "explanation": "Passo 1: Na parassíntese, o prefixo e o sufixo são acoplados SIMULTANEAMENTE ao radical; se retirarmos um dos afixos, a forma restante não existe na língua.\nPasso 2: Teste cada opção:\n- A: \"deslealdade\" → existe \"desleal\" e existe \"lealdade\" (derivação prefixal e sufixal).\n- B: \"infelizmente\" → existe \"infeliz\" e existe \"felizmente\" (derivação prefixal e sufixal).\n- C: \"anoitecer\" (a- + noite + -ecer) → não existe \"anoite\" nem \"noitecer\" (PARASSINTÉTICA!).\n- D: \"reorganização\" → existe \"reorganizar\" e existe \"organização\" (derivação prefixal e sufixal).\nLogo, a alternativa C é a correta.",
+      "difficulty": "medio",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-1-3-4",
+      "question": "No estudo da fonética e fonologia da língua portuguesa, assinale a palavra em que o número de FONEMAS é MAIOR que o número de LETRAS.",
+      "options": [
+        "chácara",
+        "táxi",
+        "guerra",
+        "campo"
+      ],
+      "correctIndex": 1,
+      "explanation": "Passo 1: Conte letras e fonemas de cada vocábulo:\n- \"chácara\": 7 letras e 6 fonemas (dígrafo consonantal \"ch\" = /ʃ/ reduz 1 fonema);\n- \"táxi\": 4 letras e 5 fonemas (o \"x\" representa o dífono /ks/, adicionando 1 fonema: /t/ /a/ /k/ /s/ /i/);\n- \"guerra\": 6 letras e 4 fonemas (dígrafos \"gu\" = /g/ e \"rr\" = /R/);\n- \"campo\": 5 letras e 4 fonemas (dígrafo vocálico \"am\" = /ã/).\nLogo, apenas em \"táxi\" há mais fonemas do que letras (alternativa B).",
+      "difficulty": "facil",
+      "source": "local"
+    }
+  ],
+  "l-3-1-4": [
+    {
+      "id": "bas-3-1-4-1",
+      "question": "Assinale a alternativa em que a concordância verbal está inteiramente de acordo com a norma-padrão da língua portuguesa.",
+      "options": [
+        "Houveram muitas emendas ao projeto de lei durante a votação em plenário.",
+        "Protocolaram-se ontem todos os ofícios requisitados pela Mesa Diretora.",
+        "Fazem três anos que o regimento interno da Casa foi atualizado.",
+        "Precisam-se de técnicos legislativos dedicados à análise documental."
+      ],
+      "correctIndex": 1,
+      "explanation": "Passo 1: Analise cada caso:\n- A: \"haver\" no sentido de \"existir\" é impessoal e fica na 3ª pessoa do singular (\"Houve muitas emendas\").\n- B: \"protocolar\" é verbo transitivo direto (VTD) acompanhado da partícula apassivadora \"se\". Na voz passiva sintética, o verbo concorda com o sujeito paciente (\"todos os ofícios\" → plural: \"Protocolaram-se\"). Correta!\n- C: \"fazer\" indicando tempo decorrido é impessoal (\"Faz três anos\").\n- D: \"precisar de\" é verbo transitivo indireto (VTI) com índice de indeterminação do sujeito \"se\", devendo permanecer na 3ª pessoa do singular (\"Precisa-se de técnicos legislativos\").\nLogo, a alternativa B é a correta.",
+      "difficulty": "medio",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-1-4-2",
+      "question": "Assinale a alternativa em que a regência verbal respeita integralmente a norma culta tradicional exigida em concursos públicos.",
+      "options": [
+        "A nova norma implica em maior transparência nos contratos municipais.",
+        "Os vereadores assistiram a sessão solene de posse na noite de ontem.",
+        "O servidor obedeceu rigorosamente às determinações do chefe de gabinete.",
+        "O candidato visa o cargo efetivo de Técnico Legislativo."
+      ],
+      "correctIndex": 2,
+      "explanation": "Passo 1: Verifique a regência de cada verbo segundo a norma culta:\n- A: \"implicar\" no sentido de acarretar/resultar é VTD (sem preposição \"em\"): \"implica maior transparência\".\n- B: \"assistir\" no sentido de ver/presenciar é VTI e exige preposição \"a\": \"assistiram à sessão solene\".\n- C: \"obedecer\" é VTI e exige a preposição \"a\". Somada ao artigo \"as\" de \"determinações\", produz crase obrigatória: \"obedeceu às determinações\". Correta!\n- D: \"visar\" no sentido de almejar/objetivar é VTI e exige preposição \"a\": \"visa ao cargo\".\nPortanto, a alternativa C está correta.",
+      "difficulty": "medio",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-1-4-3",
+      "question": "Assinale a alternativa em que o emprego do acento indicativo de crase está inteiramente correto.",
+      "options": [
+        "O requerimento foi encaminhado à Diretoria de Administração às 14 horas.",
+        "O projeto foi submetido à votação à partir da segunda-feira.",
+        "Entregamos o relatório à Vossa Excelência durante a audiência pública.",
+        "A comissão visitou à sede do órgão para inspeção técnica."
+      ],
+      "correctIndex": 0,
+      "explanation": "Passo 1: Analise cada ocorrência:\n- A: \"encaminhado a + a Diretoria\" = \"à Diretoria\" (volta *da* Diretoria → crase há!); \"às 14 horas\" é locução adverbial feminina de hora determinada (crase obrigatória). Correta!\n- B: não ocorre crase antes de verbo (\"a partir\").\n- C: não ocorre crase antes de pronome de tratamento (\"a Vossa Excelência\").\n- D: o verbo \"visitar\" é VTD (quem visita, visita algo — sem preposição \"a\"), logo é \"visitou a sede\".\nLogo, a alternativa A é a correta.",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-1-4-4",
+      "question": "Quanto à colocação dos pronomes oblíquos átonos, assinale a alternativa que está de acordo com a norma-padrão.",
+      "options": [
+        "Me informaram ontem sobre o adiamento da sessão extraordinária.",
+        "Não protocolou-se o documento dentro do prazo regulamentar.",
+        "Enviarei-lhe o relatório assim que o presidente assiná-lo.",
+        "Quem lhe entregou o dossiê antes do início da reunião?"
+      ],
+      "correctIndex": 3,
+      "explanation": "Passo 1: Avalie os fatores de atração (próclise) e vedações:\n- A: não se inicia frase com pronome oblíquo átono (\"Informaram-me\").\n- B: palavra negativa (\"Não\") atrai obrigatoriamente o pronome para antes do verbo (\"Não se protocolou\").\n- C: não se usa ênclise com verbo no futuro do presente (exige mesóclise: \"Enviar-lhe-ei\"); além disso, a locução conjuntiva \"assim que\" atrai próclise (\"o assinar\").\n- D: \"Quem\" é pronome interrogativo, fator atrativo obrigatório de próclise (\"Quem lhe entregou...\"). Correta!\nLogo, a alternativa D é a única correta.",
+      "difficulty": "dificil",
+      "source": "local"
+    }
+  ],
+  "l-3-1-5": [
+    {
+      "id": "bas-3-1-5-1",
+      "question": "Assinale a alternativa em que o emprego da vírgula está inteiramente correto segundo a norma-padrão.",
+      "options": [
+        "Os servidores da Diretoria Legislativa, concluíram a revisão do edital.",
+        "A Câmara Municipal aprovou, o novo regulamento administrativo.",
+        "Cuiabá, capital de Mato Grosso, abriga a sede do Poder Legislativo municipal.",
+        "O relator entregou o parecer, ao presidente mas esqueceu o anexo."
+      ],
+      "correctIndex": 2,
+      "explanation": "Passo 1: Verifique cada frase:\n- A: erro grave — separa o sujeito (\"Os servidores da Diretoria Legislativa\") do verbo (\"concluíram\") com vírgula única.\n- B: erro grave — separa o verbo transitivo direto (\"aprovou\") de seu objeto direto (\"o novo regulamento administrativo\").\n- C: correto — \"capital de Mato Grosso\" é aposto explicativo, corretamente isolado entre vírgulas.\n- D: duplo erro — separa indevidamente o verbo/objeto direto do objeto indireto e omite a vírgula obrigatória antes da conjunção adversativa \"mas\".\nLogo, a alternativa C está correta.",
+      "difficulty": "medio",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-1-5-2",
+      "question": "Na frase \"Conquanto houvesse consenso entre os membros da comissão, a votação foi adiada para a próxima sessão\", o vocábulo destacado (\"Conquanto\") expressa valor semântico de:",
+      "options": [
+        "Causa, podendo ser substituído por \"Porque\", mantendo o sentido e a correção.",
+        "Concessão, podendo ser substituído por \"Embora\", mantendo o sentido e a correção.",
+        "Condição, podendo ser substituído por \"Caso\", mantendo o sentido e a correção.",
+        "Adversidade, podendo ser substituído por \"Contudo\", mantendo a mesma estrutura sintática."
+      ],
+      "correctIndex": 1,
+      "explanation": "Passo 1: \"Conquanto\" é conjunção subordinativa concessiva, equivalente a \"embora\", \"ainda que\", \"posto que\".\nPasso 2: Teste a substituição: \"Embora houvesse consenso entre os membros da comissão, a votação foi adiada...\" — preserva tanto o sentido (contraste/oposição que não impede o fato principal) quanto a regência modal (subjuntivo: \"houvesse\").\nPasso 3: \"Porque\" indica causa e exigiria indicativo; \"Caso\" indica condição; \"Contudo\" é coordenativa adversativa e não inicia oração subordinada antecedida dessa forma.\nLogo, a alternativa B é a correta.",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-1-5-3",
+      "question": "Assinale a alternativa cujos vocábulos preenchem, correta e respectivamente, as lacunas do período:\n\n\"A Mesa Diretora decidiu ___ a ata anterior para corrigir um erro de digitação, durante a ___ ordinária realizada na ___ de Protocolo.\"",
+      "options": [
+        "retificar – sessão – seção",
+        "ratificar – seção – sessão",
+        "retificar – cessão – seção",
+        "ratificar – sessão – cessão"
+      ],
+      "correctIndex": 0,
+      "explanation": "Passo 1: 1ª lacuna — \"corrigir um erro\" pede **retificar** (corrigir/emendar). Já \"ratificar\" significa confirmar/validar.\nPasso 2: 2ª lacuna — reunião/assembleia legislativa pede **sessão** (tempo/reunião). Já \"cessão\" é ato de ceder.\nPasso 3: 3ª lacuna — divisão/setor administrativo (\"de Protocolo\") pede **seção**.\nLogo, a sequência correta é \"retificar – sessão – seção\" (alternativa A).",
+      "difficulty": "medio",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-1-5-4",
+      "question": "Assinale a alternativa em que o mecanismo de coesão referencial (pronome relativo ou demonstrativo) está empregado de acordo com a norma-padrão.",
+      "options": [
+        "Aprovou-se a lei onde são previstas novas metas ambientais.",
+        "O vereador cujo o projeto foi aprovado discursou na tribuna.",
+        "A sessão foi suspensa e esse é o motivo: falta de quórum.",
+        "Os técnicos revisaram o parecer e o edital; este será publicado hoje, e aquele já foi arquivado."
+      ],
+      "correctIndex": 3,
+      "explanation": "Passo 1: Analise cada ocorrência:\n- A: \"onde\" só deve retomar ideia de lugar físico; para \"lei\", use \"na qual\" ou \"em que\".\n- B: nunca se coloca artigo definido após o pronome relativo \"cujo\" (correto: \"cujo projeto\").\n- C: uso catafórico (anuncia informação que ainda virá após os dois-pontos) exige \"este\" (\"e este é o motivo: falta de quórum\"), não \"esse\".\n- D: na retomada de dois elementos já citados, \"este\" refere-se ao mais próximo/último (\"o edital\") e \"aquele\" ao mais distante/primeiro (\"o parecer\"). Correta!\nLogo, a alternativa D é a correta.",
+      "difficulty": "dificil",
+      "source": "local"
+    }
+  ],
+  "l-3-2-1": [
+    {
+      "id": "bas-3-2-1-1",
+      "question": "Em uma capacitação da Câmara Municipal com 120 servidores, 75 estudaram o Regimento Interno, 62 estudaram a Lei Orgânica e 25 não estudaram nenhuma das duas normas. Quantos servidores estudaram APENAS o Regimento Interno?",
+      "options": [
+        "42",
+        "20",
+        "33",
+        "50"
+      ],
+      "correctIndex": 2,
+      "explanation": "Passo 1: Encontre o total que estudou pelo menos uma norma (união): |R ∪ L| = 120 − 25 = 95.\nPasso 2: Aplique o princípio da inclusão-exclusão para achar a interseção (ambas):\n|R ∩ L| = |R| + |L| − |R ∪ L| = 75 + 62 − 95 = 137 − 95 = 42.\nPasso 3: Subtraia a interseção de |R| para obter \"apenas Regimento Interno\": 75 − 42 = 33.\nProva real: 33 (só R) + 42 (ambas) + 20 (só L) + 25 (nenhuma) = 120. Resposta: 33 (alternativa C).",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-2-1-2",
+      "question": "Em um levantamento com 100 processos administrativos sobre três pendências — falta de assinatura (A), ausência de certidão (B) e erro de numeração (C) — constatou-se: |A| = 40, |B| = 45, |C| = 38, |A ∩ B| = 15, |A ∩ C| = 12, |B ∩ C| = 14 e |A ∩ B ∩ C| = 6. Quantos processos NÃO apresentam nenhuma das três pendências?",
+      "options": [
+        "8",
+        "12",
+        "18",
+        "22"
+      ],
+      "correctIndex": 1,
+      "explanation": "Passo 1: Preencha o Diagrama de Venn de dentro para fora (ou use inclusão-exclusão):\n|A ∪ B ∪ C| = |A| + |B| + |C| − |A ∩ B| − |A ∩ C| − |B ∩ C| + |A ∩ B ∩ C|\n= 40 + 45 + 38 − 15 − 12 − 14 + 6\n= 123 − 41 + 6 = 88.\nPasso 2: Conferindo região por região:\n- Centro (A∩B∩C): 6\n- Só A∩B: 15 − 6 = 9; Só A∩C: 12 − 6 = 6; Só B∩C: 14 − 6 = 8\n- Só A: 40 − (9 + 6 + 6) = 19; Só B: 45 − (9 + 6 + 8) = 22; Só C: 38 − (6 + 6 + 8) = 18\n- Soma: 19 + 22 + 18 + 9 + 6 + 8 + 6 = 88.\nPasso 3: Processos sem nenhuma pendência: 100 − 88 = 12 (alternativa B).",
+      "difficulty": "dificil",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-2-1-3",
+      "question": "Observe a sequência numérica a seguir e mantenha seu padrão lógico: 3, 7, 13, 21, 31, 43, ... O próximo termo dessa sequência é:",
+      "options": [
+        "57",
+        "55",
+        "59",
+        "61"
+      ],
+      "correctIndex": 0,
+      "explanation": "Passo 1: Calcule as diferenças entre termos consecutivos:\n- 7 − 3 = 4\n- 13 − 7 = 6\n- 21 − 13 = 8\n- 31 − 21 = 10\n- 43 − 31 = 12\nPasso 2: Note que as diferenças formam uma PA de razão 2 (números pares crescentes). A próxima diferença será 14.\nPasso 3: Somando ao último termo: 43 + 14 = 57.\n(Fórmula geral: aₙ = n² + n + 1; para n = 7 → 49 + 7 + 1 = 57). Resposta: 57 (alternativa A).",
+      "difficulty": "medio",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-2-1-4",
+      "question": "Entre os números inteiros positivos de 1 a 100 (inclusive), quantos são múltiplos de 3 OU múltiplos de 5?",
+      "options": [
+        "53",
+        "41",
+        "46",
+        "47"
+      ],
+      "correctIndex": 3,
+      "explanation": "Passo 1: Quantidade de múltiplos de 3 entre 1 e 100: ⌊100 ÷ 3⌋ = 33.\nPasso 2: Quantidade de múltiplos de 5 entre 1 e 100: ⌊100 ÷ 5⌋ = 20.\nPasso 3: Os múltiplos comuns (interseção) são os múltiplos de mmc(3, 5) = 15: ⌊100 ÷ 15⌋ = 6 (15, 30, 45, 60, 75 e 90).\nPasso 4: Pela união de conjuntos: |M₃ ∪ M₅| = 33 + 20 − 6 = 47.\nResposta: 47 (alternativa D).",
+      "difficulty": "medio",
+      "source": "local"
+    }
+  ],
+  "l-3-2-2": [
+    {
+      "id": "bas-3-2-2-1",
+      "question": "De acordo com a lógica proposicional, uma proposição é uma sentença declarativa à qual se pode atribuir um único valor lógico (verdadeiro ou falso). Assinale a alternativa que apresenta uma proposição lógica.",
+      "options": [
+        "Protocole os documentos antes do meio-dia.",
+        "Qual é o número da última lei ordinária publicada?",
+        "Cuiabá é a capital do Estado de Mato Grosso.",
+        "2x + 5 = 13."
+      ],
+      "correctIndex": 2,
+      "explanation": "Passo 1: A alternativa A é frase imperativa (ordem/pedido) — não possui valor lógico.\nPasso 2: A alternativa B é frase interrogativa (pergunta) — não é proposição.\nPasso 3: A alternativa D é sentença aberta (possui variável livre \"x\", impedindo julgamento em V ou F sem atribuição de valor).\nPasso 4: A alternativa C é oração declarativa fechada com valor lógico definido (Verdadeiro). Logo, é uma proposição lógica.",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-2-2-2",
+      "question": "A negação lógica da proposição \"Se o servidor cumprir o prazo, então o processo será arquivado\" é:",
+      "options": [
+        "Se o servidor não cumprir o prazo, então o processo não será arquivado.",
+        "O servidor cumpriu o prazo e o processo não foi arquivado.",
+        "Se o processo não foi arquivado, então o servidor não cumpriu o prazo.",
+        "O servidor não cumpriu o prazo ou o processo será arquivado."
+      ],
+      "correctIndex": 1,
+      "explanation": "Passo 1: Identifique a estrutura: condicional P → Q.\nPasso 2: Aplique a regra do MANÉ para negar a condicional: ¬(P → Q) ≡ P ∧ ¬Q (MAntém a primeira E NEga a segunda).\nPasso 3: Resultado: \"O servidor cumpriu o prazo E o processo não foi arquivado\" (alternativa B).\nAtenção: C (\"Se não Q, então não P\") e D (\"não P ou Q\") são EQUIVALÊNCIAS da condicional, não negações!",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-2-2-3",
+      "question": "Utilizando as Leis de De Morgan, assinale a negação lógica correta da proposição composta: \"O edital foi retificado ou a prova não foi adiada.\"",
+      "options": [
+        "O edital não foi retificado ou a prova foi adiada.",
+        "O edital não foi retificado e a prova não foi adiada.",
+        "Se o edital não foi retificado, então a prova foi adiada.",
+        "O edital não foi retificado e a prova foi adiada."
+      ],
+      "correctIndex": 3,
+      "explanation": "Passo 1: Simbolize a proposição: P ∨ ¬Q, em que P = \"O edital foi retificado\" e Q = \"a prova foi adiada\".\nPasso 2: Aplique a Lei de De Morgan para disjunção: ¬(P ∨ ¬Q) ≡ ¬P ∧ ¬(¬Q) ≡ ¬P ∧ Q.\nPasso 3: Ou seja, nega-se a primeira parte, troca-se o \"OU\" por \"E\", e nega-se a segunda parte (\"não foi adiada\" vira \"foi adiada\").\nResultado: \"O edital não foi retificado e a prova foi adiada\" (alternativa D).",
+      "difficulty": "medio",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-2-2-4",
+      "question": "Considere que a proposição composta (P → Q) ∨ (R ↔ S) seja FALSA e que a proposição simples R seja VERDADEIRA. Nessas condições, os valores lógicos de P, Q e S são, respectivamente:",
+      "options": [
+        "V, F, F",
+        "V, F, V",
+        "F, V, F",
+        "F, F, V"
+      ],
+      "correctIndex": 0,
+      "explanation": "Passo 1: Uma disjunção (A ∨ B) só é FALSA quando ambas as partes são FALSAS.\n- Parte 1: (P → Q) = F. A condicional só é falsa no caso \"V → F\" (regra Vera Fischer). Portanto, P = V e Q = F.\n- Parte 2: (R ↔ S) = F. A bicondicional é falsa quando os valores lógicos são DIFERENTES. Como R = V, então obrigatoriamente S = F.\nPasso 2: Prova real: (V → F) ∨ (V ↔ F) = F ∨ F = F.\nLogo, P = V, Q = F, S = F (alternativa A).",
+      "difficulty": "dificil",
+      "source": "local"
+    }
+  ],
+  "l-3-2-3": [
+    {
+      "id": "bas-3-2-3-1",
+      "question": "Assinale a alternativa que apresenta uma proposição logicamente EQUIVALENTE a: \"Se há quórum no plenário, então a matéria é votada.\"",
+      "options": [
+        "Se não há quórum no plenário, então a matéria não é votada.",
+        "Se a matéria é votada, então há quórum no plenário.",
+        "Se a matéria não é votada, então não há quórum no plenário.",
+        "Há quórum no plenário e a matéria não é votada."
+      ],
+      "correctIndex": 2,
+      "explanation": "Passo 1: Estrutura dada: P → Q.\nPasso 2: A equivalência contrapositiva é ¬Q → ¬P (inverte a ordem e nega ambas as proposições).\nPasso 3: Aplicando: \"Se a matéria não é votada, então não há quórum no plenário\" (alternativa C).\nNote que A é a inversa (¬P → ¬Q), B é a recíproca (Q → P) e D é a negação (P ∧ ¬Q) — nenhuma delas equivale a P → Q.",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-2-3-2",
+      "question": "De acordo com as equivalências lógicas da condicional, a proposição \"Se o parecer não for assinado, então o processo retorna ao setor\" é equivalente a:",
+      "options": [
+        "O parecer é assinado ou o processo retorna ao setor.",
+        "O parecer não é assinado e o processo retorna ao setor.",
+        "O parecer não é assinado ou o processo não retorna ao setor.",
+        "O parecer é assinado e o processo não retorna ao setor."
+      ],
+      "correctIndex": 0,
+      "explanation": "Passo 1: Represente a frase como ¬P → Q (P = \"o parecer é assinado\"; Q = \"o processo retorna ao setor\").\nPasso 2: Aplique a equivalência \"nega a primeira, troca por OU, mantém a segunda\":\n(¬P → Q) ≡ ¬(¬P) ∨ Q ≡ P ∨ Q.\nPasso 3: Traduzindo: \"O parecer é assinado ou o processo retorna ao setor\" (alternativa A).\nDica: A alternativa D representa a NEGAÇÃO, não a equivalência.",
+      "difficulty": "medio",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-2-3-3",
+      "question": "Assinale a alternativa que apresenta corretamente a negação lógica da proposição categórica: \"Todo servidor efetivo da Câmara conhece o Regimento Interno.\"",
+      "options": [
+        "Nenhum servidor efetivo da Câmara conhece o Regimento Interno.",
+        "Todo servidor efetivo da Câmara não conhece o Regimento Interno.",
+        "Algum servidor efetivo da Câmara conhece o Regimento Interno.",
+        "Pelo menos um servidor efetivo da Câmara não conhece o Regimento Interno."
+      ],
+      "correctIndex": 3,
+      "explanation": "Passo 1: Para negar o quantificador universal afirmativo (\"Todo A é B\"), basta encontrar um contraexemplo: \"Algum A não é B\" (ou \"Pelo menos um A não é B\", \"Existe um A que não é B\").\nPasso 2: Armadilha clássica: a negação de \"Todo\" NÃO é \"Nenhum\" (alternativas A e B).\nLogo, a alternativa D é a correta.",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-2-3-4",
+      "question": "Considere verdadeiras as seguintes premissas:\nI. Todo técnico legislativo é servidor público.\nII. Nenhum servidor público é terceirizado.\nIII. Marcos é terceirizado.\n\nA partir dessas premissas, é necessariamente verdadeiro concluir que:",
+      "options": [
+        "Algum técnico legislativo pode ser terceirizado.",
+        "Marcos não é técnico legislativo.",
+        "Todo servidor público é técnico legislativo.",
+        "Se alguém não é terceirizado, então é servidor público."
+      ],
+      "correctIndex": 1,
+      "explanation": "Passo 1: Por diagramas lógicos, o conjunto dos Técnicos Legislativos (T) está inteiramente contido no conjunto dos Servidores Públicos (S): T ⊂ S.\nPasso 2: O conjunto S é totalmente disjunto do conjunto dos Terceirizados (Z): S ∩ Z = ∅.\nPasso 3: Logo, T e Z também não têm interseção (T ∩ Z = ∅).\nPasso 4: Como Marcos pertence a Z, ele não pode pertencer a S e, consequentemente, não pode pertencer a T — ou seja, Marcos não é técnico legislativo (alternativa B).",
+      "difficulty": "medio",
+      "source": "local"
+    }
+  ],
+  "l-3-2-4": [
+    {
+      "id": "bas-3-2-4-1",
+      "question": "Uma senha de acesso ao sistema interno é formada por 3 letras distintas escolhidas entre {A, B, C, D, E}, seguidas de 2 algarismos distintos escolhidos entre {0, 1, 2, 3, 4}. Quantas senhas diferentes podem ser criadas?",
+      "options": [
+        "80",
+        "1.200",
+        "3.125",
+        "120"
+      ],
+      "correctIndex": 1,
+      "explanation": "Passo 1: Aplique o Princípio Fundamental da Contagem (PFC), respeitando a restrição \"distintas\":\n- 1ª letra: 5 opções\n- 2ª letra: 4 opções\n- 3ª letra: 3 opções\n- 1º algarismo: 5 opções\n- 2º algarismo: 4 opções\nPasso 2: Multiplique todas as etapas (conectivo E):\n5 × 4 × 3 × 5 × 4 = 60 × 20 = 1.200 senhas distintas.\n(Note: 80 é erro de soma 60+20; 3.125 = 5⁵ permite repetição). Resposta: 1.200 (alternativa B).",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-2-4-2",
+      "question": "Um setor dispõe de 7 técnicos legislativos e precisa formar uma comissão com 3 membros, sem distinção de cargos, para revisar um projeto de resolução. De quantas maneiras diferentes essa comissão pode ser composta?",
+      "options": [
+        "210",
+        "21",
+        "35",
+        "42"
+      ],
+      "correctIndex": 2,
+      "explanation": "Passo 1: Como não há hierarquia/cargos diferentes, a ordem de escolha NÃO importa → trata-se de Combinação simples C(n, p).\nPasso 2: Calcule C(7, 3):\nC(7, 3) = (7 × 6 × 5) / (3 × 2 × 1) = 210 / 6 = 35.\n(Note: 210 seria arranjo A(7,3), quando a ordem importa). Resposta: 35 (alternativa C).",
+      "difficulty": "medio",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-2-4-3",
+      "question": "Em uma diretoria trabalham 4 analistas e 5 técnicos. Deseja-se montar um grupo de trabalho com 3 servidores contendo EXATAMENTE 1 analista e 2 técnicos. O número de grupos distintos possíveis é:",
+      "options": [
+        "40",
+        "14",
+        "80",
+        "84"
+      ],
+      "correctIndex": 0,
+      "explanation": "Passo 1: Como os membros não têm cargos distintos, usamos Combinação para cada categoria e multiplicamos pelo PFC (conectivo E):\n- Escolher 1 analista entre 4: C(4, 1) = 4.\n- Escolher 2 técnicos entre 5: C(5, 2) = (5 × 4) / (2 × 1) = 10.\nPasso 2: Total de grupos: 4 × 10 = 40.\n(Note: 14 soma indevidamente 4 + 10; 84 = C(9,3) ignora a restrição). Resposta: 40 (alternativa A).",
+      "difficulty": "dificil",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-2-4-4",
+      "question": "Desconsiderando-se o acento gráfico, quantos anagramas distintos podem ser formados com todas as letras da palavra CUIABA?",
+      "options": [
+        "720",
+        "120",
+        "180",
+        "360"
+      ],
+      "correctIndex": 3,
+      "explanation": "Passo 1: Conte as letras de CUIABA: C (1), U (1), I (1), A (2), B (1) — total de 6 letras, com a letra \"A\" repetida 2 vezes.\nPasso 2: Aplique a fórmula da permutação com repetição:\nP₆² = 6! / 2! = 720 / 2 = 360 anagramas.\nResposta: 360 (alternativa D).",
+      "difficulty": "medio",
+      "source": "local"
+    }
+  ],
+  "l-3-3-1": [
+    {
+      "id": "bas-3-3-1-1",
+      "question": "Em uma planilha do Microsoft Excel ou LibreOffice Calc, a célula C1 armazena a alíquota 0,15. Na célula B2, deseja-se multiplicar o valor de A2 por essa alíquota de forma que, ao copiar (arrastar) a fórmula para B3, B4 e assim por diante, a referência a A2 avance para A3, A4..., mas a célula C1 permaneça fixa. Qual fórmula deve ser inserida em B2?",
+      "options": [
+        "=$A$2*C1",
+        "=A2*C1",
+        "=A2*$C$1",
+        "=$A$2*$C1"
+      ],
+      "correctIndex": 2,
+      "explanation": "Passo 1: O símbolo \"$\" trava a coluna e/ou a linha quando a fórmula é copiada para outras células.\nPasso 2: Para que A2 varie (referência relativa) ao descer linhas, mantemos \"A2\" sem \"$\".\nPasso 3: Para que C1 fique totalmente travada (referência absoluta), escrevemos \"$C$1\".\nPasso 4: Assim, ao arrastar =A2*$C$1 para B3, obtém-se =A3*$C$1 (alternativa C).",
+      "difficulty": "medio",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-3-1-2",
+      "question": "A respeito da arquitetura TCP/IP e dos protocolos de rede comumente cobrados em concursos, assinale a associação CORRETA.",
+      "options": [
+        "HTTPS — transferência segura de páginas web criptografada via TLS, operando por padrão na porta 443.",
+        "DNS — envio de mensagens de correio eletrônico entre servidores, operando na porta 25.",
+        "SMTP — resolução de nomes de domínio (URLs) em endereços IP.",
+        "POP3 — atribuição automática e dinâmica de endereços IP aos dispositivos da rede local."
+      ],
+      "correctIndex": 0,
+      "explanation": "Passo 1: Revise as funções e portas padrão:\n- HTTPS: HTTP seguro com TLS/SSL, porta 443 (correto!);\n- DNS: resolução de nomes de domínio em endereços IP, porta 53;\n- SMTP: envio de e-mails entre clientes/servidores (porta 25/587/465);\n- DHCP: atribuição dinâmica de IP (POP3 serve para recebimento de e-mails, porta 110).\nLogo, apenas a alternativa A está correta.",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-3-1-3",
+      "question": "Uma Câmara Municipal contrata um sistema de processo legislativo pronto, acessado diretamente pelo navegador web. O provedor gerencia servidores, armazenamento, sistema operacional e atualizações da aplicação, restando ao órgão apenas utilizar o software e administrar usuários/conteúdos. Esse modelo de computação em nuvem é denominado:",
+      "options": [
+        "IaaS (Infrastructure as a Service).",
+        "SaaS (Software as a Service).",
+        "PaaS (Platform as a Service).",
+        "VPN (Virtual Private Network)."
+      ],
+      "correctIndex": 1,
+      "explanation": "Passo 1: Compare os 3 modelos clássicos de nuvem:\n- IaaS: fornece infraestrutura básica (VMs, rede, disco) — o cliente instala SO e aplicações.\n- PaaS: fornece plataforma de desenvolvimento/execução — o cliente gerencia seu próprio código/aplicativo.\n- SaaS: fornece o software pronto para uso final pelo navegador, totalmente gerido pelo provedor.\nPasso 2: VPN é túnel seguro de rede, não modelo de serviço em nuvem.\nLogo, trata-se de SaaS (alternativa B).",
+      "difficulty": "medio",
+      "source": "local"
+    }
+  ],
+  "l-3-3-2": [
+    {
+      "id": "bas-3-3-2-1",
+      "question": "Um servidor recebe um e-mail aparentemente enviado pelo setor de TI solicitando que clique em um link para atualizar sua senha em uma página falsa que imita a intranet do órgão. Essa técnica fraudulenta é conhecida como:",
+      "options": [
+        "Ransomware.",
+        "Rootkit.",
+        "Phishing.",
+        "Botnet."
+      ],
+      "correctIndex": 2,
+      "explanation": "Passo 1: O **phishing** usa engenharia social e comunicações falsas (e-mail, SMS, site clonado) como \"isca\" para induzir a vítima a revelar credenciais ou dados sensíveis.\nPasso 2: Já o ransomware sequestra dados por criptografia mediante pedido de resgate; o rootkit oculta processos maliciosos no SO; e a botnet é uma rede de computadores infectados (\"zumbis\") controlados remotamente.\nLogo, a alternativa C é a correta.",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-3-2-2",
+      "question": "Em uma política de backup, realiza-se backup COMPLETO todo domingo e backup INCREMENTAL de segunda a quinta-feira. Caso ocorra perda total do servidor na sexta-feira pela manhã, quais backups serão necessários para restaurar integralmente os dados até quinta-feira?",
+      "options": [
+        "Apenas o backup incremental de quinta-feira.",
+        "O backup completo de domingo e apenas o incremental de quinta-feira.",
+        "Apenas os incrementais de segunda a quinta-feira, dispensando o de domingo.",
+        "O backup completo de domingo e todos os backups incrementais de segunda, terça, quarta e quinta-feira."
+      ],
+      "correctIndex": 3,
+      "explanation": "Passo 1: O backup **incremental** copia apenas os arquivos criados ou alterados desde o ÚLTIMO backup (seja ele completo ou incremental).\nPasso 2: Por isso, cada dia contém uma fração diferente das alterações. Na restauração, é obrigatório aplicar o completo de domingo + TODOS os incrementais em sequência (segunda, terça, quarta e quinta).\nDica de prova: \"domingo + apenas o último\" descreve a restauração do backup **diferencial**, não do incremental.\nLogo, a alternativa D é a correta.",
+      "difficulty": "medio",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-3-2-3",
+      "question": "Um sistema eletrônico legislativo emprega assinatura digital para assegurar que determinado ofício não foi alterado por terceiros após a sua emissão. Qual princípio básico da segurança da informação é diretamente garantido por esse controle?",
+      "options": [
+        "Integridade.",
+        "Disponibilidade.",
+        "Confidencialidade.",
+        "Escalabilidade."
+      ],
+      "correctIndex": 0,
+      "explanation": "Passo 1: Relembre a tríade CIA da Segurança da Informação:\n- **Confidencialidade**: sigilo (apenas autorizados acessam);\n- **Integridade**: exatidão e não alteração indevida da informação (garantida por hashes e assinaturas digitais);\n- **Disponibilidade**: informação acessível sempre que necessária aos usuários autorizados.\nPasso 2: Escalabilidade é atributo de arquitetura/desempenho, não princípio de segurança.\nLogo, a alternativa A é a correta.",
+      "difficulty": "medio",
+      "source": "local"
+    }
+  ],
+  "l-3-3-3": [
+    {
+      "id": "bas-3-3-3-1",
+      "question": "Nos termos do art. 5º da Lei nº 13.709/2018 (LGPD), assinale a alternativa que apresenta EXCLUSIVAMENTE exemplos de dados pessoais SENSÍVEIS.",
+      "options": [
+        "CPF, endereço residencial e e-mail institucional.",
+        "Filiação a sindicato, dado referente à saúde e dado biométrico vinculado a uma pessoa natural.",
+        "Número de matrícula funcional, opinião política e RG.",
+        "Telefone celular, origem racial ou étnica e placa de veículo."
+      ],
+      "correctIndex": 1,
+      "explanation": "Passo 1: Conforme o art. 5º, II, da LGPD, são dados pessoais sensíveis aqueles sobre: origem racial ou étnica, convicção religiosa, opinião política, filiação a sindicato ou a organização de caráter religioso, filosófico ou político, dado referente à saúde ou à vida sexual, dado genético ou biométrico, quando vinculado a uma pessoa natural.\nPasso 2: CPF, endereço, e-mail, matrícula, RG, telefone e placa de veículo são dados pessoais COMUNS (ou cadastrais), não sensíveis.\nLogo, apenas a alternativa B contém exclusivamente dados pessoais sensíveis.",
+      "difficulty": "facil",
+      "legalRef": "LGPD (Lei nº 13.709/2018), art. 5º, I e II",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-3-3-2",
+      "question": "De acordo com a LGPD (Lei nº 13.709/2018), como é denominada a pessoa indicada pelo controlador e operador para atuar como canal de comunicação entre o controlador, os titulares dos dados e a Autoridade Nacional de Proteção de Dados (ANPD)?",
+      "options": [
+        "Operador.",
+        "Controlador.",
+        "Fiscal de Privacidade.",
+        "Encarregado."
+      ],
+      "correctIndex": 3,
+      "explanation": "Passo 1: Distinga os papéis previstos no art. 5º da LGPD:\n- **Controlador** (inc. VI): a quem competem as decisões referentes ao tratamento de dados pessoais.\n- **Operador** (inc. VII): realiza o tratamento de dados pessoais em nome do controlador.\n- **Encarregado** (inc. VIII / DPO): canal de comunicação entre o controlador, os titulares dos dados e a ANPD.\nPasso 2: \"Fiscal de Privacidade\" não existe como figura legal na LGPD.\nLogo, a alternativa D é a correta.",
+      "difficulty": "facil",
+      "legalRef": "LGPD (Lei nº 13.709/2018), art. 5º, VI a VIII, e art. 41",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-3-3-3",
+      "question": "Ao credenciar cidadãos para participar de audiência pública, a Câmara Municipal decide coletar apenas os dados estritamente indispensáveis à identificação e ao controle de acesso, evitando informações excessivas ou desproporcionais ao objetivo do evento. Essa conduta materializa diretamente o princípio da:",
+      "options": [
+        "Necessidade.",
+        "Livre acesso.",
+        "Não discriminação.",
+        "Portabilidade."
+      ],
+      "correctIndex": 0,
+      "explanation": "Passo 1: O art. 6º, inciso III, da LGPD define o princípio da **necessidade** como a \"limitação do tratamento ao mínimo necessário para a realização de suas finalidades, com abrangência dos dados pertinentes, proporcionais e não excessivos\".\nPasso 2: \"Livre acesso\" garante consulta facilitada e gratuita aos dados; \"não discriminação\" veda uso para fins discriminatórios ilícitos ou abusivos; e \"portabilidade\" é direito do titular (art. 18, V), não princípio do art. 6º.\nLogo, a alternativa A é a correta.",
+      "difficulty": "medio",
+      "legalRef": "LGPD (Lei nº 13.709/2018), art. 6º, III",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-3-3-4",
+      "question": "Sobre o tratamento de dados pessoais pelo Poder Público (como os órgãos do Legislativo municipal), segundo a Lei nº 13.709/2018, assinale a alternativa CORRETA.",
+      "options": [
+        "A Administração Pública depende sempre do consentimento prévio e expresso do cidadão, inclusive para cumprir obrigação legal ou regulatória.",
+        "Os órgãos públicos estão integralmente dispensados do cumprimento da LGPD, que se aplica somente ao setor privado.",
+        "O tratamento deve atender à finalidade pública, na persecução do interesse público, para executar competências legais ou atribuições do serviço público, exigindo-se a indicação de encarregado.",
+        "Os dados pessoais coletados pela Câmara tornam-se livres para comercialização a terceiros privados."
+      ],
+      "correctIndex": 2,
+      "explanation": "Passo 1: A LGPD aplica-se tanto ao setor privado quanto às pessoas jurídicas de direito público (art. 1º e Capítulo IV, arts. 23 a 30), o que afasta B.\nPasso 2: Pelo art. 7º, II e III, o tratamento dispensa consentimento para cumprimento de obrigação legal/regulatória e execução de políticas públicas, afastando A.\nPasso 3: O art. 23 determina que o tratamento pelo Poder Público vise à finalidade pública, na persecução do interesse público, para executar competências/atribuições legais, com obrigação de indicar encarregado (art. 23, III). Logo, C está correta.\nPasso 4: A comercialização irrestrita a privados é vedada (arts. 26 e 27), afastando D.",
+      "difficulty": "dificil",
+      "legalRef": "LGPD (Lei nº 13.709/2018), arts. 7º e 23",
+      "source": "local"
+    },
+    {
+      "id": "bas-3-3-3-5",
+      "question": "A respeito dos direitos do titular de dados pessoais (art. 18) e do tratamento de dados anonimizados (art. 12) na LGPD, assinale a alternativa CORRETA.",
+      "options": [
+        "Os dados anonimizados continuam sendo considerados dados pessoais para todos os efeitos da lei, mesmo quando o processo de anonimização não puder ser revertido.",
+        "O titular tem direito de obter do controlador, mediante requisição, a confirmação da existência de tratamento, o acesso aos dados, a correção de dados incompletos, inexatos ou desatualizados e a revogação do consentimento.",
+        "O direito de acesso aos dados pessoais tratados por um órgão só pode ser exercido por meio de ação judicial.",
+        "Não é permitido ao titular solicitar a anonimização, o bloqueio ou a eliminação de dados desnecessários ou excessivos."
+      ],
+      "correctIndex": 1,
+      "explanation": "Passo 1: Analise o art. 12: dados anonimizados NÃO serão considerados dados pessoais para os fins da LGPD, salvo quando o processo de anonimização for revertido — erro na alternativa A.\nPasso 2: O art. 18 assegura ao titular, mediante requisição direta ao controlador (não exigindo via judicial — erro na C), direitos como: confirmação da existência de tratamento (inc. I), acesso (inc. II), correção de dados incompletos, inexatos ou desatualizados (inc. III), anonimização/bloqueio/eliminação de dados desnecessários ou excessivos (inc. IV — erro na D) e revogação do consentimento (inc. IX).\nLogo, a alternativa B é a única correta.",
+      "difficulty": "medio",
+      "legalRef": "LGPD (Lei nº 13.709/2018), arts. 12 e 18",
+      "source": "local"
+    }
+  ],
+  "l-4-1-1": [
+    {
+      "id": "ger-4-1-1-1",
+      "question": "Em abril de 1719, a bandeira paulista liderada por Pascoal Moreira Cabral encontrou ouro de aluvião nas margens do rio Coxipó e lavrou a ata de fundação do primeiro núcleo urbano que deu origem a Cuiabá. Qual era a denominação desse arraial inicial?",
+      "options": [
+        "Vila Bela da Santíssima Trindade",
+        "Arraial da Forquilha",
+        "Vila do Rosário Oeste",
+        "Forte de Coimbra"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pascoal Moreira Cabral e seus companheiros estabeleceram o Arraial da Forquilha em 8 de abril de 1719, às margens do rio Coxipó, marco tradicional da fundação de Cuiabá.",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "ger-4-1-1-2",
+      "question": "Sobre a consolidação aurífera de Cuiabá na década de 1720, assinale a alternativa correta.",
+      "options": [
+        "O declínio imediato das minas em 1720 impediu a elevação do arraial à condição de vila durante todo o século XVIII.",
+        "A descoberta das Lavras do Sutil ocorreu no vale do rio Guaporé e motivou o abandono definitivo do rio Cuiabá.",
+        "A instalação da primeira Casa de Fundição em 1721 transformou Cuiabá em capital do Vice-Reino do Brasil.",
+        "Em 1722, Miguel Sutil encontrou grandes jazidas nas chamadas Lavras do Sutil, acelerando o povoamento e contribuindo para a elevação a Vila Real do Bom Jesus de Cuiabá em 1727."
+      ],
+      "correctIndex": 3,
+      "explanation": "As Lavras do Sutil (1722), descobertas por Miguel Sutil próximo ao local onde hoje está a Igreja de Nossa Senhora do Rosário e São Benedito, intensificaram a corrida do ouro. Em 1727, Rodrigo César de Meneses elevou o núcleo à categoria de Vila Real do Bom Jesus de Cuiabá.",
+      "difficulty": "medio",
+      "source": "local"
+    },
+    {
+      "id": "ger-4-1-1-3",
+      "question": "Em 1748, a Coroa portuguesa criou a Capitania de Mato Grosso, desmembrando-a da Capitania de São Paulo. Qual foi a primeira capital dessa nova capitania e qual sua principal função estratégica?",
+      "options": [
+        "Vila Bela da Santíssima Trindade (1752), fundada às margens do rio Guaporé para consolidar e defender a fronteira oeste com as possessões espanholas.",
+        "Vila Real do Bom Jesus de Cuiabá (1748), escolhida por situar-se diretamente na linha de fronteira com o Vice-Reino do Peru.",
+        "Cáceres (1750), criada para substituir Cuiabá como entreposto de açúcar na região do rio Paraguai.",
+        "Diamantino (1752), estabelecida como capital administrativa para controlar o escoamento fluvial pelo rio Amazonas."
+      ],
+      "correctIndex": 0,
+      "explanation": "A Capitania de Mato Grosso foi criada em 1748 e teve como primeira capital Vila Bela da Santíssima Trindade, fundada em 1752 por D. Antônio Rolim de Moura no vale do Guaporé, ponto geopolítico decisivo na fronteira com a Espanha após o Tratado de Madri (1750). Cuiabá só se tornou capital em 1835.",
+      "difficulty": "medio",
+      "source": "local"
+    },
+    {
+      "id": "ger-4-1-1-4",
+      "question": "No tocante às relações de trabalho e aos conflitos do período colonial mato-grossense, é correto afirmar que:",
+      "options": [
+        "A mineração cuiabana utilizou exclusivamente mão de obra livre assalariada vinda do litoral fluminense.",
+        "As expedições fluviais das monções transcorriam sem resistência indígena, pois todos os povos do Pantanal apoiavam a Coroa portuguesa.",
+        "Houve escravização indígena inicial e intensa introdução posterior de trabalhadores africanos escravizados nas lavras, além de forte resistência de povos como os Paiaguá e os Guaicuru.",
+        "Os indígenas foram poupados das guerras bandeirantes em Mato Grosso por causa da proibição efetiva do trabalho forçado desde 1719."
+      ],
+      "correctIndex": 2,
+      "explanation": "As bandeiras paulistas praticavam tanto a busca por ouro quanto o apresamento indígena. Com a consolidação das minas, ampliou-se drasticamente a escravização de africanos. As monções fluviais que ligavam São Paulo a Cuiabá enfrentaram vigorosa resistência de povos indígenas, destacando-se os Paiaguá e os Guaicuru.",
+      "difficulty": "dificil",
+      "source": "local"
+    }
+  ],
+  "l-4-1-2": [
+    {
+      "id": "ger-4-1-2-1",
+      "question": "Ocorrida em Cuiabá em 1834, durante o Período Regencial, a Rusga foi um levante nativista violento marcado pelo confronto entre dois grupos políticos e sociais locais. Quais eram esses grupos?",
+      "options": [
+        "Monarquistas absolutistas da vila de Diamantino contra abolicionistas do vale do Araguaia.",
+        "Estudantes republicanos federalistas contra tropas paraguaias instaladas no rio Cuiabá.",
+        "Os chamados \"zelos\" (nativos ligados à Sociedade dos Zelosos da Independência) contra os \"bicudos\" (portugueses e adotivos).",
+        "Garimpeiros de Vila Bela contra milícias enviadas pela Província de Goiás para cobrar o quinto."
+      ],
+      "correctIndex": 2,
+      "explanation": "A Rusga (maio de 1834) ocorreu no Período Regencial e expressou tensões econômicas, políticas e xenofóbicas em Cuiabá, opondo grupos nativistas (conhecidos como \"zelos\" ou cuiabanos) aos portugueses e seus aliados (\"bicudos\").",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "ger-4-1-2-2",
+      "question": "Símbolo maior da resistência negra em Mato Grosso no século XVIII, o Quilombo do Quariterê (também conhecido como Quilombo do Piolho), situado nas proximidades de Vila Bela da Santíssima Trindade, destacou-se pela liderança de:",
+      "options": [
+        "Tereza de Benguela, que comandou uma estrutura comunitária organizada com conselho administrativo, agricultura e fundição.",
+        "Antônio Conselheiro, que estruturou o arraial como comunidade messiânica no norte do estado.",
+        "Dandara dos Palmares, que migrou de Alagoas para assumir o forte de Coimbra no rio Paraguai.",
+        "Chica da Silva, que financiou a resistência quilombola com recursos provenientes das lavras de Diamantino."
+      ],
+      "correctIndex": 0,
+      "explanation": "Tereza de Benguela (a Rainha Tereza) liderou o Quilombo do Quariterê por cerca de duas décadas após a morte de José Piolho. A comunidade abrigava negros e indígenas e mantinha produção agrícola diversificada, tecelagem e estrutura deliberativa própria.",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "ger-4-1-2-3",
+      "question": "Em relação à participação de Mato Grosso na Guerra do Paraguai (1864–1870), assinale a alternativa correta.",
+      "options": [
+        "A capital Cuiabá foi ocupada militarmente pelo exército paraguaio durante quatro anos, transferindo a sede provincial para Santarém.",
+        "A província não sofreu qualquer operação militar, limitando-se ao envio financeiro voluntário para a frente platina.",
+        "O episódio conhecido como Retirada da Laguna ocorreu no extremo norte mato-grossense, na fronteira com o Pará.",
+        "O sul da província foi invadido por forças paraguaias, registrando combates em locais como o Forte de Coimbra e Corumbá, além da dramática Retirada da Laguna."
+      ],
+      "correctIndex": 3,
+      "explanation": "Mato Grosso foi palco inicial da invasão paraguaia pelo sul (Forte de Coimbra, Corumbá, Dourados, Nioaque e Miranda). Embora Cuiabá não tenha sido tomada, a província viveu isolamento severo e a campanha terrestre resultou na Retirada da Laguna (1867).",
+      "difficulty": "medio",
+      "source": "local"
+    },
+    {
+      "id": "ger-4-1-2-4",
+      "question": "Com o fim da Guerra do Paraguai e a reabertura da navegação pelo rio Paraguai, a economia mato-grossense passou por rearticulação na segunda metade do século XIX. Quais atividades ganharam destaque nesse cenário?",
+      "options": [
+        "A indústria siderúrgica pesada em Rondonópolis e a exportação aérea de soja.",
+        "A pecuária extensiva, a exploração de erva-mate e o extrativismo vegetal, como borracha e poaia.",
+        "A mineração mecanizada de bauxita em Sinop e a monocultura cafeeira em Cáceres.",
+        "O polo têxtil industrial em Várzea Grande e a extração de petróleo no Pantanal."
+      ],
+      "correctIndex": 1,
+      "explanation": "Após 1870, a livre navegação pelo rio Paraguai integrou novamente Mato Grosso ao mercado atlântico (via Bacia do Prata), impulsionando a pecuária extensiva, a erva-mate (especialmente no sul da província) e o extrativismo da borracha e da poaia.",
+      "difficulty": "medio",
+      "source": "local"
+    }
+  ],
+  "l-4-1-3": [
+    {
+      "id": "ger-4-1-3-1",
+      "question": "Durante a Primeira República (1889–1930), a dinâmica política e econômica de Mato Grosso caracterizou-se, entre outros fatores, por:",
+      "options": [
+        "Forte presença do coronelismo e de disputas oligárquicas, coexistindo com a economia das usinas de açúcar às margens do rio Cuiabá e com a pecuária extensiva.",
+        "Industrialização de alta tecnologia em Cuiabá e imediata extinção do poder dos chefes políticos locais.",
+        "Plena reforma agrária no Pantanal e ausência de conflitos armados entre lideranças regionais.",
+        "Transferência da capital estadual de Cuiabá para Campo Grande logo após a Constituição de 1891."
+      ],
+      "correctIndex": 0,
+      "explanation": "Na Primeira República, Mato Grosso vivenciou acirrado coronelismo e disputas armadas entre facções oligárquicas. Economicamente, além da pecuária e da erva-mate/borracha, destacaram-se as usinas açucareiras instaladas ao longo do rio Cuiabá.",
+      "difficulty": "medio",
+      "source": "local"
+    },
+    {
+      "id": "ger-4-1-3-2",
+      "question": "Na Era Vargas, especialmente a partir do Estado Novo, qual política federal buscou estimular a ocupação demográfica, a abertura de vias de comunicação e a integração econômica do Centro-Oeste e da Amazônia ao restante do Brasil?",
+      "options": [
+        "Operação Bandeirante",
+        "Plano de Metas do Vale do Rio Doce",
+        "Marcha para o Oeste",
+        "Zona Franca do Planalto Central"
+      ],
+      "correctIndex": 2,
+      "explanation": "A \"Marcha para o Oeste\", impulsionada no governo Getúlio Vargas, teve como objetivo integrar o interior brasileiro por meio de colônias agrícolas federais, infraestrutura e órgãos como a Fundação Brasil Central.",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "ger-4-1-3-3",
+      "question": "A criação do Estado de Mato Grosso do Sul, fruto de reivindicações divisionistas históricas da porção sul mato-grossense, foi determinada por legislação federal e posteriormente instalada. Assinale os marcos corretos.",
+      "options": [
+        "Lei Complementar nº 31/1964, durante o governo João Goulart, com instalação em 1966.",
+        "Lei Complementar nº 31/1977, sancionada no governo Ernesto Geisel, com instalação oficial em 1º de janeiro de 1979.",
+        "Emenda Constitucional de 1988, no governo José Sarney, com instalação imediata no mesmo ano.",
+        "Decreto-Lei de 1956, no governo Juscelino Kubitschek, juntamente com a criação de Brasília."
+      ],
+      "correctIndex": 1,
+      "explanation": "A divisão de Mato Grosso foi oficializada pela Lei Complementar nº 31, de 11 de outubro de 1977, no governo do presidente Ernesto Geisel (regime militar), e a instalação efetiva do Estado de Mato Grosso do Sul ocorreu em 1º de janeiro de 1979.",
+      "difficulty": "medio",
+      "source": "local"
+    },
+    {
+      "id": "ger-4-1-3-4",
+      "question": "Considerando os debates contemporâneos e as atualidades socioeconômicas de Mato Grosso, NÃO corresponde a uma agenda central do estado no século XXI:",
+      "options": [
+        "A conciliação entre a alta produtividade do agronegócio e práticas de sustentabilidade e preservação dos biomas.",
+        "A ampliação da infraestrutura logística, incluindo pavimentação de rodovias federais como a BR-163 e expansão ferroviária.",
+        "O aproveitamento energético e os desafios associados ao combate ao desmatamento e às queimadas.",
+        "O isolamento geoeconômico intencional da produção primária para encerrar as exportações de commodities ao exterior."
+      ],
+      "correctIndex": 3,
+      "explanation": "Mato Grosso é fortemente inserido nas cadeias globais de exportação de commodities agrícolas. Os temas contemporâneos centrais envolvem sustentabilidade produtiva, logística (BR-163, ferrovias), matriz energética e controle do desmatamento e das queimadas.",
+      "difficulty": "facil",
+      "source": "local"
+    }
+  ],
+  "l-4-2-1": [
+    {
+      "id": "ger-4-2-1-1",
+      "question": "Do ponto de vista geopolítico e territorial, Mato Grosso ocupa posição estratégica na Região Centro-Oeste do Brasil. Sobre seus limites internacionais, é correto afirmar que o estado faz fronteira com:",
+      "options": [
+        "Bolívia e Paraguai, compartilhando a tríplice fronteira na região de Corumbá.",
+        "Apenas com o Paraguai, ao longo do rio Paraguai.",
+        "Bolívia, Peru e Paraguai, integrando a fronteira oeste da Amazônia Legal.",
+        "Apenas com a Bolívia, em sua porção oeste/sudoeste."
+      ],
+      "correctIndex": 3,
+      "explanation": "Após a divisão de 1977/1979, Mato Grosso manteve fronteira internacional exclusivamente com a Bolívia. Quem faz fronteira tanto com a Bolívia quanto com o Paraguai é Mato Grosso do Sul (onde também fica Corumbá).",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "ger-4-2-1-2",
+      "question": "Mato Grosso apresenta singularidade ambiental no território brasileiro por abrigar três grandes biomas em sua extensão. Assinale a alternativa que associa corretamente cada bioma à sua porção predominante no estado.",
+      "options": [
+        "Pampa ao norte, Mata Atlântica no centro e Pantanal ao leste.",
+        "Amazônia ao norte, Cerrado no centro/leste e Pantanal ao sul/sudoeste.",
+        "Caatinga ao leste, Amazônia no sul e Cerrado no extremo sudoeste.",
+        "Pantanal ao norte, Cerrado no oeste e Mata de Araucárias ao sul."
+      ],
+      "correctIndex": 1,
+      "explanation": "Mato Grosso é o único estado brasileiro com a presença de três grandes biomas: Amazônia (porção norte), Cerrado (porção central e leste) e Pantanal (porção sul/sudoeste).",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "ger-4-2-1-3",
+      "question": "Sobre as características climáticas e hidrográficas de Mato Grosso, assinale a afirmativa correta.",
+      "options": [
+        "O clima predominante é o tropical com duas estações bem definidas (chuvosa e seca), e o território distribui-se em três grandes bacias hidrográficas: Amazônica, do Prata (Paraguai) e Tocantins-Araguaia.",
+        "O estado apresenta clima subtropical úmido durante todo o ano e pertence integralmente à bacia do rio São Francisco.",
+        "A hidrografia mato-grossense é totalmente endorreica, sem rios que drenem em direção ao Atlântico.",
+        "A estação seca coincide com o verão austral (dezembro a março), enquanto as chuvas concentram-se exclusivamente em julho e agosto."
+      ],
+      "correctIndex": 0,
+      "explanation": "Mato Grosso possui clima predominantemente tropical típico (estação chuvosa no verão e seca no inverno) e funciona como um grande divisor de águas do continente, abrigando drenagens para as bacias Amazônica, do Prata (sub-bacia do Paraguai) e Tocantins-Araguaia.",
+      "difficulty": "medio",
+      "source": "local"
+    },
+    {
+      "id": "ger-4-2-1-4",
+      "question": "A formação étnica e demográfica contemporânea de Mato Grosso resulta de diferentes camadas históricas e fluxos populacionais. Qual alternativa descreve corretamente esse processo?",
+      "options": [
+        "Decorre unicamente da colonização europeia do final do século XIX, sem participação significativa de populações indígenas ou africanas.",
+        "Formou-se com base na imigração japonesa maciça concentrada em Cuiabá no século XVIII.",
+        "Combina a matriz originária indígena, afrodescendente e portuguesa com intensas ondas migratórias ocorridas sobretudo a partir da segunda metade do século XX, vindas do Sul, Sudeste e Nordeste.",
+        "Permaneceu demograficamente estagnada e fechada à migração interna interestadual durante todo o século XX."
+      ],
+      "correctIndex": 2,
+      "explanation": "A identidade mato-grossense reúne raízes indígenas, negras/afrodescendentes (como comunidades quilombolas e baixada cuiabana) e portuguesas, às quais se somaram fortes correntes migratórias recentes originárias do Sul, Sudeste e Nordeste em direção às novas fronteiras agrícolas.",
+      "difficulty": "medio",
+      "source": "local"
+    }
+  ],
+  "l-4-2-2": [
+    {
+      "id": "ger-4-2-2-1",
+      "question": "Na economia brasileira contemporânea, Mato Grosso consolida posição de destaque no setor primário. Essa liderança reflete-se sobretudo:",
+      "options": [
+        "Na maior produção nacional de café arábica e uva para vinhos finos.",
+        "Na liderança da produção nacional de grãos (como soja e milho), forte produção de algodão e no maior rebanho bovino do país.",
+        "No monopólio da extração marinha de petróleo e gás natural.",
+        "Na liderança da indústria naval e de semicondutores da América Latina."
+      ],
+      "correctIndex": 1,
+      "explanation": "Mato Grosso é o maior produtor nacional de grãos (destacando-se soja e milho), referência em algodão e detentor do maior efetivo bovino do Brasil, compondo o principal eixo agroexportador do Centro-Oeste.",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "ger-4-2-2-2",
+      "question": "A expansão da fronteira agrícola a partir da década de 1970 esteve diretamente ligada à implantação de grandes eixos rodoviários e projetos de colonização. Qual alternativa relaciona corretamente rodovias e cidades médias mato-grossenses?",
+      "options": [
+        "A BR-163 (Eixo da Soja) impulsionou municípios como Sorriso, Sinop e Lucas do Rio Verde no médio-norte/norte, enquanto a integração viária sul consolidou Rondonópolis como polo logístico e industrial.",
+        "A BR-101 foi o principal eixo de colonização agrícola responsável pela fundação de Sinop e Alta Floresta.",
+        "A BR-364 cruza exclusivamente a fronteira com o Uruguai e impediu o crescimento urbano de Cuiabá.",
+        "As cidades do norte mato-grossense nasceram exclusivamente como estações ferroviárias construídas no século XIX."
+      ],
+      "correctIndex": 0,
+      "explanation": "A BR-163 (\"Eixo da Soja\") estruturou a ocupação e o agronegócio do médio-norte e norte estadual (Lucas do Rio Verde, Sorriso, Sinop). Já Rondonópolis desponta no sul como entroncamento estratégico (BR-163/BR-364 e terminal ferroviário).",
+      "difficulty": "medio",
+      "source": "local"
+    },
+    {
+      "id": "ger-4-2-2-3",
+      "question": "Na rede urbana mato-grossense, qual é o papel predominante exercido pela Região Metropolitana do Vale do Rio Cuiabá, especialmente pela conurbação Cuiabá–Várzea Grande?",
+      "options": [
+        "Constituir a menor concentração demográfica do estado, voltada apenas à pesca de subsistência.",
+        "Substituir integralmente o norte do estado na produção mecanizada de soja em larga escala.",
+        "Concentrar as funções político-administrativas estaduais, o setor terciário (comércio e serviços especializados) e infraestrutura de transportes.",
+        "Atuar como principal porto marítimo de exportação direta de minério de ferro."
+      ],
+      "correctIndex": 2,
+      "explanation": "Enquanto cidades médias do interior lideram a produção agropecuária direta e polos agroindustriais, Cuiabá e Várzea Grande concentram a administração estadual, serviços de saúde/educação, comércio regional e o principal aeroporto do estado.",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "ger-4-2-2-4",
+      "question": "O rápido avanço econômico e urbano de Mato Grosso trouxe desafios estruturais importantes. Assinale a alternativa que reúne corretamente desafios logísticos, ambientais e urbanos enfrentados pelo estado.",
+      "options": [
+        "Excesso de hidrovias de grande calado e retração populacional generalizada em todas as cidades médias.",
+        "Ausência completa de produção energética e inviabilidade climática para o cultivo de soja.",
+        "Superpopulação litorânea e escassez de áreas para modernização ferroviária no sul do estado.",
+        "Alto custo de escoamento rodoviário até os portos, pressão de desmatamento e queimadas e déficit de infraestrutura urbana e saneamento em polos de rápido crescimento."
+      ],
+      "correctIndex": 3,
+      "explanation": "A grande distância até os portos e a dependência do transporte rodoviário elevam os custos logísticos (motivando investimentos em ferrovias e no Arco Norte). Paralelamente, o estado enfrenta desafios ambientais (desmatamento e queimadas) e demandas crescentes de infraestrutura e saneamento urbano.",
+      "difficulty": "medio",
+      "source": "local"
+    }
+  ],
+  "l-4-3-1": [
+    {
+      "id": "ger-4-3-1-1",
+      "question": "Nos estudos de Filosofia, é clássica a distinção conceitual entre Ética e Moral. Assinale a alternativa que expressa corretamente essa diferença.",
+      "options": [
+        "A moral compreende o conjunto de normas, costumes e hábitos vividos por uma sociedade concreta; a ética é a reflexão crítica e filosófica sobre esses valores e condutas.",
+        "A ética consiste apenas em dogmas religiosos imutáveis, enquanto a moral restringe-se à legislação penal codificada pelo Estado.",
+        "Ética e moral são sinônimos estritos, pois ambas se limitam à descrição empírica do comportamento animal.",
+        "A moral é uma disciplina puramente teórica e universal, ao passo que a ética diz respeito apenas à etiqueta social e ao bom gosto."
+      ],
+      "correctIndex": 0,
+      "explanation": "Em Filosofia, Moral refere-se às práticas, costumes, regras e valores efetivamente vividos por um grupo em dado tempo e lugar. Ética (filosofia moral) é o campo reflexivo e crítico que investiga os fundamentos, a coerência e a legitimidade dessas normas.",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "ger-4-3-1-2",
+      "question": "A atitude filosófica e o exercício da consciência crítica distinguem-se do senso comum e do dogmatismo porque:",
+      "options": [
+        "Substituem a argumentação racional pela aceitação imediata de tradições herdadas sem exame.",
+        "Buscam encerrar toda e qualquer pergunta em respostas definitivas imunes à revisão.",
+        "Baseiam-se exclusivamente na emoção imediata e na opinião da maioria como critério absoluto de verdade.",
+        "Submetem crenças, preconceitos e valores ao questionamento fundamentado, exigindo justificação racional."
+      ],
+      "correctIndex": 3,
+      "explanation": "A consciência crítica caracteriza-se pelo distanciamento reflexivo: questiona o que parece óbvio ou naturalizado, examina pressupostos e preconceitos e busca razões consistentes em vez de aderir passivamente a dogmas.",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "ger-4-3-1-3",
+      "question": "Na passagem histórica do pensamento mítico para o pensamento filosófico na Grécia Antiga, qual transformação metodológica foi decisiva?",
+      "options": [
+        "A proibição do diálogo público na ágora e o abandono da observação da natureza.",
+        "A busca por explicações racionais (logos), sujeitas à argumentação e ao exame crítico, em substituição à justificação baseada apenas em narrativas míticas e sagradas.",
+        "A adoção de experimentos laboratoriais modernos com inteligência artificial e física quântica.",
+        "A substituição completa dos valores éticos coletivos pelo isolamento eremita fora da pólis."
+      ],
+      "correctIndex": 1,
+      "explanation": "A Filosofia emergiu quando pensadores passaram a buscar explicações fundamentadas no logos (razão, argumento demonstrável e investigação das causas), superando a aceitação exclusiva do mito como fonte de verdade.",
+      "difficulty": "medio",
+      "source": "local"
+    },
+    {
+      "id": "ger-4-3-1-4",
+      "question": "Sobre a relação entre ética e cultura, assinale a alternativa mais adequada sob a perspectiva filosófica contemporânea.",
+      "options": [
+        "Todas as culturas são moralmente idênticas, não existindo diversidade histórica de normas e costumes.",
+        "O reconhecimento da diversidade cultural impõe aceitar o relativismo absoluto, no qual nenhuma prática — mesmo a tortura ou a escravidão — pode ser criticada.",
+        "Embora os códigos morais variem conforme a cultura, a reflexão ética permite dialogar racionalmente e sustentar critérios universais mínimos, como a dignidade humana.",
+        "Somente a cultura do observador possui legitimidade ética, devendo suprimir todas as demais tradições."
+      ],
+      "correctIndex": 2,
+      "explanation": "Reconhecer a pluralidade cultural combate o etnocentrismo, mas não exige cair no relativismo absoluto (\"vale-tudo\"). A reflexão ética busca princípios racionais de respeito mútuo e dignidade humana capazes de orientar o diálogo entre diferentes culturas.",
+      "difficulty": "dificil",
+      "source": "local"
+    }
+  ],
+  "l-4-3-2": [
+    {
+      "id": "ger-4-3-2-1",
+      "question": "Considere as duas afirmações a seguir:\nI. \"Em julho, a umidade relativa do ar em Cuiabá costuma registrar índices abaixo de 30%.\"\nII. \"A Câmara Municipal deve priorizar políticas de arborização urbana para melhorar a qualidade de vida da população.\"\nDo ponto de vista filosófico, as afirmações I e II correspondem, respectivamente, a:",
+      "options": [
+        "Juízo de valor e juízo de fato.",
+        "Dois juízos de valor de natureza puramente estética.",
+        "Juízo de fato (descritivo) e juízo de valor (normativo/avaliativo).",
+        "Dois juízos de fato verificáveis exclusivamente por termômetro."
+      ],
+      "correctIndex": 2,
+      "explanation": "A afirmação I é um juízo de fato (realidade): descreve um fenômeno empírico passível de verificação objetiva (verdadeiro ou falso). A afirmação II é um juízo de valor: expressa uma avaliação normativa sobre o que é desejável ou deve ser feito.",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "ger-4-3-2-2",
+      "question": "Na ética racionalista de Immanuel Kant, qual é o sentido correto de liberdade moral (autonomia)?",
+      "options": [
+        "A capacidade de fazer qualquer coisa ditada pelos desejos momentâneos, sem qualquer limite racional.",
+        "A capacidade da vontade racional de agir por dever, segundo uma lei moral universalizável que a própria razão reconhece.",
+        "A obediência cega a interesses financeiros externos ou recompensas prometidas pela autoridade.",
+        "A ausência total de responsabilidade individual diante das consequências dos próprios atos."
+      ],
+      "correctIndex": 1,
+      "explanation": "Para Kant, agir por impulso, medo ou recompensa externa é heteronomia. A verdadeira liberdade (autonomia) consiste em submeter-se voluntariamente à lei moral ditada pela própria razão prática (imperativo categórico).",
+      "difficulty": "dificil",
+      "source": "local"
+    },
+    {
+      "id": "ger-4-3-2-3",
+      "question": "Na análise ética da ação humana, qual é a relação necessária entre liberdade e responsabilidade?",
+      "options": [
+        "São conceitos opostos: quanto maior a liberdade de escolha, menor é a responsabilidade moral do agente.",
+        "A responsabilidade moral aplica-se somente a ações praticadas sob coação irresistível ou total inconsciência.",
+        "O ser humano só é responsável por atos previstos em regulamento interno de trabalho, nunca por decisões cotidianas.",
+        "A liberdade pressupõe consciência e possibilidade de deliberação, o que torna o sujeito moralmente responsável pelas escolhas que realiza e por seus desdobramentos."
+      ],
+      "correctIndex": 3,
+      "explanation": "Só existe imputabilidade ética quando o agente dispõe de consciência e margem de escolha (liberdade). Por isso, liberdade e responsabilidade caminham juntas: escolher implica responder pelas consequências da própria conduta.",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "ger-4-3-2-4",
+      "question": "Sob a ótica da filosofia política e do serviço público, o conceito de cidadania ativa caracteriza-se por:",
+      "options": [
+        "Articular o usufruto de direitos (civis, políticos e sociais) ao cumprimento de deveres e à participação crítica e democrática na esfera pública.",
+        "Reduzir a participação social ao comparecimento obrigatório à urna eleitoral, eximindo o cidadão de acompanhar a gestão pública.",
+        "Priorizar interesses privados e corporativos sempre que entrarem em conflito com o interesse coletivo.",
+        "Delegar toda deliberação sobre o bem comum a governantes sem qualquer controle social ou transparência."
+      ],
+      "correctIndex": 0,
+      "explanation": "A cidadania ativa ultrapassa a condição passiva de eleitor ou destinatário de serviços: envolve consciência de direitos e deveres, respeito à coisa pública e acompanhamento democrático das decisões coletivas.",
+      "difficulty": "medio",
+      "source": "local"
+    }
+  ],
+  "l-4-4-1": [
+    {
+      "id": "ger-4-4-1-1",
+      "question": "No atendimento ao público em uma Casa Legislativa, um cidadão relata um problema com voz alterada, mas solicita a emissão de um documento fora das hipóteses legais. Agir com empatia profissional nesse caso significa:",
+      "options": [
+        "Conceder o documento irregular apenas para evitar desconforto emocional e agradar o cidadão.",
+        "Reconhecer a frustração e compreender a perspectiva do cidadão com respeito, mantendo a objetividade e explicando claramente o limite legal e as alternativas possíveis.",
+        "Responder em tom igualmente elevado para demonstrar autoridade hierárquica no atendimento.",
+        "Ignorar o relato do cidadão e encerrar o atendimento sem qualquer justificativa, pois não se deve envolver-se emocionalmente."
+      ],
+      "correctIndex": 1,
+      "explanation": "Empatia não é simpatia nem permissividade. Envolve compreender a perspectiva emocional do interlocutor para acolher com respeito, sem abrir mão da imparcialidade, da objetividade e das normas institucionais.",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "ger-4-4-1-2",
+      "question": "Qual das condutas abaixo representa adequadamente a prática da escuta ativa no ambiente de trabalho?",
+      "options": [
+        "Interromper o colega assim que imaginar o final da frase para economizar tempo na reunião.",
+        "Ouvir superficialmente enquanto responde mensagens no celular, demonstrando capacidade multitarefa.",
+        "Elaborar contra-argumentos mentais durante toda a fala do outro para vencer a discussão ao final.",
+        "Manter atenção plena, evitar interrupções desnecessárias, observar a comunicação não verbal e fazer perguntas ou paráfrases de confirmação."
+      ],
+      "correctIndex": 3,
+      "explanation": "A escuta ativa exige presença atenta, suspensão de julgamentos apressados, respeito ao turno de fala e validação da compreensão por meio de paráfrases e perguntas esclarecedoras.",
+      "difficulty": "facil",
+      "source": "local"
+    },
+    {
+      "id": "ger-4-4-1-3",
+      "question": "Um servidor precisa recusar um pedido de alteração de prazo fora do combinado por um colega de equipe. Qual resposta exemplifica uma comunicação assertiva?",
+      "options": [
+        "\"Entendo a dificuldade da sua demanda, mas não consigo alterar esse prazo agora porque impacta o calendário do setor. Podemos avaliar uma redistribuição de tarefas para o próximo ciclo.\"",
+        "\"Pode deixar que eu dou um jeito, mesmo sabendo que vou atrasar todo o meu trabalho e ficar sobrecarregado.\"",
+        "\"Você sempre deixa tudo para a última hora e quer empurrar sua incompetência para os outros!\"",
+        "Não responder ao colega e deixar o pedido sem encaminhamento até o prazo expirar."
+      ],
+      "correctIndex": 0,
+      "explanation": "A comunicação assertiva é clara, objetiva, respeitosa e firme: posiciona os próprios limites sem passividade (ceder contra a capacidade real), agressividade (atacar a pessoa) ou comportamento passivo-agressivo (omitir resposta).",
+      "difficulty": "medio",
+      "source": "local"
+    },
+    {
+      "id": "ger-4-4-1-4",
+      "question": "Em reuniões técnicas marcadas por divergência de opiniões, a postura de argumentação flexível recomenda:",
+      "options": [
+        "Abandonar imediatamente qualquer convicção técnica diante da primeira objeção para manter a harmonia aparente.",
+        "Desqualificar pessoalmente quem apresenta dados contrários à proposta inicial.",
+        "Sustentar ideias com base em argumentos consistentes, ouvir com abertura perspectivas divergentes e ajustar a proposta quando evidências melhores apontarem um consenso superior.",
+        "Impor a própria visão pela repetição insistente e pelo aumento do volume de voz."
+      ],
+      "correctIndex": 2,
+      "explanation": "A argumentação flexível equilibra firmeza técnica e abertura ao diálogo: foca no mérito das ideias e evidências, respeita divergências e admite revisões construtivas em benefício do interesse público e da equipe.",
+      "difficulty": "medio",
+      "source": "local"
+    }
+  ]
+}

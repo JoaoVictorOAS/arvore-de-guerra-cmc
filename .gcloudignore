@@ -19,3 +19,6 @@ coverage/
 *.d.ts
 *.tsbuildinfo
 *.log
+mobile_flutter/
+mobile_swift/
+.github/

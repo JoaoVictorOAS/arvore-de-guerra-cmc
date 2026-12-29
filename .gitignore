@@ -4,3 +4,8 @@ dist/
 .env.*
 *.log
 .DS_Store
+mobile_flutter/android/app/google-services.json
+mobile_swift/ArvoreDeGuerra/Resources/GoogleService-Info.plist
+mobile_flutter/build/
+mobile_flutter/.dart_tool/
+*.apk
