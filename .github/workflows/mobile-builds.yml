@@ -37,7 +37,7 @@ jobs:
           GOOGLE_SERVICES_JSON_B64: ${{ secrets.GOOGLE_SERVICES_JSON_B64 }}
         run: |
           if [ -n "$GOOGLE_SERVICES_JSON_B64" ]; then
-            echo "$GOOGLE_SERVICES_JSON_B64" | base64 --decode > android/app/google-services.json
+            python3 -c 'import base64, os; open("android/app/google-services.json", "wb").write(base64.b64decode(os.environ["GOOGLE_SERVICES_JSON_B64"]))'
           elif [ ! -f android/app/google-services.json ]; then
             cp android/app/google-services.example.json android/app/google-services.json
           fi
@@ -75,7 +75,7 @@ jobs:
           GOOGLE_SERVICE_INFO_PLIST_B64: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST_B64 }}
         run: |
           if [ -n "$GOOGLE_SERVICE_INFO_PLIST_B64" ]; then
-            echo "$GOOGLE_SERVICE_INFO_PLIST_B64" | base64 --decode > ArvoreDeGuerra/Resources/GoogleService-Info.plist
+            python3 -c 'import base64, os; open("ArvoreDeGuerra/Resources/GoogleService-Info.plist", "wb").write(base64.b64decode(os.environ["GOOGLE_SERVICE_INFO_PLIST_B64"]))'
           elif [ ! -f ArvoreDeGuerra/Resources/GoogleService-Info.plist ]; then
             cp ArvoreDeGuerra/Resources/GoogleService-Info.example.plist ArvoreDeGuerra/Resources/GoogleService-Info.plist
           fi

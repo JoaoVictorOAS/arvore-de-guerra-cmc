@@ -262,7 +262,7 @@ final class FirebaseService {
                 "updatedAt": FieldValue.serverTimestamp()
             ])
         } else {
-            try await ref.setData([
+            let payload: [String: Any] = [
                 "ownerId": ownerId,
                 "leafId": String(leafId.prefix(64)),
                 "questionHash": String(qHash.prefix(120)),
@@ -275,7 +275,8 @@ final class FirebaseService {
                 "resolved": false,
                 "createdAt": FieldValue.serverTimestamp(),
                 "updatedAt": FieldValue.serverTimestamp()
-            ])
+            ]
+            try await ref.setData(payload)
         }
     }
 
