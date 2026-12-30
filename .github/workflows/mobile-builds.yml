@@ -49,6 +49,15 @@ jobs:
       - name: Analyze Dart code
         run: flutter analyze
 
+      - name: Configure Android signing keystore
+        env:
+          ANDROID_DEBUG_KEYSTORE_B64: ${{ secrets.ANDROID_DEBUG_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$ANDROID_DEBUG_KEYSTORE_B64" ]; then
+            mkdir -p "$HOME/.android"
+            python3 -c 'import base64, os; open(os.path.expanduser("~/.android/debug.keystore"), "wb").write(base64.b64decode(os.environ["ANDROID_DEBUG_KEYSTORE_B64"]))'
+          fi
+
       - name: Build release APK
         run: flutter build apk --release
 

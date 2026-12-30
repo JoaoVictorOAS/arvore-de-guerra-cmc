@@ -196,7 +196,9 @@ class GameController extends ChangeNotifier {
         );
       }
     } catch (e) {
-      _authError = 'Não foi possível entrar com o Google. Tente novamente.';
+      final detail = e.toString().replaceAll('\n', ' ').trim();
+      final shortDetail = detail.length > 140 ? '${detail.substring(0, 140)}...' : detail;
+      _authError = 'Não foi possível entrar com o Google. ($shortDetail)';
     } finally {
       _signingIn = false;
       notifyListeners();
